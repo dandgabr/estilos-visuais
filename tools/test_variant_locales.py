@@ -76,6 +76,7 @@ def run_release_defaults(release_root, source_slugs):
             try:
                 page = browser.new_page(viewport={"width": 1280, "height": 900}, reduced_motion="reduce")
                 page.set_default_timeout(5000)
+                page.route("https://**", lambda route: route.abort())
                 for slug in source_slugs:
                     page.add_init_script(
                         f"localStorage.setItem('coacus-appearance-{slug}','e3');"
@@ -88,8 +89,8 @@ def run_release_defaults(release_root, source_slugs):
                     page.wait_for_function(
                         f"localStorage.getItem('coacus-appearance-{slug}') === 'default'"
                     )
-                    trigger = page.locator("#appearance-trigger")
-                    if trigger.get_attribute("aria-disabled") != "true":
+                    trigger = page.locator("#appearance-options input[value=alternate]")
+                    if trigger.is_enabled():
                         failures.append({"slug": slug, "error": "unapproved release toggle is enabled"})
                     if page.locator("#stage").get_attribute("data-variant") is not None:
                         failures.append({"slug": slug, "error": "unapproved alternate became active"})
@@ -124,6 +125,7 @@ def run_review_matrix(review_root, slugs, sources, *, viewport=320):
             try:
                 page = browser.new_page(viewport={"width": viewport, "height": 780}, reduced_motion="reduce")
                 page.set_default_timeout(5000)
+                page.route("https://**", lambda route: route.abort())
                 for locale in LOCALES:
                     page.add_init_script(
                         f"localStorage.setItem('coacus-locale',{json.dumps(locale)});"
@@ -144,16 +146,16 @@ def run_review_matrix(review_root, slugs, sources, *, viewport=320):
                         result = page.evaluate("""() => ({
                           width: document.documentElement.scrollWidth, viewport: innerWidth,
                           stageVariant: document.querySelector('#stage')?.dataset.variant || 'default',
-                          pressed: document.querySelector('#appearance-trigger')?.getAttribute('aria-pressed'),
-                          disabled: document.querySelector('#appearance-trigger')?.getAttribute('aria-disabled')
+                          pressed: document.querySelector('#appearance-options input[value=alternate]')?.checked,
+                          disabled: document.querySelector('#appearance-options input[value=alternate]')?.disabled
                         })""")
                         if result["width"] > result["viewport"] + 1 or result["stageVariant"] != "default":
                             failures.append({"locale": locale, "slug": slug, "mode": "default", **result})
 
                         if slug not in sources:
                             continue
-                        trigger = page.locator("#appearance-trigger")
-                        if trigger.get_attribute("aria-disabled") == "true":
+                        trigger = page.locator("#appearance-options input[value=alternate]")
+                        if trigger.is_disabled():
                             failures.append({"locale": locale, "slug": slug, "error": "review alternate disabled"})
                             continue
                         trigger.click()
@@ -163,12 +165,12 @@ def run_review_matrix(review_root, slugs, sources, *, viewport=320):
                           const stage = document.querySelector('#stage').getBoundingClientRect();
                           return {width: document.documentElement.scrollWidth, viewport: innerWidth,
                             stageVariant: document.querySelector('#stage')?.dataset.variant,
-                            pressed: document.querySelector('#appearance-trigger')?.getAttribute('aria-pressed'),
+                            pressed: document.querySelector('#appearance-options input[value=alternate]')?.checked,
                             stage: [stage.left, stage.right]};
                         }""")
                         if result["width"] > viewport + 1 or result["stageVariant"] != "alternate":
                             failures.append({"locale": locale, "slug": slug, "mode": "alternate", **result})
-                        trigger.click()
+                        page.locator("#appearance-options input[value=default]").click()
                         page.wait_for_function("!document.querySelector('#stage')?.dataset.variant")
                     # A fresh page for the next locale ensures localStorage preference takes effect.
                     page.goto("about:blank")

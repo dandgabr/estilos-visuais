@@ -145,47 +145,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-de-stijl/SKILL.md",
+    "nearestStyle": "bauhaus",
+    "distinction": "retícula ortogonal e molduras negras contínuas",
+    "signatures": {
+      "composition": "grade neoplástica ortogonal",
+      "typography": "rótulos de geometria contida",
+      "materialOrInteraction": "linhas pretas ao redor dos blocos"
+    },
+    "appearanceDifference": "rigid Mondrian grid with one dominant title field and unequal metric cells. Desktop usa trilho principal+secundário; mobile preserva ordem e fluxo único.",
+    "effects": {
+      "default": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "linhas pretas ao redor dos blocos",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"de-stijl\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "de-stijl-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "8afeeb9411dbccf3855dfc5bd2b62cbe8a4e8ae4402f9e9c1f13479bf308a98c",
+  "contentDigest": "4aec572195bca7a5c6e46348facf49e5d3bed1cdb63b91abc0756b4f638d69dc",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "428d3885c4499fe139d16568d51d46019fb24aa5a831f181e3bef466ae36f202",
-  "contentDigest": "494588e30087254c433d241ec7a206fc5588371bc4df0929c07f9cf180cbb606",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "494588e30087254c433d241ec7a206fc5588371bc4df0929c07f9cf180cbb606",
+      "contentDigest": "4aec572195bca7a5c6e46348facf49e5d3bed1cdb63b91abc0756b4f638d69dc",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "494588e30087254c433d241ec7a206fc5588371bc4df0929c07f9cf180cbb606",
+      "contentDigest": "4aec572195bca7a5c6e46348facf49e5d3bed1cdb63b91abc0756b4f638d69dc",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

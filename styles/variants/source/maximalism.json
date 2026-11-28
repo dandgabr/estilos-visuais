@@ -168,47 +168,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-maximalism/SKILL.md",
+    "nearestStyle": "memphis",
+    "distinction": "densidade de camadas e repertório ornamental amplo",
+    "signatures": {
+      "composition": "múltiplas camadas densas",
+      "typography": "tipos com hierarquias competitivas",
+      "materialOrInteraction": "padrões e ornamentos sobrepostos"
+    },
+    "appearanceDifference": "layered poster hero and staggered but bounded cards; desktop offsets stay within a 12-column grid.",
+    "effects": {
+      "default": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "padrões e ornamentos sobrepostos",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "maximalism-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "fd628ddfc91cbb5661073f37cbfb5eece9ca3341127b05ca645bd78c561ff6f9",
+  "contentDigest": "7b1921f1c089835dc314de275715496d05e6e9cef25a390839f7e0893544eb1f",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "765d955265a07438834c4dfa9674d8c569063ba352712d57fb0d8170bc08dd79",
-  "contentDigest": "c5b516566015d8224c0675406bbf868db7dbb0502a45a47892b198b6843eb13b",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "c5b516566015d8224c0675406bbf868db7dbb0502a45a47892b198b6843eb13b",
+      "contentDigest": "7b1921f1c089835dc314de275715496d05e6e9cef25a390839f7e0893544eb1f",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "c5b516566015d8224c0675406bbf868db7dbb0502a45a47892b198b6843eb13b",
+      "contentDigest": "7b1921f1c089835dc314de275715496d05e6e9cef25a390839f7e0893544eb1f",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

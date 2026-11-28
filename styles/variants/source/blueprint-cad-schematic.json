@@ -168,47 +168,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-blueprint-cad-schematic/SKILL.md",
+    "nearestStyle": "terminal-tui",
+    "distinction": "a grade e as cotas representam desenho técnico",
+    "signatures": {
+      "composition": "grade milimétrica",
+      "typography": "rótulos de desenho em mono",
+      "materialOrInteraction": "traços e anotações de esquema"
+    },
+    "appearanceDifference": "schematic title block aligns with a narrow right-side specification rail; grid is decorative and low contrast.",
+    "effects": {
+      "default": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "traços e anotações de esquema",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "blueprint-cad-schematic-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "7d1c246f631929258ad8933708fa3a90f1935b55f023b35abc17b82629a3d772",
+  "contentDigest": "0ee9e020f47987ca1b1a38878d35541e1402705354943211a7319b9f6ec05cd1",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "db9446630b830463f329e2a538d67d2da5459376c616d244a8225c8124b11b1f",
-  "contentDigest": "b8620893d7da2a6a12cf15fc71ac5aefc0f09bde3f37569e1de8b55c942e0c28",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "b8620893d7da2a6a12cf15fc71ac5aefc0f09bde3f37569e1de8b55c942e0c28",
+      "contentDigest": "0ee9e020f47987ca1b1a38878d35541e1402705354943211a7319b9f6ec05cd1",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "b8620893d7da2a6a12cf15fc71ac5aefc0f09bde3f37569e1de8b55c942e0c28",
+      "contentDigest": "0ee9e020f47987ca1b1a38878d35541e1402705354943211a7319b9f6ec05cd1",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

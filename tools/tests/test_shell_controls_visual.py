@@ -23,16 +23,15 @@ class ShellControlsVisualTests(unittest.TestCase):
         for width in (320, 375, 768, 1280):
             page.set_viewport_size({"width": width, "height": 800})
             locale = page.locator("#locale-trigger").bounding_box()
-            appearance = page.locator("#appearance-trigger").bounding_box()
-            state = page.locator("#appearance-state").bounding_box()
-            assert abs(locale["y"] - appearance["y"]) <= 2, (
+            appearance = page.locator("#appearance-options").bounding_box()
+
+            assert (locale["y"] < appearance["y"] if width <= 960 else abs(locale["y"] - appearance["y"]) <= 2), (
                 width,
                 locale,
                 appearance,
             )
             assert locale["width"] >= 44 and locale["height"] >= 44
             assert appearance["width"] >= 44 and appearance["height"] >= 44
-            assert state["y"] >= appearance["y"] + appearance["height"] - 1
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (
                 width,
                 page.evaluate("[document.documentElement.scrollWidth, innerWidth]"),

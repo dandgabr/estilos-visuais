@@ -91,47 +91,47 @@
   },
   "locales": {
     "pt-BR": {
-      "name": "Contraparte de revisão: Nanopunk",
+      "name": "Alternativa",
       "description": "A proposta preserva os sinais de A molecular lattice in deep graphite and ion cyan, com paleta escura e composição molecular matrix; examine contraste, leitura e encaixe em telas pequenas."
     },
     "en-US": {
-      "name": "Review counterpart: Nanopunk",
+      "name": "Alternate",
       "description": "This proposal keeps the visual cues of A molecular lattice in deep graphite and ion cyan, with a dark palette and a molecular matrix composition; review contrast, reading flow and small-screen fit."
     },
     "es-ES": {
-      "name": "Variante para revisión: Nanopunk",
+      "name": "Alternativa",
       "description": "La propuesta conserva los rasgos de A molecular lattice in deep graphite and ion cyan, con paleta oscura y composición molecular matrix; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
     },
     "fr-FR": {
-      "name": "Variante à examiner: Nanopunk",
+      "name": "Alternative",
       "description": "La proposition conserve les codes de A molecular lattice in deep graphite and ion cyan, avec une palette sombre et une composition molecular matrix ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
     },
     "de-DE": {
-      "name": "Prüfvariante: Nanopunk",
+      "name": "Alternativ",
       "description": "Der Entwurf bewahrt die Merkmale von A molecular lattice in deep graphite and ion cyan, mit einer dunkle Palette und einer Komposition als molecular matrix; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
     },
     "ru-RU": {
-      "name": "Вариант для проверки: Nanopunk",
+      "name": "Альтернативное",
       "description": "Предложение сохраняет черты стиля A molecular lattice in deep graphite and ion cyan, используя тёмную палитру и композицию «molecular matrix»; проверьте контраст, чтение и узкие экраны."
     },
     "ar-SA": {
-      "name": "نسخة للمراجعة: Nanopunk",
+      "name": "البديل",
       "description": "يحافظ الاقتراح على سمات A molecular lattice in deep graphite and ion cyan، مع لوحة داكنة وتكوين «molecular matrix»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
     },
     "hi-IN": {
-      "name": "समीक्षा विकल्प: Nanopunk",
+      "name": "वैकल्पिक",
       "description": "यह प्रस्ताव A molecular lattice in deep graphite and ion cyan की दृश्य पहचान बनाए रखता है, गहरी रंग-पैलेट और molecular matrix संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
     },
     "zh-CN": {
-      "name": "待审阅的配色方案: Nanopunk",
+      "name": "替代",
       "description": "此提案保留 A molecular lattice in deep graphite and ion cyan 的视觉特征，采用深色色板与molecular matrix构图；请检查对比度、阅读流畅度和小屏适配。"
     },
     "ja-JP": {
-      "name": "レビュー用の対案: Nanopunk",
+      "name": "別案",
       "description": "この案はA molecular lattice in deep graphite and ion cyanの視覚的特徴を保ち、ダーク配色と「molecular matrix」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
     },
     "ko-KR": {
-      "name": "검토용 대안: Nanopunk",
+      "name": "대체",
       "description": "이 제안은 A molecular lattice in deep graphite and ion cyan의 시각적 특징을 유지하면서 어두운 팔레트와 molecular matrix 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
     }
   },
@@ -156,47 +156,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-nanopunk/SKILL.md",
+    "nearestStyle": "blueprint-cad-schematic",
+    "distinction": "a grade evoca estrutura de matéria em nanoescala",
+    "signatures": {
+      "composition": "malha de estrutura molecular",
+      "typography": "rótulos de precisão em mono",
+      "materialOrInteraction": "geometrias cristalinas"
+    },
+    "appearanceDifference": "No mobile: uma coluna compacta; no desktop: molecular matrix, com ordem hero/metrics/resources deliberadamente alterada.",
+    "effects": {
+      "default": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "geometrias cristalinas",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "nanopunk-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "40bc507385093b931325e2b41e7076d954001be3d904558078f93b2799f4e2e5",
+  "contentDigest": "f4a6ab74a07ff1da58d041b8ef5eb496522d5b914a16f842c5717bf00fd904f1",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "1dd3edd7a1c33f59cbcc2bef8434086a424ef762a6f16af697d061e4b20c45a2",
-  "contentDigest": "8d0e7908a8bb97c92904c0c02e017d287c294d0f019cba898d1ab160c44b94f8",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "8d0e7908a8bb97c92904c0c02e017d287c294d0f019cba898d1ab160c44b94f8",
+      "contentDigest": "f4a6ab74a07ff1da58d041b8ef5eb496522d5b914a16f842c5717bf00fd904f1",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "8d0e7908a8bb97c92904c0c02e017d287c294d0f019cba898d1ab160c44b94f8",
+      "contentDigest": "f4a6ab74a07ff1da58d041b8ef5eb496522d5b914a16f842c5717bf00fd904f1",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

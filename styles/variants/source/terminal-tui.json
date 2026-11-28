@@ -91,47 +91,47 @@
   },
   "locales": {
     "pt-BR": {
-      "name": "Contraparte de revisão: Terminal Tui",
+      "name": "Alternativa",
       "description": "A proposta preserva os sinais de A command console with phosphor green and fixed-width hierarchy, com paleta clara e composição command console; examine contraste, leitura e encaixe em telas pequenas."
     },
     "en-US": {
-      "name": "Review counterpart: Terminal Tui",
+      "name": "Alternate",
       "description": "This proposal keeps the visual cues of A command console with phosphor green and fixed-width hierarchy, with a light palette and a command console composition; review contrast, reading flow and small-screen fit."
     },
     "es-ES": {
-      "name": "Variante para revisión: Terminal Tui",
+      "name": "Alternativa",
       "description": "La propuesta conserva los rasgos de A command console with phosphor green and fixed-width hierarchy, con paleta clara y composición command console; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
     },
     "fr-FR": {
-      "name": "Variante à examiner: Terminal Tui",
+      "name": "Alternative",
       "description": "La proposition conserve les codes de A command console with phosphor green and fixed-width hierarchy, avec une palette claire et une composition command console ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
     },
     "de-DE": {
-      "name": "Prüfvariante: Terminal Tui",
+      "name": "Alternativ",
       "description": "Der Entwurf bewahrt die Merkmale von A command console with phosphor green and fixed-width hierarchy, mit einer helle Palette und einer Komposition als command console; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
     },
     "ru-RU": {
-      "name": "Вариант для проверки: Terminal Tui",
+      "name": "Альтернативное",
       "description": "Предложение сохраняет черты стиля A command console with phosphor green and fixed-width hierarchy, используя светлую палитру и композицию «command console»; проверьте контраст, чтение и узкие экраны."
     },
     "ar-SA": {
-      "name": "نسخة للمراجعة: Terminal Tui",
+      "name": "البديل",
       "description": "يحافظ الاقتراح على سمات A command console with phosphor green and fixed-width hierarchy، مع لوحة فاتحة وتكوين «command console»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
     },
     "hi-IN": {
-      "name": "समीक्षा विकल्प: Terminal Tui",
+      "name": "वैकल्पिक",
       "description": "यह प्रस्ताव A command console with phosphor green and fixed-width hierarchy की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और command console संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
     },
     "zh-CN": {
-      "name": "待审阅的配色方案: Terminal Tui",
+      "name": "替代",
       "description": "此提案保留 A command console with phosphor green and fixed-width hierarchy 的视觉特征，采用浅色色板与command console构图；请检查对比度、阅读流畅度和小屏适配。"
     },
     "ja-JP": {
-      "name": "レビュー用の対案: Terminal Tui",
+      "name": "別案",
       "description": "この案はA command console with phosphor green and fixed-width hierarchyの視覚的特徴を保ち、ライト配色と「command console」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
     },
     "ko-KR": {
-      "name": "검토용 대안: Terminal Tui",
+      "name": "대체",
       "description": "이 제안은 A command console with phosphor green and fixed-width hierarchy의 시각적 특징을 유지하면서 밝은 팔레트와 command console 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
     }
   },
@@ -156,47 +156,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-terminal-tui/SKILL.md",
+    "nearestStyle": "retro-computing",
+    "distinction": "prioriza transcript e prompt de software",
+    "signatures": {
+      "composition": "molduras e blocos do terminal",
+      "typography": "rótulos e comandos monoespaçados",
+      "materialOrInteraction": "cursor e bordas de caracteres"
+    },
+    "appearanceDifference": "No mobile: uma coluna compacta; no desktop: command console, com ordem hero/metrics/resources deliberadamente alterada.",
+    "effects": {
+      "default": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "cursor e bordas de caracteres",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "terminal-tui-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "7530ef1c73e7c195aca8351b455d6eedc7c40e277708e2e275cf161deb94e7f3",
+  "contentDigest": "e26e40b779f2c37bccac31a46a58309e105d7ec5bfa6212f7959b0ad3bb90054",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "2a8802df9ea4cb6063dd9028204f715200060856216fd3bca01dc578373e849f",
-  "contentDigest": "0b4e6ce24c8cd7ba6f2e33f7974efbda9a3b6930a4fe6c0b914ef4897d25a787",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "0b4e6ce24c8cd7ba6f2e33f7974efbda9a3b6930a4fe6c0b914ef4897d25a787",
+      "contentDigest": "e26e40b779f2c37bccac31a46a58309e105d7ec5bfa6212f7959b0ad3bb90054",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "0b4e6ce24c8cd7ba6f2e33f7974efbda9a3b6930a4fe6c0b914ef4897d25a787",
+      "contentDigest": "e26e40b779f2c37bccac31a46a58309e105d7ec5bfa6212f7959b0ad3bb90054",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

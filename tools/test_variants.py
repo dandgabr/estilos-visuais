@@ -85,8 +85,8 @@ def main():
                 page.locator(f'#stage[data-style="{PILOT}"]').wait_for()
                 assert page.locator("#stage").get_attribute("data-variant") is None
                 assert page.locator("link[data-variant-stylesheet]").count() == 0
-                assert page.locator("#appearance-trigger").get_attribute("aria-disabled") == "false"
-                page.locator("#appearance-trigger").click()
+                assert page.locator("#appearance-options input[value=alternate]").is_enabled()
+                page.locator("#appearance-options input[value=alternate]").click()
                 page.wait_for_function("document.querySelector('#stage').dataset.variant === 'alternate'")
 
                 expected_colors = variants["alternate"]["colors"]
@@ -103,8 +103,8 @@ def main():
                 }""")
                 assert min(ratio[key] for key in ("textBg", "textSurface", "muted", "accent")) >= 4.5, ratio
                 assert ratio["border"] >= 3, ratio
-                assert page.locator("#appearance-options").count() == 0
-                assert page.locator("#appearance-trigger").get_attribute("aria-pressed") == "true"
+                assert page.locator("#appearance-options input").count() == 2
+                assert page.locator("#appearance-options input[value=alternate]").is_checked()
                 assert page.locator('link[data-variant-stylesheet="alternate"]').evaluate("e => e.sheet !== null")
                 assert page.evaluate(f"localStorage.getItem('coacus-appearance-{PILOT}')") == "alternate"
 
@@ -122,12 +122,12 @@ def main():
                 }""")
 
                 # A failed alternate stylesheet request must restore default atomically.
-                page.locator("#appearance-trigger").click()
+                page.locator("#appearance-options input[value=default]").click()
                 page.wait_for_function("!document.querySelector('#stage')?.dataset.variant")
                 page.route("**/styles/variants/swiss-web-minimalism.css*", lambda route: route.abort())
-                page.locator("#appearance-trigger").click()
+                page.locator("#appearance-options input[value=alternate]").click()
                 page.wait_for_function("""() => document.querySelector('#stage')?.dataset.variant === undefined
-                  && document.querySelector('#appearance-trigger')?.getAttribute('aria-pressed') === 'false'
+                  && !document.querySelector('#appearance-options input[value=alternate]').checked
                   && localStorage.getItem('coacus-appearance-swiss-web-minimalism') === 'default'""")
                 page.wait_for_timeout(100)
                 assert page.locator("link[data-variant-stylesheet]").count() == 0

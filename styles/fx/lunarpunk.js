@@ -7,7 +7,7 @@ export default function mount(stage, { variantId = 'default', colors = {} } = {}
   canvas.className = 'lunarpunk-canvas';
   canvas.setAttribute('aria-hidden', 'true');
   Object.assign(canvas.style, {
-    position: 'absolute',
+    position: 'fixed',
     inset: '0',
     width: '100%',
     height: '100%',
@@ -17,13 +17,14 @@ export default function mount(stage, { variantId = 'default', colors = {} } = {}
   });
 
   const parent = stage.querySelector('.content') || stage;
-  parent.style.position = 'relative';
   parent.insertBefore(canvas, parent.firstChild);
 
   const ctx = canvas.getContext('2d');
+  if (!ctx) { canvas.remove(); return; }
   const colorHue = (value, fallback) => {
     if (!value) return fallback;
     const probe = document.createElement('canvas').getContext('2d');
+    if (!probe) return fallback;
     probe.fillStyle = value;
     const match = probe.fillStyle.match(/^#([0-9a-f]{6})$/i);
     if (!match) return fallback;

@@ -280,7 +280,7 @@ def rendered_text_contrast(page):
       const walker=document.createTreeWalker(stage,NodeFilter.SHOW_TEXT), seen=new Set(), issues=[];
       while(walker.nextNode()) {
         const node=walker.currentNode, text=node.nodeValue.trim(), el=node.parentElement;
-        if(!text||!el||seen.has(el)) continue; seen.add(el);
+        if(!text||!el||seen.has(el)||el.closest(":disabled,[hidden]")) continue; seen.add(el);
         const cs=getComputedStyle(el), rect=el.getBoundingClientRect();
         if(cs.display==='none'||cs.visibility==='hidden'||Number(cs.opacity)===0||rect.width<2||rect.height<2) continue;
         const fill=cs.webkitTextFillColor && cs.webkitTextFillColor!=='currentcolor' ? cs.webkitTextFillColor : cs.color;
@@ -861,6 +861,15 @@ def motion_state(page, source, slug, failures):
         except Exception:
             failures.append({"slug": slug, "variant": "alternate", "motion": "alternate motion did not activate with reduced motion disabled"})
 
+    if "view(" in source["motion"]["element"]["trigger"] and element.count():
+        # Begin at entry, before a centered target is beyond its reveal range.
+        element.evaluate("""target => {
+          const stage = document.querySelector('#stage');
+          const offset = target.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+          stage.scrollTo({top:stage.scrollTop + offset - stage.clientHeight * .95,behavior:'instant'});
+        }""")
+        page.evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+
     # Scroll/view timelines advance only when their #stage source moves.
     element_before = read_element_motion(page, element_targets)
     background_before = read_background_motion(page, background_targets)
@@ -929,20 +938,15 @@ def run_matrix(fixture_root, slugs, sources, registry):
                     page.wait_for_function("slug => document.querySelector('#stage')?.dataset.style === slug", arg=slug)
                     page.wait_for_function("""slug => {
                       const stage = document.querySelector('#stage');
-                      const trigger = document.querySelector('#appearance-trigger');
-                      if (!stage || !trigger || trigger.getAttribute('aria-disabled') !== 'false') return false;
+                      const alternate = document.querySelector('#appearance-options input[value=alternate]');
+                      if (!stage || !alternate || alternate.disabled) return false;
                       const expectedAlternate = localStorage.getItem(`coacus-appearance-${slug}`) === 'alternate';
-                      return trigger.getAttribute('aria-pressed') === String(expectedAlternate)
+                      return alternate.checked === expectedAlternate
                         && stage.hasAttribute('data-variant') === expectedAlternate;
                     }""", arg=slug)
                     for state in STATES:
-                        if state == "default":
-                            page.locator("#appearance-trigger").evaluate("e => e.click()") if page.locator("#appearance-trigger").get_attribute("aria-pressed") == "true" else None
-                            page.wait_for_function("!document.querySelector('#stage')?.hasAttribute('data-variant')")
-                        else:
-                            if page.locator("#appearance-trigger").get_attribute("aria-pressed") != "true":
-                                page.locator("#appearance-trigger").evaluate("e => e.click()")
-                            page.wait_for_function("document.querySelector('#stage')?.dataset.variant === 'alternate'")
+                        page.locator(f'#appearance-options input[value="{state}"]').evaluate("element => element.click()")
+                        page.wait_for_function("state => (document.querySelector('#stage').dataset.variant || 'default') === state", arg=state)
                         page.evaluate('document.fonts.ready')
                         page.mouse.move(0,0)
                         page.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
@@ -973,8 +977,8 @@ def run_matrix(fixture_root, slugs, sources, registry):
                     if width == 1280:
                         motion_state(page, sources[slug], slug, failures)
                         # Leave this style in default before moving to the next style.
-                        if page.locator("#appearance-trigger").get_attribute("aria-pressed") == "true":
-                            page.locator("#appearance-trigger").evaluate("e => e.click()")
+                        if page.locator("#appearance-options input[value=alternate]").is_checked():
+                            page.locator("#appearance-options input[value=default]").evaluate("e => e.click()")
                             page.wait_for_function("!document.querySelector('#stage')?.hasAttribute('data-variant')")
             browser.close()
     finally:

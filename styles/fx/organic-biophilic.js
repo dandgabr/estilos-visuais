@@ -8,6 +8,7 @@ export default function mount(stage) {
   stage.prepend(canvas);
 
   const ctx = canvas.getContext('2d');
+  if (!ctx) { canvas.remove(); return; }
   let width = 0, height = 0;
   let rafId = null;
 

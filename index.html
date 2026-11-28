@@ -4,29 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estilos Visuais Coacus</title>
-<link rel="stylesheet" href="shell.css?v=theme-scenes-progress-20261019">
-<link rel="stylesheet" href="styles/base.css?v=theme-scenes-progress-20261019">
-<link rel="stylesheet" href="vendor/driver.css">
+<link rel="stylesheet" href="shell.css?v=studio-20261128">
+<link rel="stylesheet" href="styles/base.css?v=studio-20261128">
+<link rel="stylesheet" href="vendor/driver.css?v=studio-20261128">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232d5bff'/%3E%3C/svg%3E">
 </head>
 <body>
 <div class="shell">
+  <dialog id="catalog-dialog" aria-labelledby="catalog-title"></dialog>
   <aside id="gallery" data-i18n-attr="aria-label:gallery.label" aria-label="Galeria de estilos">
     <div class="gallery-head">
-      <h1>Estilos Coacus</h1>
-      <p id="count"></p>
+      <div class="catalog-heading">
+        <h1 id="catalog-title">Estilos Coacus</h1>
+        <button id="catalog-close" class="dialog-close" type="button" data-i18n-attr="aria-label:studio.close" hidden>×</button>
+      </div>
+      <p id="count" role="status"></p>
       <input id="search" type="search" data-i18n-attr="placeholder:gallery.search;aria-label:gallery.searchLabel" placeholder="Buscar estilo…" aria-label="Buscar estilo">
+      <label class="sr-only" for="category" data-i18n="studio.category">Categoria</label>
+      <select id="category"></select>
+      <button id="clear-filters" class="catalog-clear" type="button" data-i18n="studio.clear" hidden>Limpar filtros</button>
+      <p id="empty-results" data-i18n="studio.empty" hidden>Nenhum estilo encontrado.</p>
     </div>
-    <nav id="list"></nav>
+    <nav id="list" data-i18n-attr="aria-label:gallery.label"></nav>
   </aside>
 
   <div class="stage-col">
     <div class="stage-bar">
       <div class="stage-main-controls">
-        <button id="toggle" type="button" data-i18n="nav.styles" aria-expanded="true" aria-controls="gallery">☰ Estilos</button>
+        <button id="toggle" type="button" data-i18n="nav.styles" aria-expanded="false" aria-controls="catalog-dialog" aria-haspopup="dialog">☰ Estilos</button>
         <button id="prev" type="button" data-i18n-attr="aria-label:nav.previous" aria-label="Estilo anterior">←</button>
-        <div class="stage-title"><strong id="cur-name"></strong><span id="cur-desc"></span></div>
-        <a id="style-skill-link" class="style-skill-link" target="_blank" rel="noopener noreferrer" aria-label="Abrir skill deste estilo no Coacus" title="Abrir skill deste estilo no Coacus">
+        <div class="stage-title"><strong id="cur-name" tabindex="-1">Estilos Coacus</strong><span id="cur-desc"></span></div>
+        <a id="style-skill-link" hidden class="style-skill-link" target="_blank" rel="noopener noreferrer" aria-label="Abrir skill deste estilo no Coacus" title="Abrir skill deste estilo no Coacus">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20"/><path d="M9 8h6m-6 4h4"/></svg>
         </a>
         <button id="next" type="button" data-i18n-attr="aria-label:nav.next" aria-label="Próximo estilo">→</button>
@@ -56,26 +64,33 @@
             <p id="locale-effective" class="selector-status" aria-live="polite"></p>
           </div>
         </div>
-        <div class="selector">
-          <button id="appearance-trigger" type="button" class="selector-trigger appearance-toggle" aria-pressed="false" aria-describedby="appearance-state" aria-disabled="true">
-            <span data-i18n="appearance.toggle">Modo claro/escuro</span>
-          </button>
-          <span id="appearance-state" class="appearance-state" data-i18n="appearance.state.unavailable">Padrão · alternância indisponível</span>
-          <span id="appearance-live" class="sr-only" aria-live="polite" aria-atomic="true"></span>
-        </div>
+        <fieldset id="appearance-options" class="appearance-options" disabled>
+          <legend class="sr-only" data-i18n="studio.appearance">Aparência</legend>
+          <label><input type="radio" name="appearance" value="default" checked><span id="appearance-default"></span></label>
+          <label><input type="radio" name="appearance" value="alternate"><span id="appearance-alternate"></span></label>
+        </fieldset>
+        <button id="compare-trigger" class="selector-trigger" type="button" data-i18n="studio.compare" aria-haspopup="dialog" disabled>Comparar</button>
+        <button id="effects-toggle" class="selector-trigger" type="button" data-i18n="studio.pause" aria-pressed="false">Pausar efeitos</button>
+        <span id="appearance-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
+    </div>
+
+    <div id="studio-feedback" class="studio-feedback" hidden>
+      <span id="studio-message" role="status"></span>
+      <button id="studio-retry" class="shell-btn" type="button" data-i18n="studio.retry" hidden>Tentar novamente</button>
     </div>
 
     <!-- Mockup único, reutilizado por todos os estilos. #stage é o contêiner de rolagem. -->
     <div id="stage" data-style="">
+      <div class="fx-3d-poster" aria-hidden="true" hidden></div>
       <div class="app">
         <header class="topbar">
           <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Coacus Studio</span></div>
           <nav class="nav" role="tablist" data-i18n-attr="aria-label:mockup.views" aria-label="Visões do mockup">
             <button class="nav-tab is-active" role="tab" id="tab-painel" aria-selected="true" aria-controls="view-painel" data-view="painel" data-i18n="mockup.dashboard" type="button">Painel</button>
-            <button class="nav-tab" role="tab" id="tab-projetos" aria-selected="false" aria-controls="view-projetos" data-view="projetos" data-i18n="mockup.projects" type="button">Projetos</button>
-            <button class="nav-tab" role="tab" id="tab-equipe" aria-selected="false" aria-controls="view-equipe" data-view="equipe" data-i18n="mockup.team" type="button">Equipe</button>
-            <button class="nav-tab" role="tab" id="tab-relatorios" aria-selected="false" aria-controls="view-relatorios" data-view="relatorios" data-i18n="mockup.reports" type="button">Relatórios</button>
+            <button class="nav-tab" role="tab" id="tab-projetos" aria-selected="false" aria-controls="view-projetos" data-view="projetos" tabindex="-1" data-i18n="mockup.projects" type="button">Projetos</button>
+            <button class="nav-tab" role="tab" id="tab-equipe" aria-selected="false" aria-controls="view-equipe" data-view="equipe" tabindex="-1" data-i18n="mockup.team" type="button">Equipe</button>
+            <button class="nav-tab" role="tab" id="tab-relatorios" aria-selected="false" aria-controls="view-relatorios" data-view="relatorios" tabindex="-1" data-i18n="mockup.reports" type="button">Relatórios</button>
           </nav>
           <button class="btn btn-ghost" type="button">Entrar</button>
         </header>
@@ -90,7 +105,7 @@
               <div class="actions">
                 <button class="btn btn-primary" type="button">Começar agora</button>
                 <button class="btn btn-secondary" type="button">Ver documentação</button>
-                <button class="btn btn-ghost" type="button">Desativado</button>
+                <button class="btn btn-ghost" type="button" disabled>Desativado</button>
               </div>
             </section>
 
@@ -107,8 +122,8 @@
             <section aria-labelledby="t-recursos" data-label-scene="Cena ">
               <h2 class="section-title" id="t-recursos">Recursos</h2>
               <div class="grid">
-                <article class="card feature"><h3>Componentes vivos</h3><p>Botões, campos e tabelas que respondem ao estilo escolhido.</p><a class="link-more" href="#saiba-mais">Saiba mais →</a></article>
-                <article class="card feature"><h3>Tokens consistentes</h3><p>Cores, raios e sombras controlados por variáveis.</p><a class="link-more" href="#saiba-mais">Saiba mais →</a></article>
+                <article class="card feature"><h3>Componentes vivos</h3><p>Botões, campos e tabelas que respondem ao estilo escolhido.</p><a class="link-more" data-theme-skill target="_blank" rel="noopener noreferrer">Saiba mais →</a></article>
+                <article class="card feature"><h3>Tokens consistentes</h3><p>Cores, raios e sombras controlados por variáveis.</p><a class="link-more" data-theme-skill target="_blank" rel="noopener noreferrer">Saiba mais →</a></article>
                 <article class="card chart" data-label-chart="gráfico" role="img" aria-label="Gráfico de barras: crescimento mensal">
                   <h3>Crescimento mensal</h3>
                   <div class="bars" aria-hidden="true"><i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:42%"></i><i style="--h:70%"></i><i style="--h:62%"></i><i style="--h:88%"></i><i style="--h:100%"></i></div>
@@ -119,7 +134,7 @@
             <section class="split" data-label-scene="Cena ">
               <div class="panel" data-label-panel="formulário">
                 <h2>Novo projeto</h2>
-                <form onsubmit="return false">
+                <form>
                   <label>Nome <input type="text" placeholder="Meu projeto"></label>
                   <label>E-mail <input type="email" placeholder="voce@exemplo.com"></label>
                   <label>Categoria
@@ -454,8 +469,8 @@
 
         <footer class="footer" data-label-mode="-- NORMAL --" data-label-footer="Melhor visualizado em qualquer navegador · 88×31" data-label-last-modified="Última alteração: 2026-10-05 · palavras-chave: brutalismo, html, cru">© 2026 Coacus Studio · Demonstração de estilos visuais, acessibilidade e física de materiais.</footer>
 
-        <dialog id="modal" data-label-window="Confirmar.exe">
-          <h2>Confirmar ação</h2>
+        <dialog id="modal" aria-labelledby="modal-title" data-label-window="Confirmar.exe">
+          <h2 id="modal-title">Confirmar ação</h2>
           <p>Deseja publicar este projeto para toda a equipe?</p>
           <div class="actions"><button class="btn btn-ghost" id="close-modal" type="button">Cancelar</button><button class="btn btn-primary" id="ok-modal" type="button">Publicar</button></div>
         </dialog>
@@ -464,9 +479,16 @@
   </div>
 </div>
 
-<dialog id="help-dialog" class="shell-dialog">
+<dialog id="compare-dialog" aria-labelledby="compare-title">
+  <header class="dialog-head">
+    <h2 id="compare-title" data-i18n="studio.compare">Comparar</h2>
+    <button id="compare-close" class="dialog-close" type="button" data-i18n-attr="aria-label:studio.close" autofocus>×</button>
+  </header>
+  <div id="compare-results"></div>
+</dialog>
+<dialog id="help-dialog" class="shell-dialog" aria-labelledby="help-title">
   <div class="dialog-head">
-    <h2>💡 Ajuda & Guias Interativos</h2>
+    <h2 id="help-title">💡 Ajuda & Guias Interativos</h2>
     <button type="button" class="dialog-close" id="close-help-btn" aria-label="Fechar">✕</button>
   </div>
   <p class="dialog-desc">Escolha uma ação ou personalize a exibição de dicas:</p>
@@ -486,7 +508,7 @@
   </div>
 </dialog>
 
-<script src="vendor/driver.js"></script>
-<script type="module" src="app.js?v=theme-scenes-progress-20261019"></script>
+<script src="vendor/driver.js?v=studio-20261128"></script>
+<script type="module" src="app.js?v=studio-20261128"></script>
 </body>
 </html>

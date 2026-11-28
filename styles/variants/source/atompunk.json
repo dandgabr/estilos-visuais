@@ -91,47 +91,47 @@
   },
   "locales": {
     "pt-BR": {
-      "name": "Contraparte de revisão: Atompunk",
+      "name": "Alternativa",
       "description": "A proposta preserva os sinais de Cold-war instrumentation, radar geometry and calibrated dials, com paleta clara e composição instrument console; examine contraste, leitura e encaixe em telas pequenas."
     },
     "en-US": {
-      "name": "Review counterpart: Atompunk",
+      "name": "Alternate",
       "description": "This proposal keeps the visual cues of Cold-war instrumentation, radar geometry and calibrated dials, with a light palette and a instrument console composition; review contrast, reading flow and small-screen fit."
     },
     "es-ES": {
-      "name": "Variante para revisión: Atompunk",
+      "name": "Alternativa",
       "description": "La propuesta conserva los rasgos de Cold-war instrumentation, radar geometry and calibrated dials, con paleta clara y composición instrument console; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
     },
     "fr-FR": {
-      "name": "Variante à examiner: Atompunk",
+      "name": "Alternative",
       "description": "La proposition conserve les codes de Cold-war instrumentation, radar geometry and calibrated dials, avec une palette claire et une composition instrument console ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
     },
     "de-DE": {
-      "name": "Prüfvariante: Atompunk",
+      "name": "Alternativ",
       "description": "Der Entwurf bewahrt die Merkmale von Cold-war instrumentation, radar geometry and calibrated dials, mit einer helle Palette und einer Komposition als instrument console; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
     },
     "ru-RU": {
-      "name": "Вариант для проверки: Atompunk",
+      "name": "Альтернативное",
       "description": "Предложение сохраняет черты стиля Cold-war instrumentation, radar geometry and calibrated dials, используя светлую палитру и композицию «instrument console»; проверьте контраст, чтение и узкие экраны."
     },
     "ar-SA": {
-      "name": "نسخة للمراجعة: Atompunk",
+      "name": "البديل",
       "description": "يحافظ الاقتراح على سمات Cold-war instrumentation, radar geometry and calibrated dials، مع لوحة فاتحة وتكوين «instrument console»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
     },
     "hi-IN": {
-      "name": "समीक्षा विकल्प: Atompunk",
+      "name": "वैकल्पिक",
       "description": "यह प्रस्ताव Cold-war instrumentation, radar geometry and calibrated dials की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और instrument console संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
     },
     "zh-CN": {
-      "name": "待审阅的配色方案: Atompunk",
+      "name": "替代",
       "description": "此提案保留 Cold-war instrumentation, radar geometry and calibrated dials 的视觉特征，采用浅色色板与instrument console构图；请检查对比度、阅读流畅度和小屏适配。"
     },
     "ja-JP": {
-      "name": "レビュー用の対案: Atompunk",
+      "name": "別案",
       "description": "この案はCold-war instrumentation, radar geometry and calibrated dialsの視覚的特徴を保ち、ライト配色と「instrument console」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
     },
     "ko-KR": {
-      "name": "검토용 대안: Atompunk",
+      "name": "대체",
       "description": "이 제안은 Cold-war instrumentation, radar geometry and calibrated dials의 시각적 특징을 유지하면서 밝은 팔레트와 instrument console 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
     }
   },
@@ -156,47 +156,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-atompunk/SKILL.md",
+    "nearestStyle": "cassette-futurism",
+    "distinction": "gabinete de instrumentação com monitor e controles robustos",
+    "signatures": {
+      "composition": "composição de gabinete e monitor",
+      "typography": "rótulos de instrumento",
+      "materialOrInteraction": "rebites, baquelita e CRT"
+    },
+    "appearanceDifference": "No mobile: uma coluna compacta; no desktop: instrument console, com ordem hero/metrics/resources deliberadamente alterada.",
+    "effects": {
+      "default": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "rebites, baquelita e CRT",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "atompunk-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "670cc3609f2405d401bd15d286ca9622329941fa11a9e96f733dce70bd9a4a2b",
+  "contentDigest": "b9b64ace2c7dd98799e6d440fb83f41823f931a0cd41ddb9b0b4c8e62839dcc7",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "0fd477ead972bd077d654ceab8c4bf61fa6512f290148d1342d587bc02821962",
-  "contentDigest": "33cb3065aa370c365c49f9e52d53a2475c0f4064e1812fdd5aef1408a46d0bbc",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "33cb3065aa370c365c49f9e52d53a2475c0f4064e1812fdd5aef1408a46d0bbc",
+      "contentDigest": "b9b64ace2c7dd98799e6d440fb83f41823f931a0cd41ddb9b0b4c8e62839dcc7",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "33cb3065aa370c365c49f9e52d53a2475c0f4064e1812fdd5aef1408a46d0bbc",
+      "contentDigest": "b9b64ace2c7dd98799e6d440fb83f41823f931a0cd41ddb9b0b4c8e62839dcc7",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

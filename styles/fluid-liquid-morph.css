@@ -16,7 +16,7 @@
 
 /* Canvas dos metaballs dinâmicos interativos */
 #stage[data-style="fluid-liquid-morph"] .fx-liquid-canvas {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;

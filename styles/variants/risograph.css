@@ -60,3 +60,10 @@
  #stage[data-style="risograph"][data-variant="alternate"] #view-painel > .split > [data-label-panel="formulário"] { grid-area:form; }
  #stage[data-style="risograph"][data-variant="alternate"] #view-painel > .split > [data-label-panel="registro"] { grid-area:activity; }
 }
+
+@media (min-width: 1200px) {
+  #stage[data-style="risograph"][data-variant="alternate"] .hero .display {
+    font-size: clamp(2.2rem, 3.6vw, 3.85rem);
+    overflow-wrap: anywhere;
+  }
+}

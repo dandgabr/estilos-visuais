@@ -60,7 +60,7 @@ def run(slugs,output,width=1280):
                     for variant in matrix.STATES:
                         page.goto(f'{server.base_url}/#{slug}')
                         page.wait_for_function('s=>document.querySelector("#stage")?.dataset.style===s',arg=slug)
-                        if (page.locator('#appearance-trigger').get_attribute('aria-pressed')=='true')!=(variant=='alternate'):page.locator('#appearance-trigger').click()
+                        page.locator(f'#appearance-options input[value="{variant}"]').click()
                         page.wait_for_function('v=>(document.querySelector("#stage")?.dataset.variant==="alternate")===v',arg=variant=='alternate')
                         page.evaluate('document.fonts.ready')
                         page.mouse.move(0,0)

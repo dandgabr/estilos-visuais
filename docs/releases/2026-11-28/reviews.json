@@ -1,0 +1,46 @@
+{
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "swissAlternateCssSha256": "1708c68dd325cf53801205a787b4b70a8a295c9f68ab4b2855424300d86e708e",
+  "reviews": [
+    {
+      "reviewer": "qa-testing-specialist/implqa",
+      "role": "QA",
+      "verdict": "ACCEPT",
+      "observed": [
+        "Independent Chromium run passed 15 studio regressions on the frozen runtime.",
+        "Locale retry persisted French through reload, and the new oracle detected seeded tab obstruction and heading clipping.",
+        "Both Synthwave appearances fit at 320 px. Firefox rendered both Nordic comparison views in Arabic and restored focus.",
+        "The corrected Swiss rule scaled 0 → 0.524833 → 1 as the stage scrolled. Reduced motion retained the full line with animation disabled.",
+        "Three reworked alternate headlines fit at 1200, 1260 and 1280 px. Risograph default fits at 761, 768, 800 and 820 px.",
+        "With IntersectionObserver unavailable, Scrollytelling and Fluid Liquid Morph remained readable without animation, canvas or page errors."
+      ]
+    },
+    {
+      "reviewer": "design-qa-specialist/implux",
+      "role": "UX/UI",
+      "verdict": "ACCEPT",
+      "observed": [
+        "Visually scanned the 164 desktop dashboard captures and a mobile sample. Independently revisited changed areas on the final runtime.",
+        "Synthwave titles fit at 320 px in Portuguese, English and Arabic. Both Arabic Swiss Reports previews show the title at 320 × 380.",
+        "Rechecked catalog focus, comparison focus and scroll restoration, reduced-motion Scrollytelling entry and locale fallback.",
+        "Rendered Swiss alternate accent width progressed 42 → 286 px at 320 × 900 and 85 → 587 px at 1280 × 665. The reduced frame retained the full width.",
+        "Isometric, Risograph and Solarpunk alternate headings fit their own columns at 1200 and 1280 px in Portuguese, English and Arabic.",
+        "At 768 px both Risograph appearances fit in all three languages, and static no-IntersectionObserver samples remained readable."
+      ]
+    }
+  ],
+  "coverageNotes": [
+    "Reviewer verdicts apply to their observed scenarios. The per-appearance coverage comes from validation.json.",
+    "WebKit could not start on the review host. No comprehensive screen reader or hardware GPU performance claim."
+  ],
+  "headlineAlternateCssSha256": {
+    "isometric": "519a57a00a67a4a3fca564474f673c0065dbc652fc5660cc499c70e3f1e145e7",
+    "risograph": "9d602a693ca556f1c445bf6a4086f73c0a26c99a8b9de05fb7b0a24ff3ca930b",
+    "solarpunk": "6e47c5a9c7ed3074e338b05e35202d54b3f5717ebc16c805b2c496051ca3180f"
+  },
+  "engineeringReview": {
+    "reviewer": "project-reviewer/implcode",
+    "scope": "route concurrency, locale transaction, comparison lifecycle and release preflight",
+    "correctionsVerified": "Late locale, compare scroll, storage denial, route history and retry feedback were rechecked. Subsequent Micro-interactions translated-label case was fixed and added to the final Chromium suite."
+  }
+}

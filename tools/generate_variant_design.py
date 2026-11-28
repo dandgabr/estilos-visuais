@@ -15,8 +15,9 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 # Authored pairs live under `styles/variants/source/`; every generated variant
-# is copied from that directory and the canonical `styles/<slug>.css` is read-only.
+# is copied from that directory; default styles remain at `styles/<slug>.css`.
 SOURCE_DIR = Path("styles/variants/source")
+CATALOG = Path("styles/coacus-catalog.json")
 LOCALES = (
     "pt-BR", "en-US", "es-ES", "fr-FR", "de-DE", "ru-RU",
     "ar-SA", "hi-IN", "zh-CN", "ja-JP", "ko-KR",
@@ -37,6 +38,25 @@ REQUIRED_CSS_PALETTE_TOKENS = {
 }
 
 
+def catalog_manifest(root: Path = ROOT) -> dict[str, Any] | None:
+    path = root / CATALOG
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def verify_coacus_checkout(coacus: Path, catalog: dict[str, Any]) -> None:
+    revision = subprocess.check_output(["git", "-C", str(coacus), "rev-parse", "HEAD"], text=True).strip()
+    if revision != catalog["revision"]:
+        raise ValueError(f"Coacus checkout is {revision}, expected {catalog['revision']}")
+    index = (coacus / "catalog/INDEX.md").read_text(encoding="utf-8")
+    indexed = set(re.findall(r"^\| ui-style-([\w-]+) \|", index, re.MULTILINE))
+    sources = {p.parent.name.removeprefix("ui-style-") for p in coacus.glob("knowledge/skills/domains/design/ui-style-*/SKILL.md")}
+    if indexed != catalog["styles"].keys() or sources != indexed:
+        raise ValueError("Coacus style inventory differs from the pinned catalog")
+    for slug, meta in catalog["styles"].items():
+        if hashlib.sha256((coacus / meta["path"]).read_bytes()).hexdigest() != meta["sha256"]:
+            raise ValueError(f"{slug}: Coacus skill content differs from the pinned catalog")
+
+
 def canonical_slugs(root: Path = ROOT) -> list[str]:
     """Read slugs from the canonical JS registry without maintaining a shadow list."""
     script = "import {STYLES} from './styles/registry.js'; console.log(JSON.stringify(STYLES.map(style=>style.slug)));"
@@ -52,6 +72,11 @@ def canonical_slugs(root: Path = ROOT) -> list[str]:
     slugs = json.loads(result.stdout.strip().splitlines()[-1])
     if len(slugs) != len(set(slugs)):
         raise ValueError("canonical style registry contains duplicate slugs")
+    catalog = catalog_manifest(root)
+    if catalog and catalog["styles"].keys() != set(slugs):
+        missing = sorted(catalog["styles"].keys() - set(slugs))
+        unknown = sorted(set(slugs) - catalog["styles"].keys())
+        raise ValueError(f"registry does not match Coacus catalog; missing={missing}; unknown={unknown}")
     return slugs
 
 
@@ -103,6 +128,24 @@ def _validate_source(
             raise ValueError(f"{slug}: locale {locale} requires non-empty name and description")
     if not isinstance(data["sources"], list) or not data["sources"]:
         raise ValueError(f"{slug}: at least one cited source is required")
+    catalog = catalog_manifest(snapshot_root) if snapshot_root is not None else None
+    if catalog:
+        studio = data.get("studio") or {}
+        if studio.get("skillPath") != catalog["styles"][slug]["path"]:
+            raise ValueError(f"{slug}: missing canonical skill reference")
+        if studio.get("nearestStyle") not in (catalog["styles"].keys() - {slug}):
+            raise ValueError(f"{slug}: invalid comparison style")
+        signals = studio.get("signatures") or {}
+        if set(signals) != {"composition", "typography", "materialOrInteraction"} or not all(signals.values()):
+            raise ValueError(f"{slug}: incomplete design signatures")
+        if not studio.get("appearanceDifference") or not studio.get("distinction"):
+            raise ValueError(f"{slug}: incomplete distinction")
+        effects = studio.get("effects") or {}
+        if set(effects) != {"default", "alternate"} or any(
+            not all(effect.get(key) for key in ("type", "view", "target", "trigger", "outcome", "fallback"))
+            for effect in effects.values()
+        ):
+            raise ValueError(f"{slug}: incomplete effect contract")
     if data["status"] == "approved":
         _validate_approval(data, slug, css_path, snapshot_root=snapshot_root)
     return data
@@ -248,6 +291,11 @@ def snapshot_digest(root: Path) -> str:
              root / "i18n" / "index.js", root / "tools" / "generate_variant_design.py"]
     paths.extend(sorted((root / "styles").glob("*.css")))
     paths.extend(sorted((root / "styles" / "fx").rglob("*.js")))
+    paths.extend(root.glob("studio-*.js"))
+    paths.extend(sorted((root / "vendor").glob("*")))
+    paths.extend(sorted((root / "assets").rglob("*")))
+    paths.extend(path for path in (root / CATALOG, root / "CNAME") if path.is_file())
+    paths = [path for path in paths if not path.is_dir()]
     paths.extend(root / "i18n" / "locales" / f"{locale}.js" for locale in LOCALES)
     unique = sorted({path.resolve() for path in paths})
     if not unique or any(not path.is_file() for path in unique):
@@ -311,6 +359,8 @@ def generated_artifact_digest(data: dict[str, Any], css_text: str) -> str:
         "backgroundTarget": data["motion"]["background"]["selector"],
         "cssSha256": hashlib.sha256(css_text.encode("utf-8")).hexdigest(),
     }
+    if "studio" in data:
+        projection["studioEffect"] = data["studio"]["effects"]["alternate"]
     serialized = json.dumps(projection, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
 
@@ -332,6 +382,8 @@ def build_registry(
         default_entry: dict[str, Any] = {"id": "default", "status": "canonical"}
         if source:
             default_entry["polarity"] = source["classification"]["defaultPolarity"]
+            if "studio" in source:
+                default_entry["studioEffect"] = source["studio"]["effects"]["default"]
         entries: dict[str, Any] = {"default": default_entry}
         if source and (source["status"] == "approved" or environment == "review"):
             css_path = (source_dir / f"{slug}.css") if source_dir else ROOT / "styles/variants/source" / f"{slug}.css"
@@ -362,6 +414,8 @@ def build_registry(
                 "contentDigest": current_content,
                 "generatedDigest": source.get("generatedDigest") or generated_artifact_digest(source, css_text),
             }
+            if "studio" in source:
+                entry["studioEffect"] = source["studio"]["effects"]["alternate"]
             if current_snapshot:
                 entry["snapshotDigest"] = current_snapshot
             entries["alternate"] = entry
@@ -457,9 +511,9 @@ def write_locale_outputs(
 
 def validate_release(sources: dict[str, dict[str, Any]], slugs: list[str]) -> None:
     approved = [slug for slug in slugs if slug in sources and sources[slug]["status"] == "approved"]
-    if len(slugs) != 82 or len(approved) != 82:
+    if not slugs or set(approved) != set(slugs):
         raise ValueError(
-            "release requires 82 approved alternates; "
+            f"release requires {len(slugs)} approved alternates; "
             f"found {len(approved)} approved source(s) for {len(slugs)} canonical style(s)"
         )
 
@@ -515,6 +569,7 @@ def create_review_root(review_root: Path, slugs: list[str]) -> Path:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--coacus-root", type=Path, help="verify the pinned Coacus source checkout")
     parser.add_argument("--release", action="store_true", help="require and emit a complete approved release registry")
     parser.add_argument("--review-root", type=Path, help="create an isolated local review fixture at this path")
     parser.add_argument("--slugs", nargs="+", help="limit a review fixture to these canonical slugs")
@@ -524,6 +579,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     slugs = canonical_slugs()
+    if args.coacus_root:
+        verify_coacus_checkout(args.coacus_root, catalog_manifest())
+        if not args.release and not args.review_root:
+            print(f"Pinned Coacus inventory verified: {len(slugs)} styles")
+            return 0
     if args.slugs:
         unknown = sorted(set(args.slugs) - set(slugs))
         if unknown:

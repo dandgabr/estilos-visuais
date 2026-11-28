@@ -43,8 +43,7 @@ class DashboardColumnAlignment(unittest.TestCase):
                         for slug in SLUGS:
                             page.goto(f"{server.base_url}/#{slug}")
                             page.wait_for_function("s=>document.querySelector('#stage')?.dataset.style===s",arg=slug)
-                            if page.locator('#appearance-trigger').get_attribute('aria-pressed')!='true':
-                                page.locator('#appearance-trigger').click()
+                            page.locator("#appearance-options input[value=alternate]").click()
                             page.wait_for_function("document.querySelector('#stage')?.dataset.variant==='alternate'")
                             page.evaluate('document.fonts.ready')
                             page.mouse.move(0,0)

@@ -42,7 +42,7 @@ def main():
        page.add_init_script("localStorage.clear(); sessionStorage.clear(); localStorage.setItem('coacus-welcome-tour','true'); localStorage.setItem('coacus-auto-tour','false')")
        page.goto(f'http://127.0.0.1:{a.port}/#{slug}',wait_until='networkidle');page.wait_for_function('(s)=>document.querySelector("#stage")?.dataset.style===s',arg=slug,timeout=10000)
        if variant!='default':
-        page.locator('#appearance-trigger').click(); radio=page.locator(f'#appearance-options input[name="appearance"][value="{variant}"]');radio.wait_for(state='visible',timeout=5000);radio.check();page.wait_for_function('(v)=>document.querySelector("#stage")?.dataset.variant===v',arg=variant,timeout=10000)
+        radio=page.locator(f'#appearance-options input[name="appearance"][value="{variant}"]');radio.wait_for(state='visible',timeout=5000);radio.check();page.wait_for_function('(v)=>document.querySelector("#stage")?.dataset.variant===v',arg=variant,timeout=10000)
        else: page.wait_for_function("!document.querySelector('#stage')?.hasAttribute('data-variant')",timeout=5000)
        page.wait_for_timeout(250)
        state=page.evaluate(COLLECT);items=[]

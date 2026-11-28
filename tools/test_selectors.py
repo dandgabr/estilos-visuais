@@ -75,48 +75,24 @@ def main(base_url='http://127.0.0.1:8000'):
         assert page.url == initial_url
         assert page.locator('#stage').get_attribute('data-variant') is None
 
-        appearance = page.locator('#appearance-trigger')
-        assert appearance.get_attribute('aria-pressed') == 'false'
-        assert appearance.get_attribute('aria-describedby')
-        assert appearance.inner_text().strip() == 'Modo claro/escuro'
-        assert page.locator('#appearance-panel').count() == 0
-        assert page.locator('#appearance-options input[type=radio]').count() == 0
-        assert page.locator('#appearance-reset').count() == 0
-        live = page.locator('#appearance-live')
-        assert live.get_attribute('aria-live') == 'polite'
-        assert live.get_attribute('aria-atomic') == 'true'
-        state_id = appearance.get_attribute('aria-describedby')
-        assert state_id
-        assert 'Padrão' in page.locator(f'#{state_id}').inner_text()
-
-        appearance.focus()
-        if appearance.get_attribute('aria-disabled') == 'true':
-            # A default-only fixture must fail closed for every activation path.
-            appearance.dispatch_event('click')
-            page.keyboard.press('Enter')
-            page.keyboard.press('Space')
-        else:
-            # Approved releases must support both pointer and keyboard activation.
+        appearance = page.locator("#appearance-options input[value=alternate]")
+        standard = page.locator("#appearance-options input[value=default]")
+        assert standard.is_checked()
+        assert page.locator('#appearance-options input[type=radio]').count() == 2
+        assert 'Padrão' in page.locator('#appearance-default').inner_text()
+        if appearance.is_enabled():
             appearance.click()
             page.wait_for_function("document.querySelector('#stage').dataset.variant==='alternate'")
-            page.keyboard.press('Enter')
-            page.wait_for_function("!document.querySelector('#stage').dataset.variant")
+            standard.focus()
             page.keyboard.press('Space')
-            page.wait_for_function("document.querySelector('#stage').dataset.variant==='alternate'")
-            appearance.click()
             page.wait_for_function("!document.querySelector('#stage').dataset.variant")
-        assert appearance.get_attribute('aria-pressed') == 'false'
-        assert appearance.evaluate('e => document.activeElement === e')
+        assert standard.is_checked()
         assert page.locator('#stage').get_attribute('data-variant') is None
-        assert 'Padrão' in page.locator(f'#{state_id}').inner_text()
         assert page.evaluate("localStorage.getItem('coacus-appearance-nordic')") == 'default'
-
         for width in (320, 375, 768, 1280):
             page.set_viewport_size({'width': width, 'height': 740})
-            box = appearance.bounding_box()
+            box = appearance.locator('..').bounding_box()
             assert box['width'] >= 44 and box['height'] >= 44, (width, box)
-        page.keyboard.press('ArrowRight')
-        assert page.locator('#stage').get_attribute('data-style') == 'nordic'
 
         language.click()
         page.locator('#locale-options input[value="ar-SA"]').check()
@@ -127,7 +103,7 @@ def main(base_url='http://127.0.0.1:8000'):
         for width in (320, 375, 768, 1280):
             page.set_viewport_size({'width': width, 'height': 740})
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'horizontal page overflow at {width}px'
-            for selector in ('#prev', '#next', '#tour-btn', '#style-skill-link', '#locale-trigger', '#appearance-trigger'):
+            for selector in ('#prev', '#next', '#tour-btn', '#style-skill-link', '#locale-trigger', '#appearance-options'):
                 box = page.locator(selector).bounding_box()
                 assert box['width'] >= 44 and box['height'] >= 44, (width, selector, box)
             assert page.locator('#cur-name').is_visible()

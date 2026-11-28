@@ -1,4 +1,4 @@
-"""A wheel gesture advances between full-width story scenes in both modes."""
+"""Native wheel scrolling and explicit scene jumps in both appearances."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -21,14 +21,14 @@ class StoryScenes(unittest.TestCase):
                             page.set_viewport_size({'width':width,'height':height})
                             page.goto(f'{server.base_url}/#scrollytelling')
                             page.wait_for_function("document.querySelector('#stage')?.dataset.style==='scrollytelling'")
-                            if (page.locator('#appearance-trigger').get_attribute('aria-pressed')=='true')!=(variant=='alternate'):page.locator('#appearance-trigger').click()
+                            page.locator(f'#appearance-options input[value="{variant}"]').click()
                             page.wait_for_function('v=>(document.querySelector("#stage")?.dataset.variant==="alternate")===v',arg=variant=='alternate')
                             page.locator('.nav-tab[data-view="painel"]').click()
                             page.wait_for_function("document.querySelector('#stage')?.dataset.fx==='on'")
                             page.evaluate('document.fonts.ready')
                             page.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
                             stage=page.locator('#stage')
-                            self.assertEqual(stage.evaluate('e=>getComputedStyle(e).scrollSnapType'),'y mandatory')
+                            self.assertEqual(stage.evaluate('e=>getComputedStyle(e).scrollSnapType'),'none')
                             stage.evaluate('e=>e.scrollTo({top:0,behavior:"instant"})')
                             boxes=page.locator('#view-painel > section').evaluate_all('es=>es.map(e=>({top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom,left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right}))')
                             with self.subTest(variant=variant,viewport=(width,height)):
@@ -37,9 +37,11 @@ class StoryScenes(unittest.TestCase):
                                 self.assertAlmostEqual(boxes[0]['right'],boxes[1]['right'],delta=2)
                             r=stage.bounding_box();page.mouse.move(r['x']+r['width']/2,r['y']+r['height']/2)
                             page.mouse.wheel(0,220)
-                            with self.subTest(variant=variant,viewport=(width,height),action='wheel advances one scene'):
+                            page.wait_for_function("document.querySelector('#stage').scrollTop > 0")
+                            page.locator('.fx-st-dots button').nth(1).click()
+                            with self.subTest(variant=variant,viewport=(width,height),action='chapter button advances one scene'):
                                 try:
-                                    page.wait_for_function("""()=>{const stage=document.querySelector('#stage'),scene=document.querySelector('#view-painel > section:nth-of-type(2)');return Math.abs(scene.getBoundingClientRect().top-stage.getBoundingClientRect().top-parseFloat(getComputedStyle(stage).scrollPaddingTop))<3}""",timeout=4000)
+                                    page.wait_for_function("""()=>{const stage=document.querySelector('#stage'),scene=document.querySelector('#view-painel > section:nth-of-type(2)');return Math.abs(scene.getBoundingClientRect().top-stage.getBoundingClientRect().top-(parseFloat(getComputedStyle(stage).scrollPaddingTop) || 0))<3}""",timeout=4000)
                                 except Exception:
                                     self.fail(page.evaluate("""()=>{const s=document.querySelector('#stage'),r=s.getBoundingClientRect();return {scroll:s.scrollTop,height:s.clientHeight,offset:getComputedStyle(s).scrollPaddingTop,scenes:[...document.querySelectorAll('#view-painel > section')].map(e=>({top:e.getBoundingClientRect().top-r.top,height:e.getBoundingClientRect().height}))}}"""))
                             # Hit testing includes the real stacking contexts of the menu.

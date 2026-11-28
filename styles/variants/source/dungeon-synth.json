@@ -91,47 +91,47 @@
   },
   "locales": {
     "pt-BR": {
-      "name": "Contraparte de revisão: Dungeon Synth",
+      "name": "Alternativa",
       "description": "A proposta preserva os sinais de A stone crypt palette with quiet runic dividers, com paleta clara e composição crypt hall; examine contraste, leitura e encaixe em telas pequenas."
     },
     "en-US": {
-      "name": "Review counterpart: Dungeon Synth",
+      "name": "Alternate",
       "description": "This proposal keeps the visual cues of A stone crypt palette with quiet runic dividers, with a light palette and a crypt hall composition; review contrast, reading flow and small-screen fit."
     },
     "es-ES": {
-      "name": "Variante para revisión: Dungeon Synth",
+      "name": "Alternativa",
       "description": "La propuesta conserva los rasgos de A stone crypt palette with quiet runic dividers, con paleta clara y composición crypt hall; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
     },
     "fr-FR": {
-      "name": "Variante à examiner: Dungeon Synth",
+      "name": "Alternative",
       "description": "La proposition conserve les codes de A stone crypt palette with quiet runic dividers, avec une palette claire et une composition crypt hall ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
     },
     "de-DE": {
-      "name": "Prüfvariante: Dungeon Synth",
+      "name": "Alternativ",
       "description": "Der Entwurf bewahrt die Merkmale von A stone crypt palette with quiet runic dividers, mit einer helle Palette und einer Komposition als crypt hall; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
     },
     "ru-RU": {
-      "name": "Вариант для проверки: Dungeon Synth",
+      "name": "Альтернативное",
       "description": "Предложение сохраняет черты стиля A stone crypt palette with quiet runic dividers, используя светлую палитру и композицию «crypt hall»; проверьте контраст, чтение и узкие экраны."
     },
     "ar-SA": {
-      "name": "نسخة للمراجعة: Dungeon Synth",
+      "name": "البديل",
       "description": "يحافظ الاقتراح على سمات A stone crypt palette with quiet runic dividers، مع لوحة فاتحة وتكوين «crypt hall»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
     },
     "hi-IN": {
-      "name": "समीक्षा विकल्प: Dungeon Synth",
+      "name": "वैकल्पिक",
       "description": "यह प्रस्ताव A stone crypt palette with quiet runic dividers की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और crypt hall संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
     },
     "zh-CN": {
-      "name": "待审阅的配色方案: Dungeon Synth",
+      "name": "替代",
       "description": "此提案保留 A stone crypt palette with quiet runic dividers 的视觉特征，采用浅色色板与crypt hall构图；请检查对比度、阅读流畅度和小屏适配。"
     },
     "ja-JP": {
-      "name": "レビュー用の対案: Dungeon Synth",
+      "name": "別案",
       "description": "この案はA stone crypt palette with quiet runic dividersの視覚的特徴を保ち、ライト配色と「crypt hall」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
     },
     "ko-KR": {
-      "name": "검토용 대안: Dungeon Synth",
+      "name": "대체",
       "description": "이 제안은 A stone crypt palette with quiet runic dividers의 시각적 특징을 유지하면서 밝은 팔레트와 crypt hall 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
     }
   },
@@ -156,47 +156,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-dungeon-synth/SKILL.md",
+    "nearestStyle": "dark-fantasy",
+    "distinction": "textura noturna de cripta com marcas e sinais rúnicos",
+    "signatures": {
+      "composition": "composição de cripta e inventário",
+      "typography": "rótulos rúnicos ou góticos",
+      "materialOrInteraction": "pedra, marcas e vinhetas lo-fi"
+    },
+    "appearanceDifference": "No mobile: uma coluna compacta; no desktop: crypt hall, com ordem hero/metrics/resources deliberadamente alterada.",
+    "effects": {
+      "default": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "pedra, marcas e vinhetas lo-fi",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "dungeon-synth-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "cb732a617fdf1f42f2bd56de45983aad7b73616d4c7a28b907d609e8b529f608",
+  "contentDigest": "301f124a75095f70c1b0f8c514d6bea692a0d2ac4a140ab7d73e96b8ff28a3e2",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "0d94441bd5780e1b98fd312355156733c65b2d77140390e5869fe94b06a56a2e",
-  "contentDigest": "57cc4bbaae1ee7c388e6b5c7a0634e56c6dc97bd46fc048a91b9e683007f86e9",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "57cc4bbaae1ee7c388e6b5c7a0634e56c6dc97bd46fc048a91b9e683007f86e9",
+      "contentDigest": "301f124a75095f70c1b0f8c514d6bea692a0d2ac4a140ab7d73e96b8ff28a3e2",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "57cc4bbaae1ee7c388e6b5c7a0634e56c6dc97bd46fc048a91b9e683007f86e9",
+      "contentDigest": "301f124a75095f70c1b0f8c514d6bea692a0d2ac4a140ab7d73e96b8ff28a3e2",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

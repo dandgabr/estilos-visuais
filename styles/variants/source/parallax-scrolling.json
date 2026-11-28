@@ -91,47 +91,47 @@
   },
   "locales": {
     "pt-BR": {
-      "name": "Contraparte de revisão: Parallax Scrolling",
+      "name": "Alternativa",
       "description": "A proposta preserva os sinais de A layered dusk panorama with distinct horizon bands, com paleta clara e composição story panorama; examine contraste, leitura e encaixe em telas pequenas."
     },
     "en-US": {
-      "name": "Review counterpart: Parallax Scrolling",
+      "name": "Alternate",
       "description": "This proposal keeps the visual cues of A layered dusk panorama with distinct horizon bands, with a light palette and a story panorama composition; review contrast, reading flow and small-screen fit."
     },
     "es-ES": {
-      "name": "Variante para revisión: Parallax Scrolling",
+      "name": "Alternativa",
       "description": "La propuesta conserva los rasgos de A layered dusk panorama with distinct horizon bands, con paleta clara y composición story panorama; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
     },
     "fr-FR": {
-      "name": "Variante à examiner: Parallax Scrolling",
+      "name": "Alternative",
       "description": "La proposition conserve les codes de A layered dusk panorama with distinct horizon bands, avec une palette claire et une composition story panorama ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
     },
     "de-DE": {
-      "name": "Prüfvariante: Parallax Scrolling",
+      "name": "Alternativ",
       "description": "Der Entwurf bewahrt die Merkmale von A layered dusk panorama with distinct horizon bands, mit einer helle Palette und einer Komposition als story panorama; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
     },
     "ru-RU": {
-      "name": "Вариант для проверки: Parallax Scrolling",
+      "name": "Альтернативное",
       "description": "Предложение сохраняет черты стиля A layered dusk panorama with distinct horizon bands, используя светлую палитру и композицию «story panorama»; проверьте контраст, чтение и узкие экраны."
     },
     "ar-SA": {
-      "name": "نسخة للمراجعة: Parallax Scrolling",
+      "name": "البديل",
       "description": "يحافظ الاقتراح على سمات A layered dusk panorama with distinct horizon bands، مع لوحة فاتحة وتكوين «story panorama»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
     },
     "hi-IN": {
-      "name": "समीक्षा विकल्प: Parallax Scrolling",
+      "name": "वैकल्पिक",
       "description": "यह प्रस्ताव A layered dusk panorama with distinct horizon bands की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और story panorama संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
     },
     "zh-CN": {
-      "name": "待审阅的配色方案: Parallax Scrolling",
+      "name": "替代",
       "description": "此提案保留 A layered dusk panorama with distinct horizon bands 的视觉特征，采用浅色色板与story panorama构图；请检查对比度、阅读流畅度和小屏适配。"
     },
     "ja-JP": {
-      "name": "レビュー用の対案: Parallax Scrolling",
+      "name": "別案",
       "description": "この案はA layered dusk panorama with distinct horizon bandsの視覚的特徴を保ち、ライト配色と「story panorama」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
     },
     "ko-KR": {
-      "name": "검토용 대안: Parallax Scrolling",
+      "name": "대체",
       "description": "이 제안은 A layered dusk panorama with distinct horizon bands의 시각적 특징을 유지하면서 밝은 팔레트와 story panorama 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
     }
   },
@@ -156,47 +156,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-parallax-scrolling/SKILL.md",
+    "nearestStyle": "scrollytelling",
+    "distinction": "camadas simultâneas respondem à rolagem com profundidade diferente",
+    "signatures": {
+      "composition": "planos sequenciais de profundidade",
+      "typography": "leitura em primeiro plano",
+      "materialOrInteraction": "camadas com velocidades diferentes"
+    },
+    "appearanceDifference": "No mobile: uma coluna compacta; no desktop: story panorama, com ordem hero/metrics/resources deliberadamente alterada.",
+    "effects": {
+      "default": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "camadas com velocidades diferentes",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "parallax-scrolling-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "515f406691a278f4a09350c4fc505bc0eda2b823fc2d9b8dd3c29f263ac13a29",
+  "contentDigest": "2e87f95d54dfaef6383f3bab5580a1c10bcff3f158d3ab4f5d72c6d0fcf6b8c0",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "d3ebbdb85d9321ad5c3c40f985233cef00b53e6811239230c8287757cc7b68f5",
-  "contentDigest": "90b848b26e41ccc6c8271812c030329eecf6bf3277b7df4bdc5626d78249aefc",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "90b848b26e41ccc6c8271812c030329eecf6bf3277b7df4bdc5626d78249aefc",
+      "contentDigest": "2e87f95d54dfaef6383f3bab5580a1c10bcff3f158d3ab4f5d72c6d0fcf6b8c0",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "90b848b26e41ccc6c8271812c030329eecf6bf3277b7df4bdc5626d78249aefc",
+      "contentDigest": "2e87f95d54dfaef6383f3bab5580a1c10bcff3f158d3ab4f5d72c6d0fcf6b8c0",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

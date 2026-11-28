@@ -1,5 +1,5 @@
 // Ripple em botões, hover magnético, feedback loading→sucesso no envio do formulário.
-export default function mount(stage) {
+export default function mount(stage, { strings }) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const timers = new Set();
   const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); };
@@ -26,12 +26,12 @@ export default function mount(stage) {
   const onClick = (e) => {
     const b = e.target.closest?.('form .btn-primary');
     if (!b || b.dataset.state) return;
-    const label = b.textContent; restore.set(b, label);
-    b.dataset.state = 'loading'; b.textContent = 'Criando…'; b.setAttribute('aria-busy', 'true');
-    later(() => { b.dataset.state = 'success'; b.textContent = 'Projeto criado'; b.removeAttribute('aria-busy'); }, 1000);
+    restore.set(b, [...b.childNodes].filter((node) => !node.classList?.contains('fx-ripple')));
+    b.dataset.state = 'loading'; b.textContent = strings.loading; b.setAttribute('aria-busy', 'true');
+    later(() => { b.dataset.state = 'success'; b.textContent = strings.complete; b.removeAttribute('aria-busy'); }, 1000);
     later(() => reset(b), 2600);
   };
-  const reset = (b) => { if (restore.has(b)) { b.textContent = restore.get(b); restore.delete(b); } delete b.dataset.state; b.removeAttribute('aria-busy'); };
+  const reset = (b) => { if (restore.has(b)) { b.replaceChildren(...restore.get(b)); restore.delete(b); } delete b.dataset.state; b.removeAttribute('aria-busy'); };
 
   stage.addEventListener('pointerdown', onDown);
   stage.addEventListener('pointermove', onMove);

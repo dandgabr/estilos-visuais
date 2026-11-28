@@ -62,3 +62,10 @@
 
 /* Contrast over the actual painted background. */
 #stage[data-style="isometric"][data-variant="alternate"] thead th { background:var(--surface-2)!important; }
+
+@media (min-width: 1200px) {
+  #stage[data-style="isometric"][data-variant="alternate"] .hero .display {
+    font-size: clamp(1.9rem, 2.9vw, 3.3rem);
+    overflow-wrap: anywhere;
+  }
+}

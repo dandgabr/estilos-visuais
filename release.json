@@ -1,10 +1,13 @@
 {
-  "release": "2026-10-19-theme-pairs",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "release": "2026-11-28-coacus-studio",
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "coacusRevision": "28bcb254699db062ae179764bbdc3c772bb682f9",
   "themes": 82,
   "appearances": [
     "default",
     "alternate"
   ],
-  "domain": "estilos.dan.seg.br"
+  "domain": "estilos.dan.seg.br",
+  "validation": "docs/releases/2026-11-28/validation.json",
+  "reviews": "docs/releases/2026-11-28/reviews.json"
 }

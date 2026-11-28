@@ -77,8 +77,7 @@ def run(slugs,output,capture=True):
                             page.goto(f'{server.base_url}/#{slug}')
                             page.wait_for_function('s=>document.querySelector("#stage")?.dataset.style===s',arg=slug)
                             expected=state=='alternate'
-                            if (page.locator('#appearance-trigger').get_attribute('aria-pressed')=='true')!=expected:
-                                page.locator('#appearance-trigger').click()
+                            page.locator(f'#appearance-options input[value="{state}"]').click()
                             page.wait_for_function('v=>(document.querySelector("#stage")?.dataset.variant==="alternate")===v',arg=expected)
                             page.evaluate('document.fonts.ready')
                             page.locator('#stage').evaluate('e=>e.scrollTop=0')

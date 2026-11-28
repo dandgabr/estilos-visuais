@@ -8,7 +8,7 @@ from chromium_runtime import chromium_executable
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://github.com/dandgabr/Coacus/blob/main/knowledge/skills/domains/design/"
+BASE = "https://github.com/dandgabr/Coacus/blob/28bcb254699db062ae179764bbdc3c772bb682f9/knowledge/skills/domains/design/"
 
 
 def main():

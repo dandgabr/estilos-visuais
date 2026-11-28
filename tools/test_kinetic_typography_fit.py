@@ -22,7 +22,7 @@ class KineticFit(unittest.TestCase):
                             page.set_viewport_size({'width':w,'height':h})
                             page.goto(f'{server.base_url}/#kinetic-typography')
                             page.wait_for_function("document.querySelector('#stage')?.dataset.style==='kinetic-typography'")
-                            if page.locator('#appearance-trigger').get_attribute('aria-pressed')!='true':page.locator('#appearance-trigger').click()
+                            page.locator("#appearance-options input[value=alternate]").click()
                             page.wait_for_function("document.querySelector('#stage')?.dataset.variant==='alternate'")
                             page.locator('.kt-word').first.wait_for()
                             page.evaluate('document.fonts.ready')

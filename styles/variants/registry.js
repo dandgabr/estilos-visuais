@@ -5,7 +5,15 @@ export const VARIANTS = {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "filetes finos de registro",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -196,16 +204,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#t-recursos::before",
       "backgroundTarget": "#stage::before",
-      "contentDigest": "f4c81eec82523dbdc44a0028c79375d4ec749bab5a1727f8f863cd4075e6c3f8",
-      "generatedDigest": "17a124412274b50e6f1892eca15182a3b005c8280ef9d4b16d0675424081bdcb",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "b322eb75e86cf060601b2cd6042b04f5e85503a0c536622ba3ed4b5d714a63ae",
+      "generatedDigest": "24306f65e55cad4695771b2e1a26b90d6de855aa46f89fa55859ec26697d4abb",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#t-recursos::before",
+        "trigger": "CSS view(block) timeline do título enquanto #t-recursos entra no scrollport #stage; revela a linha de forma linear entre entry 0% e entry 80%. Não dispara ao alternar modo nem por relógio independente.",
+        "outcome": "swiss-rule-reveal",
+        "fallback": "Sem suporte a view timelines, a linha fica visível em largura completa e estática; título, leitura e foco mantêm o fluxo normal."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "nordic": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "superfícies foscas acolhedoras",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -399,16 +423,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "f461843355a1f5375975d18417968b72510de4c38f4dedfba5b1ccf398aaf7a1",
-      "generatedDigest": "0fcac53411fccc7bcbab867879f3da6328f9db687e8fe131deee53895b6df14a",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "888b7f3766cef535d4c550ea4e9f6e48fbe4d97c724a0876f47009b3d0f2aa49",
+      "generatedDigest": "9016e0b5ce5117e61b1013a72c021a74f57e1aad17b82be43e762a643449382e",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando cada cartão KPI cruza o limiar de visibilidade na viewport (#stage), conforme IntersectionObserver do runtime.",
+        "outcome": "nordic-kpi-arrive",
+        "fallback": "Sem IntersectionObserver, o runtime calcula visibilidade por geometria e dispara a mesma entrada; sem JavaScript, todos os KPIs permanecem estáticos e visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "flat-design": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "superfícies planas sem relevo",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -568,16 +608,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "08315b6951015ee9122078370c0573ba02f05a51146a9f48ecb74c8b03469c66",
-      "generatedDigest": "e36d6112b919fd9d9f9b54ca791a572278782b57d9dcf5c9324dee0920bd38de",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "db5072055e26f3260f157c624a4222ec440227420f2a6f98686385af942c52d3",
+      "generatedDigest": "ecb679d8e81f09e7494ff6ffb920f6357e349850b1a0be0c356f2ecd5695815f",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "flat-design-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "calm-quiet-ui": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "bordas de baixo estímulo",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -737,16 +793,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "004d9990afb9037bdb4f75e06c31882479da02d724b3db376bbcae5b202f14e7",
-      "generatedDigest": "06cc458eb31b9c03a13ca8efffbff8fd28023c7042d76eb08ae1379da179122d",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "8eb6aae0e2c171c085b46dff14e9afffe4d89ede5b4975d56d74f87bd73fe084",
+      "generatedDigest": "36a65327f4f70693512aefb79a005fc87de71fa1ac4fe87c6c7c23e11a92a315",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "calm-quiet-ui-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "linear-saas": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "painéis de borda fina",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -906,16 +978,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "0332dd04b2fe362d0a9cfaf5ac7bdd1b5b898532fef5ff93c45b31f24996f887",
-      "generatedDigest": "b744b7954988e15b6e4f92391b7ed5758fc556b1ff279119db9bd32b9c032cf5",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "19b5848269f5c90dbbc39d3c4ca5c1d36e395a46ad9efd0f299f9696564346cb",
+      "generatedDigest": "9e90619d77e1b48e99f2de1017c49655b7e311e8b2e169ec73f72c63c35f599b",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "linear-saas-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "metro-modern-ui": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "cantos ortogonais",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -1075,16 +1163,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "b0e766aebaef31ce19a4d0cfb0d8bcb246416bfa6e9d4e7e6ef16b3fae57a98e",
-      "generatedDigest": "4a611e92e2c166028e500424d6d017a4ff96e8fc7ee5f5134f5413333d78d575",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "d626f3672da144fbf38e8c23f3247252582183bfcf86956cd1be55a4d913e1c2",
+      "generatedDigest": "eab74e176a2a354723e2d54f5f7ed4980091f303ee65a529b93bf596c80f4255",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "metro-modern-ui-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "material-you": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "cápsulas e contornos arredondados",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -1244,16 +1348,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "43a062f95e2210ad1f131b42cb8ccb01b05a68ad9ac8b4b6b37834a791b4ccab",
-      "generatedDigest": "1528b636ce6f2c9b8f563f06c733eb149382cc58aec60f1c451cf9e623d8e1b3",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "a167ab73de9c126eb81656a9d21f93e3e47e29767f1b8b11b3f1aafe9f719ef9",
+      "generatedDigest": "fb021da8c2746810dd00694ae2c3558812f2e0511ddbc0f57479a8d46e572d78",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "material-you-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "card-based-ui": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "níveis de elevação",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -1413,16 +1533,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "d0d8302e9006494b50e9a2c47a333072fbb663f8a4556806e52784097593b2f3",
-      "generatedDigest": "db9956aa753902d751a9a69a430c325354b7e238f4c26a5ced095fbaf363a1f4",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "42dd3e8981231187b902ba2a8c4eabd67a5ce8e907031a0051717f94d138d7fa",
+      "generatedDigest": "7b36e0c2d10d06d9d8266fea65277e8012f4f87a28348602b110c65dfed80f22",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "card-based-ui-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "bento-grid": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "cantos uniformes",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -1582,16 +1718,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "b40e83c6d2733005d197019268abe892c5d6fc3dcb419fbf493296a66e30f76c",
-      "generatedDigest": "183d98e9ed0d62ef06dfa5910de8c7c6c75c237c4cc699ee8c042942ffceee11",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "34be537be8800ea20eca5c1eedecfc9934a5ff37962129507140196e0e992526",
+      "generatedDigest": "3d9bb85d7d1e61c20a2bea82c4d77968e421f3d6feaf677f4e7f4219291d78f5",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "bento-grid-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "dark-mode-first": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "camadas de grafite com pouco brilho",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -1751,16 +1903,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "bd3a5c8cec7ebde0c741039c7c64888d27135c7e88c7b0375aa6f38f6a9c99b3",
-      "generatedDigest": "aadd22e5f9ec9f2ccdcf458e2bfcbcc2ed0162c0778b794287348a1319a5c11b",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "c8ee825915db7ab36ef62982cda37f099d064b35feb4f1bd94b0d7c63677cf5b",
+      "generatedDigest": "df8cb0d7df72f4ddb6d300efe87b4965709867878fa35dbd320049d3c4ba900f",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "dark-mode-first-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "split-screen-dualism": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "fronteira visual entre polaridades",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -1968,16 +2136,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".brand-mark",
       "backgroundTarget": "#stage::before; #stage::after",
-      "contentDigest": "4ec967d5e58784bf4155c0543327d9dd09b72f36e065c7f6ba95363d1797e161",
-      "generatedDigest": "ed3f1d62eb07e113ed7e7842a0a66aaff7492410ae470fb2083457c8e6bb7dc9",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "abf44dbb2785542249d6d9110c50362e3c01b57676690b203549ea4d3a87b8ff",
+      "generatedDigest": "adf561967f1a5768842afff18a5a8552a8bec3d62b662ae79b3ccc28ddbbe74d",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".brand-mark",
+        "trigger": "Enquanto #stage[data-variant=\"alternate\"] estiver ativo, data-motion-active=true e .brand-mark estiver visível; o runtime integrado deve marcar elementMotion=true e motionTarget=.brand-mark.",
+        "outcome": "ssd-meridian-turn 8s ease-in-out infinite",
+        "fallback": "Forma estática dividida ao meio via gradiente; sem depender do giro para identificar marca ou estado."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "blueprint-cad-schematic": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "traços e anotações de esquema",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -2137,16 +2321,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "b8620893d7da2a6a12cf15fc71ac5aefc0f09bde3f37569e1de8b55c942e0c28",
-      "generatedDigest": "db9446630b830463f329e2a538d67d2da5459376c616d244a8225c8124b11b1f",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "0ee9e020f47987ca1b1a38878d35541e1402705354943211a7319b9f6ec05cd1",
+      "generatedDigest": "7d1c246f631929258ad8933708fa3a90f1935b55f023b35abc17b82629a3d772",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "blueprint-cad-schematic-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "glassmorphism": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "desfoque e brilho de borda",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -2306,16 +2506,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "7471f36e20cf3f1dea68fa3f99cc602a0bd16aeeebfa5c751dcd1b8ac95d8f49",
-      "generatedDigest": "d197438e0683d40ca218619c63536db279746dd5f3ea995e3c6cabbab071d42a",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "0ceef3906ed42e98072a189463c0d7dbf222feced4e51be224f4bca4eab73f5b",
+      "generatedDigest": "c05f86406c6838331e72f77398eb3f72f6671f1f66fbbdaaf771a37310656dc9",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "glassmorphism-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "neumorphism": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "pares de sombras e superfícies rebaixadas",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -2475,16 +2691,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "98bb9510295436c23fac1454b542945a39e3447f806905ddd3336df6970eaec6",
-      "generatedDigest": "da2dfe028ec4c7d0faba512f5da9401e3944295efb5bbb021b27b1afdadb3712",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "330a615a7f2897ac2840a6008d3a722ecdb284f2370bcca8da3aaefdd39eeac8",
+      "generatedDigest": "0f8c08e22bee909c263e64648972eeb2b15fbf8a19bfd405bc6aff5deea504fe",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "neumorphism-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "claymorphism": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "sombras internas de massinha",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -2644,16 +2876,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "e9bdef0f50d315d8311cc48d149f515901645727a52125fe1db00933bfec8328",
-      "generatedDigest": "7892796145e7959759358b5d51ad0ac2ac969cb4c24b1d41decb8fd1d32e84b4",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "d313f46060f759c041b5e060f1aa9b3896fd7c74dffc8e8c132800902ccd9e90",
+      "generatedDigest": "bf82d9283364ed3ee63663a56acc765b8595a5de36ccbda6e0eb6a9d7bda6542",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "claymorphism-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "skeuomorphism": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "acabamentos metálicos e gel",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -2813,16 +3061,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "9b33dde912f05c6c81604238fba228e5bcf7f644e54ad26b74e2d9926280b30f",
-      "generatedDigest": "42f071b3128a766412347e07002c6582b392dd01ef328ebf87c21899ab167016",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "3487cce9da4b0a75a9701794c8ed34cb1522d061f8c5e7f539af3dfcbcf61cd5",
+      "generatedDigest": "1750bb22499f11a4873c1d8b131a3b377432a428a7fb7c5e18db9ebfacb6cd84",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "skeuomorphism-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "windows-xp": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "chanfros e barras de título",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -2982,16 +3246,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "32edb394c90da1555d80f169643ffedd585574b9feaee94e8baf23ec3f2dedd6",
-      "generatedDigest": "e471ea43667d377c62beed7e20f39b301798c60a822b553c72a184a5e3e7c59e",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "b268027f5b6083e777fa431e741f2d1cc82002bd5c83eca58ef5660eeab8aaf3",
+      "generatedDigest": "a05dea752c8730ef8fde013f66dfe556ec4082efec64f6607197a9da382aa954",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "windows-xp-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "frutiger-aero": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "reflexos especulares e orbes",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -3151,16 +3431,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "ba64affdc746f835fa87443603c357e2cf04b01f9033ea077c9f8bc9459cb352",
-      "generatedDigest": "9da0a4a80f2db02bda13cc4cc4ec1efe446fffe93ef8c38ff95c9de8569d2ca2",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "741bf66501534a3eef4717359646950cbccbe48192c4d2fd60ee3fbb161004bc",
+      "generatedDigest": "ec0d2ce949f650cbb4a863b4a12848e9bc08798d8494dc189886f936f2fe6044",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "frutiger-aero-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "aurora-mesh-gradient": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "malha de gradientes suaves",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -3320,16 +3616,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "779b9065a5cc87a325e747cf9312f7c0360da85aec688e411ba09385f725d1b8",
-      "generatedDigest": "fc73bd3a20b9ae141a1461a7207431f477a4c0bab6b36fe7af94c7f946d2ab09",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "c88acd2da238de6b28b3ac7d471841242522c603902ca8f57a99843b29a085e3",
+      "generatedDigest": "5c121736a7825e18c9f7fda6ca491cf67a7cb6a380001d69fb61b76161dcb955",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "aurora-mesh-gradient-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "gradient-duotone": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "mapeamento de duas tintas",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -3489,16 +3801,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "426f85177456037f84805074321d94cb8bb296f62915149205a56b30d8c1b13a",
-      "generatedDigest": "afbdb8a416c3384b9b0df0f932e756dcf570ff46aebea1d644f665fd25dffa49",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "ef4e8e725fd0619cd5d600943fc01196ba733de8a07bb948d63c0760ce3772b3",
+      "generatedDigest": "507b864d5eb5a4d0efd2e4d358c97bf631e6744811b2219896de66423ffb996e",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "gradient-duotone-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "grain-noise-texture": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "grão fino irregular",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -3658,16 +3986,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "d10a5a5a397ee285f4e3fd2547cea6cd154e0ab3c49780b1b725addb7436ec76",
-      "generatedDigest": "10677062ce25956df125dc11f239b9fe32377e60f44a930612399980e0ed320f",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "d901d1c32f464f3e58921cc6fd8f2e279ff1ed4e194861c83d66cb78d73246e3",
+      "generatedDigest": "a441b4ceeef49888f9df6063eef0e0ad132ba36a07d948686dd286c57860be4e",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "grain-noise-texture-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "holographic-foil-iridescent": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "refração prismática",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -3827,16 +4171,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "49434cfc8cd8d66acc68443d1dbe005168b58a4e9850cde8803126fc091cc1da",
-      "generatedDigest": "84d6cc8f2d3b58aaa072f3aa93bcbecf3b083b5c2656d3a8c45e02dcdee34b0d",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "50e26761bab8240e699c3c7f7159bc428aa8326ae7e8a6523af8e7f399ea1b84",
+      "generatedDigest": "64a06f74de3caa43ce0f7fd19490d54d3319c3a0564e5fd00af3a55b11368d08",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "holographic-foil-iridescent-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "neo-brutalism": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "contorno grosso e sombra dura",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -3996,16 +4356,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "168e1a9b6444aed445e8809f6782a53cd7afef71c56a38907a656e5f3ec7af5d",
-      "generatedDigest": "08f54ea9a473357cd460d41f8a3ae5addbc6ff6d17b9e9f3a31a4c0fa68925f9",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "4e5baa11d584d5063cdc0b0920800b46e158b8e871e0aa47d83fe7bb4f060dc9",
+      "generatedDigest": "6910a4ab97c2cd2f0ed09f808dfa40fff40f819885ba8845e2988f735b3b1402",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "neo-brutalism-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "web-brutalism": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "divisórias sem ornamento",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -4165,16 +4541,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "9cec8bd2920575e3602b2b29a0dabcdc938ef62f3fb13fbe952d0decbc7ab552",
-      "generatedDigest": "ec70ee221d84f69c42095a36a76fe19fc3ee948384f4aa50461f16bae0be5427",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "9a954afaff9546de409cf6d7a7f3e190e8a167bb6ed0a183a7cbd14b1b2769d5",
+      "generatedDigest": "f59786ac488ff21f13b6f96e0bdbd176756e90ff795a4c8f0f023db8dc3ef49c",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "web-brutalism-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "brutalist-monochrome": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "planos e contornos rígidos",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -4334,16 +4726,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "dc4096244283eb5c8c269f832b0a7c004bda587340ed9e0e2dc90b39850ad616",
-      "generatedDigest": "eca6ece67193c2280171b853f986294674c93a3245b5b9883c8e7628cb1ed5a7",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "f890d202e1c481d2c2611450b61126b5580b30a87e9261d8c5fd453485aee57e",
+      "generatedDigest": "f222b24a1b2cf7fcb961cbdfb55d254db13e1e99d4ca72b02f6e44e8457fc30b",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "brutalist-monochrome-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "acid-anti-design": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "marcas e contrastes gráficos ácidos",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -4503,16 +4911,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "f34beefb1f4192612faf2db14eb5e3f0372d836a859ad5109f2af5869b54c130",
-      "generatedDigest": "9e5a7693bb96111a24eaf58964d49888c96eecd20aaf010deab233a4013d3994",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "40bb298a67363d79e471d82d4f3086d6761173f05c8c7020b7d47f18765cb242",
+      "generatedDigest": "bfb006b9941892bc0112047f24c6bfa6c8736cff9efa35b45f9d0747a6caa519",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "acid-anti-design-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "maximalism": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "padrões e ornamentos sobrepostos",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -4672,16 +5096,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "c5b516566015d8224c0675406bbf868db7dbb0502a45a47892b198b6843eb13b",
-      "generatedDigest": "765d955265a07438834c4dfa9674d8c569063ba352712d57fb0d8170bc08dd79",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "7b1921f1c089835dc314de275715496d05e6e9cef25a390839f7e0893544eb1f",
+      "generatedDigest": "fd628ddfc91cbb5661073f37cbfb5eece9ca3341127b05ca645bd78c561ff6f9",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "maximalism-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "broken-grid": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "planos de sobreposição",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -4841,16 +5281,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "38d96dfc2422ad7a2f496031d741028d287234fd7ef33881d443bfcf2c201bb8",
-      "generatedDigest": "273ffca9c9b19e9da093dc0653d7bb7a35b57d4406c5c5df92555fcb2b8f40ba",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "80a8e6b6749f3936ed607decb2df13db1b29e198185d0401d40d1b5bd2efc30f",
+      "generatedDigest": "91d804fcba1e4a71c3d62efdb11e51dfdce6b198146714efc8b028ae5a597c77",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "broken-grid-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "glitch": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "cortes de interferência e varredura",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -5010,16 +5466,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage::after",
-      "contentDigest": "24eff978c2fb97aa423df1f869296a1ea9fab7aecff90a45209d2d8f946f4b46",
-      "generatedDigest": "c4107e30198f28dcd94b29eb4dde256f4f27172c0d49576c0374a8ada58adb65",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "fb71335728ad8c76a0e15b0d74ba85c25ab59838f0324e98796dd1375523915f",
+      "generatedDigest": "a1f565ae0b8c4be7ad89d2962804b2780ffb7b2e6bbcca72915337b044a8bf69",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "glitch-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "memphis": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "pontilhados e padrões pós-modernos",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -5157,16 +5629,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"memphis\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"memphis\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "f34c343b087b742f23619110bff689984d7e6d9a99d6b4bcd5ee2bc43ef2b8cf",
-      "generatedDigest": "8bd52da9d9ab72b6d397c3303e51022f30431478baa09dd364bcfb0127d6b07d",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "6bae10e12712acd087ad13404dbadf33dfd676c29f20f11202f824a5645736c6",
+      "generatedDigest": "fb2bc76b035b3181d3329b1c7eeb6bc6e30c7012be828dbfbecfeda75c5ac4cd",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"memphis\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "memphis-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "weirdcore": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "textura lo-fi",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -5304,16 +5792,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"weirdcore\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"weirdcore\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "c98f405a7d9c6cfa66da0ca904225f79b5771424f02063543cbaa6c2a03945a7",
-      "generatedDigest": "3f1ec3e1b2736438fefed4f19ecf93331bd4392e55cf8d5eefa6df644e6ed4f1",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "57ed0e5eaccd90b1c2bcffbccbd1811170a2624878224d74d6fbb5488582fe04",
+      "generatedDigest": "05c3a4605602e9196e410505064d456b96996975342c3e80160ceb5d9ee8d4b9",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"weirdcore\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "weirdcore-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "dreamcore": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "névoa e brilho difusos",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -5451,16 +5955,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"dreamcore\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"dreamcore\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "b97ed43f12338712c9fc66b5a623f0490fa606e4802bb2b07471ee7b0a388d9e",
-      "generatedDigest": "d8b62df45c799e8d5c89ebd2f2f1a000d73272fd1c4129e145235c3b058b554d",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "b205918def2624d4ea0c199fd714e43275aade1576fd07fc66fb05a604a090c0",
+      "generatedDigest": "1b16358179ee3bf0e494952ca0c89ecf71283d64822d7cc4927b3f27d159c007",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"dreamcore\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "dreamcore-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "editorial-archive-luxury": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "regras e margens generosas",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -5598,16 +6118,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"editorial-archive-luxury\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"editorial-archive-luxury\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "144178d8fc355b950e105dbdcddc51994eeb9b029c4373c7614c2cf0331f993e",
-      "generatedDigest": "452d720e351c087ef7c3e04f9ee34a0c2852806c1ba85272b9b52bc6e8bd883d",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "2c6c75dcbbace0b5d7fabdeff2202378fce96c603d3ded686ee7311ab5bc75e9",
+      "generatedDigest": "06cbd5c8ffcc436a0ea92cef81330a679c7003b8eacc3e040628bbdd13cc7e49",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"editorial-archive-luxury\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "editorial-archive-luxury-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "analog-newspaper-broadsheet": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "linhas de separação de gazeta",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -5745,16 +6281,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"analog-newspaper-broadsheet\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"analog-newspaper-broadsheet\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "e4282b6e2ef0f53c933cd22e712c0ffa8d106d7ff0a4e238b1cadc5d8fd964ef",
-      "generatedDigest": "26b0d791adf0e4bc87daa6e4ece72d59e33eb9914252a15a49556769d510afe6",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "53733ada59affba5f6e4ba84e231dc5dc0bfd232239f49750e4e30db870e72a7",
+      "generatedDigest": "680f387e2f8b64621190032d297fa468bbe71a39b0c0b6ff3e1af37ffbb927dc",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"analog-newspaper-broadsheet\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "analog-newspaper-broadsheet-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "expressive-variable-typography": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "contornos de letras como textura",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -5892,16 +6444,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"expressive-variable-typography\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"expressive-variable-typography\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "54f2a3813b3c2ba3bc775206fb2ad7a300fe2259b7e496f5e685674ec6fbe79c",
-      "generatedDigest": "92dfc2254fef61fe7508bfb48b2eba2fa146170b7573d36ead9348ca098ed9a8",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "fbe7e68ec506e2de8c53c3e447d0169da75748d78fe7b0f7ed1789b22aa554d9",
+      "generatedDigest": "0f500286370735593bb477b573d9e1ef769289451c29469439b9cf6f0ab37818",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"expressive-variable-typography\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "expressive-variable-typography-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "kinetic-typography": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "revelação ornamental com cópia estável",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -6039,16 +6607,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"kinetic-typography\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"kinetic-typography\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "fb4cbd195c4b0594d8d687382c8ae2ba27664d0aedc022e20710429458695f48",
-      "generatedDigest": "7c1ea81fdbabc7e91dbe4854f9097b4eb07b767be4ab8886626b5fe46aaf9ccb",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "34a43ccfa4f3a160b73d0ff5349c3f83f53ca5e3ba1276248ef75085463b8919",
+      "generatedDigest": "d46c7d0774d4c62ebbd558aace5e84d4cc0fc94efc743662f3e4093008513e7f",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"kinetic-typography\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "kinetic-typography-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "risograph": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "retícula e registro fora de centro",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -6186,16 +6770,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"risograph\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"risograph\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "9767539c9c0644a6c45022e40b530a22aff4f64efe71972d636f6273d0a6213c",
-      "generatedDigest": "96a7549d9d5e45cfb0461c299eabd5bd14e4a4750646366bac525ad322fe1bbd",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "c0321f095a00b10ec7a1ef4a09df5c02b764dcbc0fb2f706fe5928deaf0838b7",
+      "generatedDigest": "c67b462edc9dae8bddb2bac4902e7268224b1567dc6b1451886d75cdc0a9e05e",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"risograph\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "risograph-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "zine-independent": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "fotocópia, marcas e fita",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -6333,16 +6933,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"zine-independent\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"zine-independent\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "992d79d04d3b0215896697ee38d5c013785baf90777b203c6c368cf4d2532c72",
-      "generatedDigest": "886d0db8a11dc1d9f08fd7ef39f8303e86b0c3e0dca737b40e56edd6970a0ed2",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "d5dffaf4f53fbe6085765c6b0e52adc361924ff598b5b768bd4eb33303453bfe",
+      "generatedDigest": "fca821886f3061002d01cce1f2da60ab534b4833adc820a842b2e1e685461842",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"zine-independent\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "zine-independent-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "collage-scrapbook": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "recortes, sombras e fitas",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -6480,16 +7096,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"collage-scrapbook\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"collage-scrapbook\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "974d0bcf2ce607bf0453492832513ea0f66e5b1bd833d3b09d22bfa384a7b4e6",
-      "generatedDigest": "d58dc9f90b9dbb8393ed06fe11d6c239540f1e9fc3ebb7f510c85c2bf182da2f",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "52db3756bd42e2221d1ea8411f47f828dd9803372689ef83ad5bfa314eb81be9",
+      "generatedDigest": "78a446f8590e000c2c001bc77bc6fd811c281826666f27b5a30bc64bc332b70a",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"collage-scrapbook\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "collage-scrapbook-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "hand-drawn-sketch": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "contornos irregulares",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -6627,16 +7259,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"hand-drawn-sketch\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"hand-drawn-sketch\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "961d9cafe4d2a46734df20570a6c1697adfa52357bd79ea3156d008a4ade8727",
-      "generatedDigest": "3d1f968e54615ad391147cfc6e1d4d6bf0a80cdc1466fb4065929e84d5ddac21",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "0b7ae00cf0e70b4dbcb94decac6f87078d39d59c17d3accc059d2e10a0ecdab2",
+      "generatedDigest": "437d5226a5a63617adf459cf70b40d595403112d9e34f8855f2a47e77bf4210b",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"hand-drawn-sketch\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "hand-drawn-sketch-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "art-deco": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "molduras e relevos metálicos",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -6774,16 +7422,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"art-deco\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"art-deco\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "dd424d631a08216b7c79d76422e5f6a9c022adac1828fa9e769e91f5a14f1ac1",
-      "generatedDigest": "115f04b31e5c01463887374c3cf7f1e669031754a47f5d5e602db94f50d2f327",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "e3488b8a96f2bf3e21d257f3751b20d9891f078778f0b23beb79e4365ee68ad2",
+      "generatedDigest": "b55f6b2ec524bea2903d8dc44a551bfc972aae5449eb2a9e6f7517737136b244",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"art-deco\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "art-deco-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "art-nouveau": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "motivos botânicos sinuosos",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -6921,16 +7585,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"art-nouveau\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"art-nouveau\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "0fb304b7637f625dab88ae88b70634511f5fe409907dbe316f74bde4ae04b042",
-      "generatedDigest": "7dce7c1cedff397314929c3f8601a4ce5ace57d09d93e3e1f77c500a46322651",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "42112d084de9b89f4cfba73f09acdecfffd5effcc85a3cef3c1a81421909e102",
+      "generatedDigest": "e5429351aad95106799e2c7610322ef95e137f2c0c7e85745f4274ea64430535",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"art-nouveau\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "art-nouveau-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "arts-and-crafts": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "motivos vegetais com aparência de bloco impresso",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -7068,16 +7748,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"arts-and-crafts\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"arts-and-crafts\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "1ed8a27d0335f1c26a0b4f9d384f2fab91d16b70c80a1966d1809bfbf8028117",
-      "generatedDigest": "9080dfbf8ccaa8ae8b52cb4294d7d7e5d518bef34e9fb3f7ed413238da2c48dc",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "a6ae3b0624f6e622853a57537abb869d348127520814f1399246119c0f1caa3b",
+      "generatedDigest": "9cc4dd54ac71d68c359e33a3264bbcaa640a99846b613eab5e7a40e05fd39622",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"arts-and-crafts\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "arts-and-crafts-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "bauhaus": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "círculos, quadrados e triângulos",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -7215,16 +7911,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"bauhaus\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"bauhaus\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "f1910abcc7e6ec13128121e9fcfecc9f9b896176a5887f1c78c6edd67f47a471",
-      "generatedDigest": "ef41abdba049c846c70b4b223831f2efd10ae158de51f95b6bfbec1c6156cc14",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "c7b65877d01c6cbe302c6cd2a33b1104250217b9f6073229f8f65992345bccd8",
+      "generatedDigest": "9bccac554dd1495e3a6a79c6ff51940e45e57a40fd76a282f779758b005ff9b5",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"bauhaus\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "bauhaus-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "de-stijl": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "linhas pretas ao redor dos blocos",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -7362,16 +8074,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"de-stijl\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"de-stijl\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "494588e30087254c433d241ec7a206fc5588371bc4df0929c07f9cf180cbb606",
-      "generatedDigest": "428d3885c4499fe139d16568d51d46019fb24aa5a831f181e3bef466ae36f202",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "4aec572195bca7a5c6e46348facf49e5d3bed1cdb63b91abc0756b4f638d69dc",
+      "generatedDigest": "8afeeb9411dbccf3855dfc5bd2b62cbe8a4e8ae4402f9e9c1f13479bf308a98c",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"de-stijl\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "de-stijl-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "constructivism": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "planos cortados em ângulo",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -7509,16 +8237,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"constructivism\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"constructivism\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "8a08e3d4a21673f9546dcaf6905e8aa8ba58d9c15f2acf7ec1cd8dc1024ab722",
-      "generatedDigest": "37c3a72e4c272cdf9cf604a8ad17f0db83a05938a5732e1c77f4c08c6f7b5bf8",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "4b42ea32ccf41e7f6b50888eadeefac0a927e9e032620abf77bb2e8ddd2b9f58",
+      "generatedDigest": "e4c75e26f9ee2242471f96b34f090159c82818373b018207b6d7774d9fceb301",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"constructivism\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "constructivism-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "agitprop-poster": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "raios e recortes gráficos",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -7656,16 +8400,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"agitprop-poster\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"agitprop-poster\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "71aac0acf6dfb42f8b05f146ea6580e16a661bb293806f7e2df9aebd4090b41c",
-      "generatedDigest": "f5ad015a422e7909678457c3ee90f5fd2982a3dfdd46f6f96fa64baed89ee5e4",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "9109ac0c97ca3088fff620769a1fef636b02f5824a66f93cc902f11cac116d94",
+      "generatedDigest": "fe881a38a63090c6f4337f84724641962e81d6539f512252d4a2ba791e2f7a31",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"agitprop-poster\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "agitprop-poster-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "pop-art-halftone": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "pontos Ben-Day e contornos pretos",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -7803,16 +8563,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"pop-art-halftone\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"pop-art-halftone\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "2d0bad7d23a6232454ce30cfab5dfa0ad11227ec5376da3461c04f13ae3d73a9",
-      "generatedDigest": "29fb20dd9bf64dc3ba86d0a056dff740ce3ce407dabf66f5aad02c2481634836",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "c460fa7ebeca2232df625651c0f3deb3fcde57f548ec275a4acc9dab9a8fad15",
+      "generatedDigest": "327486814ca66014a8a2bcc223d38cc89e457aa275b97620ef58644df49926bd",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"pop-art-halftone\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "pop-art-halftone-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "psychedelic-60s": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "contrastes e ondulações ópticas",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -7950,16 +8726,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"psychedelic-60s\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"psychedelic-60s\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "5a64d3c2b50d0fa551649d0e2220b5d7ef92920016c9207e1a5e6168c8e2baa9",
-      "generatedDigest": "f0d7268a7b81a6aab8f134dfa0defd6270c0d02cb3a0aad427a6764e31e06d28",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "f98f4ab575a63b545e66bd5636df212a95d8ed113339ea46a2ec599c1bdc5f2f",
+      "generatedDigest": "3b46c7efea78aa822575e3e84284ca390a3248049496e4c2cc5abccf3f560f80",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"psychedelic-60s\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "psychedelic-60s-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "mid-century-modern": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "curvas aerodinâmicas e acabamento de madeira",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -8097,16 +8889,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"mid-century-modern\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"mid-century-modern\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "b715da330c4b77a3d94a694450f59814bbff298d4ec5861eef96e44b86cceb4c",
-      "generatedDigest": "01cf9e33420868b65c4f93c3412498f7dbb9e71a8ecf8ddedad0c5d590d3820f",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "99c22db3b46efb65c4c0085cde1e87840cbf16f2f99f6cc264974eaf62c9c08b",
+      "generatedDigest": "f2935c71892fe4e0687807ec22f15c8c65e9fac3fd6797f880b7e77cd34d7b9a",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"mid-century-modern\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "mid-century-modern-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "y2k-revival": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "cromado e plástico translúcido",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -8244,16 +9052,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"y2k-revival\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"y2k-revival\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "3ff189665300863fcb51dec71b81db9593a9fe5a2fcc2b2459dac979bde49a42",
-      "generatedDigest": "5b5d61f77e260d58c70fc0a7cd861e31c066273122121c45c8b19e04b92e1477",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "6e8645229ec72cb5da61eee8bab921bde6cca4ae2ecb3236c8c0a6e4934789ca",
+      "generatedDigest": "d9dc4b052d5a134c1698e94a4336aa164bfdf667f5c56ab6938027b2ba8804bc",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"y2k-revival\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "y2k-revival-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "vaporwave": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "gradientes pastel e formas clássicas",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -8391,16 +9215,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"vaporwave\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"vaporwave\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "92aa725b4c5b8bf6795b90d912392df15a28595d6dc57291d06382fd60bfa3f9",
-      "generatedDigest": "308f0c97e40075632aca9e04d012ceff4777fa69ac073c2e9468e581f24c983d",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "f5f191beae10f9d5cfd6b6ee838443964c0589d145cd4bc45868c0716664b8b1",
+      "generatedDigest": "7853257b42e213ff7f77137c6b1c21651d068e7cfc80e0f266be97a090752e24",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"vaporwave\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "vaporwave-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "synthwave": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "grade de fuga e neon",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -8538,16 +9378,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"synthwave\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"synthwave\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "a3e595557bed749f9fec8de95621dc04ab7bfaa19659931cce1c702b99af2261",
-      "generatedDigest": "45997d858b50274e125218ba6f3367deeef248ca5e22d4140324e74aafaaaa17",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "432b3bc81f69aa66263038bba865b73f2c93bb2c88f212734604cc35c90afe95",
+      "generatedDigest": "8552414fbe25e01079e1c16938a5d3b9cf599825c9bc0ff791496bdfc7dda135",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"synthwave\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "synthwave-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "indie-web-revival": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "pequenos emblemas e molduras",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -8685,16 +9541,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"indie-web-revival\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"indie-web-revival\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "5ca3f1ac9d57875bfb0cfd8c84a5b9115e5881c45aeb25ca358b0efb6bab02d2",
-      "generatedDigest": "536cbdecb124a4fe11e7ad1b7567ec35461c47650853642f707ee02816a2db69",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "02d12f1480291135187fd6d6258ecb4955377e877a5e4945749148c14aadf0a2",
+      "generatedDigest": "d63f9be1a1b2b388d2baa80d43cbef665eaaf7d47aa2f1dc56cf7a8bbe25b99b",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"indie-web-revival\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "indie-web-revival-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "retro-computing": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "brilho e linhas de varredura",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -8832,16 +9704,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"retro-computing\"][data-variant=\"alternate\"] .hero::after",
       "backgroundTarget": "#stage[data-style=\"retro-computing\"][data-variant=\"alternate\"]::after",
-      "contentDigest": "48849d248d331ef76841ee9891291099aa09375e4159cd1229df2136f02b72e7",
-      "generatedDigest": "2b9334d33ab395ecdb98972e7976c28bdca2556ea87bd544e633380350295b51",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "e3fbea57824125c71d58c73416f611f8e6ba7da78ba3800925a33b45789816ae",
+      "generatedDigest": "9e4708887fcb96b4717f584dcdf96e805b10235a774fc560c5710f4aa1c3d790",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"retro-computing\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "retro-computing-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "pixel-art": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "arestas em degraus e dither",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -8852,47 +9740,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.pixel-art.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Pixel Art",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de Pixel art, stepped color blocks and cartridge-era sprite logic, com paleta clara e composição inventory rail; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Pixel Art",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of Pixel art, stepped color blocks and cartridge-era sprite logic, with a light palette and a inventory rail composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Pixel Art",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de Pixel art, stepped color blocks and cartridge-era sprite logic, con paleta clara y composición inventory rail; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Pixel Art",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de Pixel art, stepped color blocks and cartridge-era sprite logic, avec une palette claire et une composition inventory rail ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Pixel Art",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von Pixel art, stepped color blocks and cartridge-era sprite logic, mit einer helle Palette und einer Komposition als inventory rail; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Pixel Art",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля Pixel art, stepped color blocks and cartridge-era sprite logic, используя светлую палитру и композицию «inventory rail»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Pixel Art",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات Pixel art, stepped color blocks and cartridge-era sprite logic، مع لوحة فاتحة وتكوين «inventory rail»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Pixel Art",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव Pixel art, stepped color blocks and cartridge-era sprite logic की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और inventory rail संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Pixel Art",
+          "name": "替代",
           "description": "此提案保留 Pixel art, stepped color blocks and cartridge-era sprite logic 的视觉特征，采用浅色色板与inventory rail构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Pixel Art",
+          "name": "別案",
           "description": "この案はPixel art, stepped color blocks and cartridge-era sprite logicの視覚的特徴を保ち、ライト配色と「inventory rail」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Pixel Art",
+          "name": "대체",
           "description": "이 제안은 Pixel art, stepped color blocks and cartridge-era sprite logic의 시각적 특징을 유지하면서 밝은 팔레트와 inventory rail 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -8984,16 +9872,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"pixel-art\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "40055c97ec4345f95efa7e31c504abbf57021ce27b7ab74290aa343add1b63da",
-      "generatedDigest": "eb63bcc1f25b0c985f50e49c0465eb7ad59ba6d4f5a7a78bcafb4490ffe29df3",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "b81de5d7348457890c4242acc525fd43ba69e4cada97b0aa6f71dce2306911cc",
+      "generatedDigest": "0b9cfdf6dcd8eafbf561cefb679949f709e0cf779a3141a3d13c411dbd7f967f",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "pixel-art-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "terminal-tui": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "cursor e bordas de caracteres",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -9004,47 +9908,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.terminal-tui.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Terminal Tui",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A command console with phosphor green and fixed-width hierarchy, com paleta clara e composição command console; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Terminal Tui",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A command console with phosphor green and fixed-width hierarchy, with a light palette and a command console composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Terminal Tui",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A command console with phosphor green and fixed-width hierarchy, con paleta clara y composición command console; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Terminal Tui",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A command console with phosphor green and fixed-width hierarchy, avec une palette claire et une composition command console ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Terminal Tui",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A command console with phosphor green and fixed-width hierarchy, mit einer helle Palette und einer Komposition als command console; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Terminal Tui",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A command console with phosphor green and fixed-width hierarchy, используя светлую палитру и композицию «command console»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Terminal Tui",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A command console with phosphor green and fixed-width hierarchy، مع لوحة فاتحة وتكوين «command console»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Terminal Tui",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A command console with phosphor green and fixed-width hierarchy की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और command console संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Terminal Tui",
+          "name": "替代",
           "description": "此提案保留 A command console with phosphor green and fixed-width hierarchy 的视觉特征，采用浅色色板与command console构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Terminal Tui",
+          "name": "別案",
           "description": "この案はA command console with phosphor green and fixed-width hierarchyの視覚的特徴を保ち、ライト配色と「command console」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Terminal Tui",
+          "name": "대체",
           "description": "이 제안은 A command console with phosphor green and fixed-width hierarchy의 시각적 특징을 유지하면서 밝은 팔레트와 command console 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -9136,16 +10040,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"terminal-tui\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "0b4e6ce24c8cd7ba6f2e33f7974efbda9a3b6930a4fe6c0b914ef4897d25a787",
-      "generatedDigest": "2a8802df9ea4cb6063dd9028204f715200060856216fd3bca01dc578373e849f",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "e26e40b779f2c37bccac31a46a58309e105d7ec5bfa6212f7959b0ad3bb90054",
+      "generatedDigest": "7530ef1c73e7c195aca8351b455d6eedc7c40e277708e2e275cf161deb94e7f3",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "terminal-tui-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "cassette-futurism": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "luzes pequenas e materiais de fita",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -9156,47 +10076,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.cassette-futurism.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Cassette Futurism",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de Analog control gear, warm plastics and readable instrument labels, com paleta clara e composição equipment rack; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Cassette Futurism",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of Analog control gear, warm plastics and readable instrument labels, with a light palette and a equipment rack composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Cassette Futurism",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de Analog control gear, warm plastics and readable instrument labels, con paleta clara y composición equipment rack; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Cassette Futurism",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de Analog control gear, warm plastics and readable instrument labels, avec une palette claire et une composition equipment rack ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Cassette Futurism",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von Analog control gear, warm plastics and readable instrument labels, mit einer helle Palette und einer Komposition als equipment rack; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Cassette Futurism",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля Analog control gear, warm plastics and readable instrument labels, используя светлую палитру и композицию «equipment rack»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Cassette Futurism",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات Analog control gear, warm plastics and readable instrument labels، مع لوحة فاتحة وتكوين «equipment rack»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Cassette Futurism",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव Analog control gear, warm plastics and readable instrument labels की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और equipment rack संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Cassette Futurism",
+          "name": "替代",
           "description": "此提案保留 Analog control gear, warm plastics and readable instrument labels 的视觉特征，采用浅色色板与equipment rack构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Cassette Futurism",
+          "name": "別案",
           "description": "この案はAnalog control gear, warm plastics and readable instrument labelsの視覚的特徴を保ち、ライト配色と「equipment rack」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Cassette Futurism",
+          "name": "대체",
           "description": "이 제안은 Analog control gear, warm plastics and readable instrument labels의 시각적 특징을 유지하면서 밝은 팔레트와 equipment rack 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -9288,16 +10208,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"cassette-futurism\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "501a5e38c14662e0f96d8652661f26204bb496b1e4f440b57f36109c4919dcbf",
-      "generatedDigest": "42295c526751525d2c94b59c20af7ff46b99974217634faf521c6b03af590432",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "e6419033be2d7f1d39a67576cc4109bb2d12851db8f4e28e4c5bd72db6be5fe6",
+      "generatedDigest": "5e391c7970fc818f27560da20ef86f8549a583c018a1d1a4a53fd03f84a913c6",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "cassette-futurism-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "cyberpunk": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "luz neon e bordas recortadas",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -9308,47 +10244,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.cyberpunk.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Cyberpunk",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A neon-noir tactical deck with clipped rails and signal magenta, com paleta clara e composição split command deck; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Cyberpunk",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A neon-noir tactical deck with clipped rails and signal magenta, with a light palette and a split command deck composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Cyberpunk",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A neon-noir tactical deck with clipped rails and signal magenta, con paleta clara y composición split command deck; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Cyberpunk",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A neon-noir tactical deck with clipped rails and signal magenta, avec une palette claire et une composition split command deck ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Cyberpunk",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A neon-noir tactical deck with clipped rails and signal magenta, mit einer helle Palette und einer Komposition als split command deck; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Cyberpunk",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A neon-noir tactical deck with clipped rails and signal magenta, используя светлую палитру и композицию «split command deck»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Cyberpunk",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A neon-noir tactical deck with clipped rails and signal magenta، مع لوحة فاتحة وتكوين «split command deck»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Cyberpunk",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A neon-noir tactical deck with clipped rails and signal magenta की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और split command deck संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Cyberpunk",
+          "name": "替代",
           "description": "此提案保留 A neon-noir tactical deck with clipped rails and signal magenta 的视觉特征，采用浅色色板与split command deck构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Cyberpunk",
+          "name": "別案",
           "description": "この案はA neon-noir tactical deck with clipped rails and signal magentaの視覚的特徴を保ち、ライト配色と「split command deck」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Cyberpunk",
+          "name": "대체",
           "description": "이 제안은 A neon-noir tactical deck with clipped rails and signal magenta의 시각적 특징을 유지하면서 밝은 팔레트와 split command deck 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -9440,16 +10376,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"cyberpunk\"][data-variant=\"alternate\"]",
-      "contentDigest": "d414d73a2f5bccdaf32b67d84f8ff4cdf81f74eb4f26e88a86214bb084b41c55",
-      "generatedDigest": "17447e9c6bf98ff3a6a3917f3e0d5cc7bbffaaa8ef7987d6fdbdcfbd35bcfaa6",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "bcb68544c55e35c8fe2ed4246b69f2eb7d7bd243d180551fb889b12aa81827b2",
+      "generatedDigest": "906a1d09dd16c91db14bf50aaefae24f502e5a2db013738a89bea1b0796dad2e",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "cyberpunk-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "atompunk": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "rebites, baquelita e CRT",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -9460,47 +10412,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.atompunk.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Atompunk",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de Cold-war instrumentation, radar geometry and calibrated dials, com paleta clara e composição instrument console; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Atompunk",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of Cold-war instrumentation, radar geometry and calibrated dials, with a light palette and a instrument console composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Atompunk",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de Cold-war instrumentation, radar geometry and calibrated dials, con paleta clara y composición instrument console; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Atompunk",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de Cold-war instrumentation, radar geometry and calibrated dials, avec une palette claire et une composition instrument console ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Atompunk",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von Cold-war instrumentation, radar geometry and calibrated dials, mit einer helle Palette und einer Komposition als instrument console; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Atompunk",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля Cold-war instrumentation, radar geometry and calibrated dials, используя светлую палитру и композицию «instrument console»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Atompunk",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات Cold-war instrumentation, radar geometry and calibrated dials، مع لوحة فاتحة وتكوين «instrument console»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Atompunk",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव Cold-war instrumentation, radar geometry and calibrated dials की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और instrument console संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Atompunk",
+          "name": "替代",
           "description": "此提案保留 Cold-war instrumentation, radar geometry and calibrated dials 的视觉特征，采用浅色色板与instrument console构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Atompunk",
+          "name": "別案",
           "description": "この案はCold-war instrumentation, radar geometry and calibrated dialsの視覚的特徴を保ち、ライト配色と「instrument console」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Atompunk",
+          "name": "대체",
           "description": "이 제안은 Cold-war instrumentation, radar geometry and calibrated dials의 시각적 특징을 유지하면서 밝은 팔레트와 instrument console 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -9592,16 +10544,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"atompunk\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "33cb3065aa370c365c49f9e52d53a2475c0f4064e1812fdd5aef1408a46d0bbc",
-      "generatedDigest": "0fd477ead972bd077d654ceab8c4bf61fa6512f290148d1342d587bc02821962",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "b9b64ace2c7dd98799e6d440fb83f41823f931a0cd41ddb9b0b4c8e62839dcc7",
+      "generatedDigest": "670cc3609f2405d401bd15d286ca9622329941fa11a9e96f733dce70bd9a4a2b",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "atompunk-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "dracula": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "acentos distribuídos como sintaxe",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -9612,47 +10580,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.dracula.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Dracula",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A violet syntax palette translated into a focused editor surface, com paleta clara e composição code editor; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Dracula",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A violet syntax palette translated into a focused editor surface, with a light palette and a code editor composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Dracula",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A violet syntax palette translated into a focused editor surface, con paleta clara y composición code editor; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Dracula",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A violet syntax palette translated into a focused editor surface, avec une palette claire et une composition code editor ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Dracula",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A violet syntax palette translated into a focused editor surface, mit einer helle Palette und einer Komposition als code editor; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Dracula",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A violet syntax palette translated into a focused editor surface, используя светлую палитру и композицию «code editor»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Dracula",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A violet syntax palette translated into a focused editor surface، مع لوحة فاتحة وتكوين «code editor»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Dracula",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A violet syntax palette translated into a focused editor surface की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और code editor संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Dracula",
+          "name": "替代",
           "description": "此提案保留 A violet syntax palette translated into a focused editor surface 的视觉特征，采用浅色色板与code editor构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Dracula",
+          "name": "別案",
           "description": "この案はA violet syntax palette translated into a focused editor surfaceの視覚的特徴を保ち、ライト配色と「code editor」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Dracula",
+          "name": "대체",
           "description": "이 제안은 A violet syntax palette translated into a focused editor surface의 시각적 특징을 유지하면서 밝은 팔레트와 code editor 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -9744,16 +10712,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"dracula\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "063d3c5f6028e693d84b4559173ca91e928759491457b749c9479ed4b1ef8b62",
-      "generatedDigest": "441ea742fdd691be7a93cb509841456dfbd16c2afb66dfbfa1a75e52a77b7fdf",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "7520ab33f9c81b8934e3d3777136634e377bed73d99b8eff1cac5e386d93e884",
+      "generatedDigest": "2a63f9d3930ea350d2fc728f3bfd827d5de5ae93dd6aae5294b3741151b2e669",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "dracula-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "dungeon-synth": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "pedra, marcas e vinhetas lo-fi",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -9764,47 +10748,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.dungeon-synth.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Dungeon Synth",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A stone crypt palette with quiet runic dividers, com paleta clara e composição crypt hall; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Dungeon Synth",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A stone crypt palette with quiet runic dividers, with a light palette and a crypt hall composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Dungeon Synth",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A stone crypt palette with quiet runic dividers, con paleta clara y composición crypt hall; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Dungeon Synth",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A stone crypt palette with quiet runic dividers, avec une palette claire et une composition crypt hall ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Dungeon Synth",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A stone crypt palette with quiet runic dividers, mit einer helle Palette und einer Komposition als crypt hall; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Dungeon Synth",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A stone crypt palette with quiet runic dividers, используя светлую палитру и композицию «crypt hall»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Dungeon Synth",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A stone crypt palette with quiet runic dividers، مع لوحة فاتحة وتكوين «crypt hall»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Dungeon Synth",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A stone crypt palette with quiet runic dividers की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और crypt hall संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Dungeon Synth",
+          "name": "替代",
           "description": "此提案保留 A stone crypt palette with quiet runic dividers 的视觉特征，采用浅色色板与crypt hall构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Dungeon Synth",
+          "name": "別案",
           "description": "この案はA stone crypt palette with quiet runic dividersの視覚的特徴を保ち、ライト配色と「crypt hall」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Dungeon Synth",
+          "name": "대체",
           "description": "이 제안은 A stone crypt palette with quiet runic dividers의 시각적 특징을 유지하면서 밝은 팔레트와 crypt hall 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -9896,16 +10880,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"dungeon-synth\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "57cc4bbaae1ee7c388e6b5c7a0634e56c6dc97bd46fc048a91b9e683007f86e9",
-      "generatedDigest": "0d94441bd5780e1b98fd312355156733c65b2d77140390e5869fe94b06a56a2e",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "301f124a75095f70c1b0f8c514d6bea692a0d2ac4a140ab7d73e96b8ff28a3e2",
+      "generatedDigest": "cb732a617fdf1f42f2bd56de45983aad7b73616d4c7a28b907d609e8b529f608",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "dungeon-synth-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "dark-fantasy": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "metal e bordas queimadas",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -9916,47 +10916,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.dark-fantasy.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Dark Fantasy",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A grim chronicle in iron, parchment and restrained crimson, com paleta clara e composição chronicle spread; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Dark Fantasy",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A grim chronicle in iron, parchment and restrained crimson, with a light palette and a chronicle spread composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Dark Fantasy",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A grim chronicle in iron, parchment and restrained crimson, con paleta clara y composición chronicle spread; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Dark Fantasy",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A grim chronicle in iron, parchment and restrained crimson, avec une palette claire et une composition chronicle spread ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Dark Fantasy",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A grim chronicle in iron, parchment and restrained crimson, mit einer helle Palette und einer Komposition als chronicle spread; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Dark Fantasy",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A grim chronicle in iron, parchment and restrained crimson, используя светлую палитру и композицию «chronicle spread»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Dark Fantasy",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A grim chronicle in iron, parchment and restrained crimson، مع لوحة فاتحة وتكوين «chronicle spread»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Dark Fantasy",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A grim chronicle in iron, parchment and restrained crimson की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और chronicle spread संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Dark Fantasy",
+          "name": "替代",
           "description": "此提案保留 A grim chronicle in iron, parchment and restrained crimson 的视觉特征，采用浅色色板与chronicle spread构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Dark Fantasy",
+          "name": "別案",
           "description": "この案はA grim chronicle in iron, parchment and restrained crimsonの視覚的特徴を保ち、ライト配色と「chronicle spread」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Dark Fantasy",
+          "name": "대체",
           "description": "이 제안은 A grim chronicle in iron, parchment and restrained crimson의 시각적 특징을 유지하면서 밝은 팔레트와 chronicle spread 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -10048,16 +11048,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"dark-fantasy\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "2ec3ffe0e36294c21d3bba81ada5add5aad3eb03168b6bd701d7f5317621c55d",
-      "generatedDigest": "b1ee0fe74c716a19af8cd31b7da5a27381178c60d6d4eb8a56fd5a2c5dfd7c19",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "204cb698873a0dbb24b7a46d12f14099e9d34ce9f1e396f41d2387c9ca6e3a22",
+      "generatedDigest": "805d8f638c9177ad3cd099f1591b8f39b283b161a8758dd0895f828ac98e275d",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "dark-fantasy-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "biopunk": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "brilho de material biológico",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -10068,47 +11084,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.biopunk.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Biopunk",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A synthetic specimen lab with living-cell geometry, com paleta clara e composição lab specimen map; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Biopunk",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A synthetic specimen lab with living-cell geometry, with a light palette and a lab specimen map composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Biopunk",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A synthetic specimen lab with living-cell geometry, con paleta clara y composición lab specimen map; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Biopunk",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A synthetic specimen lab with living-cell geometry, avec une palette claire et une composition lab specimen map ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Biopunk",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A synthetic specimen lab with living-cell geometry, mit einer helle Palette und einer Komposition als lab specimen map; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Biopunk",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A synthetic specimen lab with living-cell geometry, используя светлую палитру и композицию «lab specimen map»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Biopunk",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A synthetic specimen lab with living-cell geometry، مع لوحة فاتحة وتكوين «lab specimen map»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Biopunk",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A synthetic specimen lab with living-cell geometry की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और lab specimen map संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Biopunk",
+          "name": "替代",
           "description": "此提案保留 A synthetic specimen lab with living-cell geometry 的视觉特征，采用浅色色板与lab specimen map构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Biopunk",
+          "name": "別案",
           "description": "この案はA synthetic specimen lab with living-cell geometryの視覚的特徴を保ち、ライト配色と「lab specimen map」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Biopunk",
+          "name": "대체",
           "description": "이 제안은 A synthetic specimen lab with living-cell geometry의 시각적 특징을 유지하면서 밝은 팔레트와 lab specimen map 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -10200,16 +11216,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"biopunk\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "a25053132882ed5a4faefb75c597edbac92593a4a57bd94c7017f16d98deed59",
-      "generatedDigest": "5c0cc070e5357fbda511949451469cb9cccb3f7acff21f614c6d8a8be60445f2",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "df07868530859a3589bf38d8c60d3a48864941ff1b61302a4519bde192ee2d8a",
+      "generatedDigest": "00727ffb0941f60afac10d6c6a7c5e591ca384fbbfd4771eb217d4be35aaf212",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "biopunk-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "clockpunk": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "engrenagens finas e latão",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -10220,47 +11252,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.clockpunk.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Clockpunk",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A nocturnal brass mechanism with calibrated rings, com paleta escura e composição mechanism ledger; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Clockpunk",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A nocturnal brass mechanism with calibrated rings, with a dark palette and a mechanism ledger composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Clockpunk",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A nocturnal brass mechanism with calibrated rings, con paleta oscura y composición mechanism ledger; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Clockpunk",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A nocturnal brass mechanism with calibrated rings, avec une palette sombre et une composition mechanism ledger ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Clockpunk",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A nocturnal brass mechanism with calibrated rings, mit einer dunkle Palette und einer Komposition als mechanism ledger; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Clockpunk",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A nocturnal brass mechanism with calibrated rings, используя тёмную палитру и композицию «mechanism ledger»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Clockpunk",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A nocturnal brass mechanism with calibrated rings، مع لوحة داكنة وتكوين «mechanism ledger»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Clockpunk",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A nocturnal brass mechanism with calibrated rings की दृश्य पहचान बनाए रखता है, गहरी रंग-पैलेट और mechanism ledger संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Clockpunk",
+          "name": "替代",
           "description": "此提案保留 A nocturnal brass mechanism with calibrated rings 的视觉特征，采用深色色板与mechanism ledger构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Clockpunk",
+          "name": "別案",
           "description": "この案はA nocturnal brass mechanism with calibrated ringsの視覚的特徴を保ち、ダーク配色と「mechanism ledger」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Clockpunk",
+          "name": "대체",
           "description": "이 제안은 A nocturnal brass mechanism with calibrated rings의 시각적 특징을 유지하면서 어두운 팔레트와 mechanism ledger 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -10352,16 +11384,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"clockpunk\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "ed192b627ad928d88e2702965c44b710a0cf87b2a955b162d8e36d513e45a99d",
-      "generatedDigest": "b503052cbcf791b60befe037b33608d29fdd8d93d2d1782b8a2432c9fa7b8fb6",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "5ad8f03b53d79e4a2059c773a4373faad93540aa776e2ab2dcd137c6ff69bb89",
+      "generatedDigest": "29a90228eb8aff248b799b1bd28af2fd92e782cb7776b96658f2ae441593048a",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "clockpunk-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "dieselpunk": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "aço pesado e rebites",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -10372,47 +11420,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.dieselpunk.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Dieselpunk",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A soot-stained industrial plan with rivets and copper, com paleta clara e composição factory floorplan; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Dieselpunk",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A soot-stained industrial plan with rivets and copper, with a light palette and a factory floorplan composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Dieselpunk",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A soot-stained industrial plan with rivets and copper, con paleta clara y composición factory floorplan; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Dieselpunk",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A soot-stained industrial plan with rivets and copper, avec une palette claire et une composition factory floorplan ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Dieselpunk",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A soot-stained industrial plan with rivets and copper, mit einer helle Palette und einer Komposition als factory floorplan; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Dieselpunk",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A soot-stained industrial plan with rivets and copper, используя светлую палитру и композицию «factory floorplan»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Dieselpunk",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A soot-stained industrial plan with rivets and copper، مع لوحة فاتحة وتكوين «factory floorplan»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Dieselpunk",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A soot-stained industrial plan with rivets and copper की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और factory floorplan संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Dieselpunk",
+          "name": "替代",
           "description": "此提案保留 A soot-stained industrial plan with rivets and copper 的视觉特征，采用浅色色板与factory floorplan构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Dieselpunk",
+          "name": "別案",
           "description": "この案はA soot-stained industrial plan with rivets and copperの視覚的特徴を保ち、ライト配色と「factory floorplan」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Dieselpunk",
+          "name": "대체",
           "description": "이 제안은 A soot-stained industrial plan with rivets and copper의 시각적 특징을 유지하면서 밝은 팔레트와 factory floorplan 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -10504,16 +11552,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"dieselpunk\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "44da8f232e507fe5708d9b4e7b78a60a041038353042dc4a527ba153bf890231",
-      "generatedDigest": "cc82ab3e765c1b60bf4ef01836c3187159243cea1a36c83ddf1c02209499990f",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "b026b44fd92010b33a07bbc5811d2fafc779c15e0c870b37e68fd1b511e06636",
+      "generatedDigest": "40862b84d0ef5ee2bebdfe48546dc7887bb11a7bf83d4d1c97e592afefd2db63",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "dieselpunk-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "gothicpunk": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "vidro, renda e chiaroscuro",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -10524,47 +11588,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.gothicpunk.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Gothicpunk",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A cathedral nave with rose-window tracery, com paleta clara e composição cathedral nave; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Gothicpunk",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A cathedral nave with rose-window tracery, with a light palette and a cathedral nave composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Gothicpunk",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A cathedral nave with rose-window tracery, con paleta clara y composición cathedral nave; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Gothicpunk",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A cathedral nave with rose-window tracery, avec une palette claire et une composition cathedral nave ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Gothicpunk",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A cathedral nave with rose-window tracery, mit einer helle Palette und einer Komposition als cathedral nave; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Gothicpunk",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A cathedral nave with rose-window tracery, используя светлую палитру и композицию «cathedral nave»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Gothicpunk",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A cathedral nave with rose-window tracery، مع لوحة فاتحة وتكوين «cathedral nave»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Gothicpunk",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A cathedral nave with rose-window tracery की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और cathedral nave संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Gothicpunk",
+          "name": "替代",
           "description": "此提案保留 A cathedral nave with rose-window tracery 的视觉特征，采用浅色色板与cathedral nave构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Gothicpunk",
+          "name": "別案",
           "description": "この案はA cathedral nave with rose-window traceryの視覚的特徴を保ち、ライト配色と「cathedral nave」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Gothicpunk",
+          "name": "대체",
           "description": "이 제안은 A cathedral nave with rose-window tracery의 시각적 특징을 유지하면서 밝은 팔레트와 cathedral nave 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -10656,16 +11720,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"gothicpunk\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "e83ad6a67d652006f99e8b56564d59f3a9f0f2e68cd3f16840ccbec815539f11",
-      "generatedDigest": "6f5cd74c4df3459042a34eacec7f9e82f5202244222657a8ec6945295e2a7acc",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "173313c18c150555e749ec99c0addaecc5de8802acf3bf3a86c1d4caaf72d5d0",
+      "generatedDigest": "e071f6f33cfd7b9e4d73484549645b34be3c1f01ee15494f4746ddb9c7cec75b",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "gothicpunk-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "lunarpunk": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "prata luminosa e pontos de luz",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -10868,16 +11948,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": "#stage[data-style=\"lunarpunk\"][data-variant=\"alternate\"] .hero::before",
       "backgroundTarget": "#stage[data-style=\"lunarpunk\"][data-variant=\"alternate\"] .app::before",
-      "contentDigest": "8cca4ee5da81df7b9379299d2f752dad5c828bcd59ea961a879593b627334268",
-      "generatedDigest": "88beea2baaa551ddeeaf435c5f6738f1f3324885416fdac332d2f3812641fa08",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "4513e94e379447626257269bc4a8cc4c2c407955bd5f3b572b7782081f0bd28f",
+      "generatedDigest": "26d5eff042ccdb3036094e40e6aad414d69f6c0797d69c7a8282cb2ae706ef6b",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"lunarpunk\"][data-variant=\"alternate\"] .hero::before",
+        "trigger": "Progresso de visibilidade do hero (CSS view timeline); nenhum conteúdo é revelado/ocultado.",
+        "outcome": "Lunar phase sweep: the halo disk changes scale slightly and drifts a few pixels using transform only; phase changes with view progress and stays decorative.",
+        "fallback": "If scroll-driven timelines are unsupported, the crescent disk remains fully visible and static; its painted gradient is the base rule."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "nanopunk": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "geometrias cristalinas",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -10888,47 +11984,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.nanopunk.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Nanopunk",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A molecular lattice in deep graphite and ion cyan, com paleta escura e composição molecular matrix; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Nanopunk",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A molecular lattice in deep graphite and ion cyan, with a dark palette and a molecular matrix composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Nanopunk",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A molecular lattice in deep graphite and ion cyan, con paleta oscura y composición molecular matrix; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Nanopunk",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A molecular lattice in deep graphite and ion cyan, avec une palette sombre et une composition molecular matrix ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Nanopunk",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A molecular lattice in deep graphite and ion cyan, mit einer dunkle Palette und einer Komposition als molecular matrix; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Nanopunk",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A molecular lattice in deep graphite and ion cyan, используя тёмную палитру и композицию «molecular matrix»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Nanopunk",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A molecular lattice in deep graphite and ion cyan، مع لوحة داكنة وتكوين «molecular matrix»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Nanopunk",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A molecular lattice in deep graphite and ion cyan की दृश्य पहचान बनाए रखता है, गहरी रंग-पैलेट और molecular matrix संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Nanopunk",
+          "name": "替代",
           "description": "此提案保留 A molecular lattice in deep graphite and ion cyan 的视觉特征，采用深色色板与molecular matrix构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Nanopunk",
+          "name": "別案",
           "description": "この案はA molecular lattice in deep graphite and ion cyanの視覚的特徴を保ち、ダーク配色と「molecular matrix」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Nanopunk",
+          "name": "대체",
           "description": "이 제안은 A molecular lattice in deep graphite and ion cyan의 시각적 특징을 유지하면서 어두운 팔레트와 molecular matrix 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -11020,16 +12116,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"nanopunk\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "8d0e7908a8bb97c92904c0c02e017d287c294d0f019cba898d1ab160c44b94f8",
-      "generatedDigest": "1dd3edd7a1c33f59cbcc2bef8434086a424ef762a6f16af697d061e4b20c45a2",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "f4a6ab74a07ff1da58d041b8ef5eb496522d5b914a16f842c5717bf00fd904f1",
+      "generatedDigest": "40bc507385093b931325e2b41e7076d954001be3d904558078f93b2799f4e2e5",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "nanopunk-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "sandalpunk": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "relevo de pedra e mármore",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -11040,47 +12152,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.sandalpunk.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Sandalpunk",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A classical forum plan in charcoal, clay and lapis, com paleta escura e composição forum plan; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Sandalpunk",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A classical forum plan in charcoal, clay and lapis, with a dark palette and a forum plan composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Sandalpunk",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A classical forum plan in charcoal, clay and lapis, con paleta oscura y composición forum plan; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Sandalpunk",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A classical forum plan in charcoal, clay and lapis, avec une palette sombre et une composition forum plan ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Sandalpunk",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A classical forum plan in charcoal, clay and lapis, mit einer dunkle Palette und einer Komposition als forum plan; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Sandalpunk",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A classical forum plan in charcoal, clay and lapis, используя тёмную палитру и композицию «forum plan»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Sandalpunk",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A classical forum plan in charcoal, clay and lapis، مع لوحة داكنة وتكوين «forum plan»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Sandalpunk",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A classical forum plan in charcoal, clay and lapis की दृश्य पहचान बनाए रखता है, गहरी रंग-पैलेट और forum plan संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Sandalpunk",
+          "name": "替代",
           "description": "此提案保留 A classical forum plan in charcoal, clay and lapis 的视觉特征，采用深色色板与forum plan构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Sandalpunk",
+          "name": "別案",
           "description": "この案はA classical forum plan in charcoal, clay and lapisの視覚的特徴を保ち、ダーク配色と「forum plan」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Sandalpunk",
+          "name": "대체",
           "description": "이 제안은 A classical forum plan in charcoal, clay and lapis의 시각적 특징을 유지하면서 어두운 팔레트와 forum plan 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -11172,16 +12284,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"sandalpunk\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "047a43f4c432a187c83deaf84f19541f5892fc84bccc71117a14907d3efee92f",
-      "generatedDigest": "237e1f484f2196243166f39911da542ae67ddbe8fa3bd716df0c67879b505b92",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "18411603dd513d6ef38657aed0a4541f306b2fd4b5dea107a51518826805c508",
+      "generatedDigest": "80eea829d1aa5fa3b15d754aff68dfa1721a6845242ec66e99a61f0d73498b6c",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "sandalpunk-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "silkpunk": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "bambu, seda e nanquim",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -11192,47 +12320,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.silkpunk.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Silkpunk",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A folded technical scroll with vermilion seals, com paleta escura e composição folded scroll; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Silkpunk",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A folded technical scroll with vermilion seals, with a dark palette and a folded scroll composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Silkpunk",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A folded technical scroll with vermilion seals, con paleta oscura y composición folded scroll; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Silkpunk",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A folded technical scroll with vermilion seals, avec une palette sombre et une composition folded scroll ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Silkpunk",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A folded technical scroll with vermilion seals, mit einer dunkle Palette und einer Komposition als folded scroll; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Silkpunk",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A folded technical scroll with vermilion seals, используя тёмную палитру и композицию «folded scroll»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Silkpunk",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A folded technical scroll with vermilion seals، مع لوحة داكنة وتكوين «folded scroll»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Silkpunk",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A folded technical scroll with vermilion seals की दृश्य पहचान बनाए रखता है, गहरी रंग-पैलेट और folded scroll संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Silkpunk",
+          "name": "替代",
           "description": "此提案保留 A folded technical scroll with vermilion seals 的视觉特征，采用深色色板与folded scroll构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Silkpunk",
+          "name": "別案",
           "description": "この案はA folded technical scroll with vermilion sealsの視覚的特徴を保ち、ダーク配色と「folded scroll」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Silkpunk",
+          "name": "대체",
           "description": "이 제안은 A folded technical scroll with vermilion seals의 시각적 특징을 유지하면서 어두운 팔레트와 folded scroll 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -11324,16 +12452,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"silkpunk\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "56e24d6a113c27eda34c4501bab9d61c0aae56156b8acce9561414ddac94d655",
-      "generatedDigest": "6b9a1229d3aecca9180ba67687ec3cd13bb85201dcaaca5aafb68feeacea0e45",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "a36429e576442263851619a501f0ecaeaed2f2418c15e11d2cd821a15d6b3651",
+      "generatedDigest": "01f5cbb2a6b1e3f8eea56cab992fc0c0658b890e3072d2e1bd43d759afa49c4a",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "silkpunk-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "solarpunk": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "superfície de linho e vitral",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -11344,47 +12488,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.solarpunk.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Solarpunk",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A shaded solar conservatory with leaf and cell geometry, com paleta escura e composição sunroom plan; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Solarpunk",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A shaded solar conservatory with leaf and cell geometry, with a dark palette and a sunroom plan composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Solarpunk",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A shaded solar conservatory with leaf and cell geometry, con paleta oscura y composición sunroom plan; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Solarpunk",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A shaded solar conservatory with leaf and cell geometry, avec une palette sombre et une composition sunroom plan ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Solarpunk",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A shaded solar conservatory with leaf and cell geometry, mit einer dunkle Palette und einer Komposition als sunroom plan; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Solarpunk",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A shaded solar conservatory with leaf and cell geometry, используя тёмную палитру и композицию «sunroom plan»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Solarpunk",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A shaded solar conservatory with leaf and cell geometry، مع لوحة داكنة وتكوين «sunroom plan»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Solarpunk",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A shaded solar conservatory with leaf and cell geometry की दृश्य पहचान बनाए रखता है, गहरी रंग-पैलेट और sunroom plan संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Solarpunk",
+          "name": "替代",
           "description": "此提案保留 A shaded solar conservatory with leaf and cell geometry 的视觉特征，采用深色色板与sunroom plan构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Solarpunk",
+          "name": "別案",
           "description": "この案はA shaded solar conservatory with leaf and cell geometryの視覚的特徴を保ち、ダーク配色と「sunroom plan」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Solarpunk",
+          "name": "대체",
           "description": "이 제안은 A shaded solar conservatory with leaf and cell geometry의 시각적 특징을 유지하면서 어두운 팔레트와 sunroom plan 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -11476,16 +12620,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"solarpunk\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "3bcd33660b6532995017ea21dd66600cf752b8ac0d3bf004caf2920ee6fe1ff1",
-      "generatedDigest": "0772b14f5af205e1a80c9f107921e3e6049d50cfb09360c481869375bc328bb2",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "c0bb4383588b02c975a55a214643d722a66c295bdd7d22b324482bc617bf882d",
+      "generatedDigest": "3a2818cd7fef0ba8d6d29f96602f1820c3031e5a4d4ef2fc9f5b6ec0ef50bba8",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "solarpunk-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "steampunk": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "latão, rebites e engrenagens",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -11496,47 +12656,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.steampunk.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Steampunk",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de An ivory engine ledger with etched brass and copper pipes, com paleta clara e composição engine room; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Steampunk",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of An ivory engine ledger with etched brass and copper pipes, with a light palette and a engine room composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Steampunk",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de An ivory engine ledger with etched brass and copper pipes, con paleta clara y composición engine room; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Steampunk",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de An ivory engine ledger with etched brass and copper pipes, avec une palette claire et une composition engine room ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Steampunk",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von An ivory engine ledger with etched brass and copper pipes, mit einer helle Palette und einer Komposition als engine room; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Steampunk",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля An ivory engine ledger with etched brass and copper pipes, используя светлую палитру и композицию «engine room»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Steampunk",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات An ivory engine ledger with etched brass and copper pipes، مع لوحة فاتحة وتكوين «engine room»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Steampunk",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव An ivory engine ledger with etched brass and copper pipes की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और engine room संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Steampunk",
+          "name": "替代",
           "description": "此提案保留 An ivory engine ledger with etched brass and copper pipes 的视觉特征，采用浅色色板与engine room构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Steampunk",
+          "name": "別案",
           "description": "この案はAn ivory engine ledger with etched brass and copper pipesの視覚的特徴を保ち、ライト配色と「engine room」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Steampunk",
+          "name": "대체",
           "description": "이 제안은 An ivory engine ledger with etched brass and copper pipes의 시각적 특징을 유지하면서 밝은 팔레트와 engine room 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -11628,16 +12788,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"steampunk\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "b2af8bff753229d1fb5056fa0012fcd9ee92964ad844dbc64d9c6dc2164b41f7",
-      "generatedDigest": "8b4ce49c5562f75fadda1f69749e013cf0843fd639ed30a8719cd229fed9b2b8",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "5412c69c77a9a4c09fb27e1eb3389e7bd40fb39003df80534f5a156f63b3e494",
+      "generatedDigest": "1d4c5c4410e7d4e642bea406be8795888ef2d2ef76492f34edb785afc45b2740",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "steampunk-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "3d-immersive-webgl": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "contornos wireframe",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -11648,47 +12824,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.3d-immersive-webgl.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: 3D Immersive Webgl",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A bright depth stage with wireframe contour planes, com paleta clara e composição depth stage; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: 3D Immersive Webgl",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A bright depth stage with wireframe contour planes, with a light palette and a depth stage composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: 3D Immersive Webgl",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A bright depth stage with wireframe contour planes, con paleta clara y composición depth stage; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: 3D Immersive Webgl",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A bright depth stage with wireframe contour planes, avec une palette claire et une composition depth stage ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: 3D Immersive Webgl",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A bright depth stage with wireframe contour planes, mit einer helle Palette und einer Komposition als depth stage; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: 3D Immersive Webgl",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A bright depth stage with wireframe contour planes, используя светлую палитру и композицию «depth stage»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: 3D Immersive Webgl",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A bright depth stage with wireframe contour planes، مع لوحة فاتحة وتكوين «depth stage»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: 3D Immersive Webgl",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A bright depth stage with wireframe contour planes की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और depth stage संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: 3D Immersive Webgl",
+          "name": "替代",
           "description": "此提案保留 A bright depth stage with wireframe contour planes 的视觉特征，采用浅色色板与depth stage构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: 3D Immersive Webgl",
+          "name": "別案",
           "description": "この案はA bright depth stage with wireframe contour planesの視覚的特徴を保ち、ライト配色と「depth stage」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: 3D Immersive Webgl",
+          "name": "대체",
           "description": "이 제안은 A bright depth stage with wireframe contour planes의 시각적 특징을 유지하면서 밝은 팔레트와 depth stage 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -11780,16 +12956,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"3d-immersive-webgl\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "a049731c4b7a0c88fa85ad530f40297ffe98e20a70b92dca1683d11531308273",
-      "generatedDigest": "c682911a101737e91c1acdca504b01f50f403f7096433396593f04f14011d869",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "3cda497b9232a588dec84cb62ffb5d043b74997036ff1684ecd47303e5163b6c",
+      "generatedDigest": "32b6f68fd11e55be95a6cff3278ca0fa389249331f379aa3659b301263f87b34",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "immersive3d-webgl-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "parallax-scrolling": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "camadas com velocidades diferentes",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -11800,47 +12992,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.parallax-scrolling.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Parallax Scrolling",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A layered dusk panorama with distinct horizon bands, com paleta clara e composição story panorama; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Parallax Scrolling",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A layered dusk panorama with distinct horizon bands, with a light palette and a story panorama composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Parallax Scrolling",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A layered dusk panorama with distinct horizon bands, con paleta clara y composición story panorama; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Parallax Scrolling",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A layered dusk panorama with distinct horizon bands, avec une palette claire et une composition story panorama ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Parallax Scrolling",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A layered dusk panorama with distinct horizon bands, mit einer helle Palette und einer Komposition als story panorama; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Parallax Scrolling",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A layered dusk panorama with distinct horizon bands, используя светлую палитру и композицию «story panorama»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Parallax Scrolling",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A layered dusk panorama with distinct horizon bands، مع لوحة فاتحة وتكوين «story panorama»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Parallax Scrolling",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A layered dusk panorama with distinct horizon bands की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और story panorama संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Parallax Scrolling",
+          "name": "替代",
           "description": "此提案保留 A layered dusk panorama with distinct horizon bands 的视觉特征，采用浅色色板与story panorama构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Parallax Scrolling",
+          "name": "別案",
           "description": "この案はA layered dusk panorama with distinct horizon bandsの視覚的特徴を保ち、ライト配色と「story panorama」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Parallax Scrolling",
+          "name": "대체",
           "description": "이 제안은 A layered dusk panorama with distinct horizon bands의 시각적 특징을 유지하면서 밝은 팔레트와 story panorama 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -11932,16 +13124,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"parallax-scrolling\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "90b848b26e41ccc6c8271812c030329eecf6bf3277b7df4bdc5626d78249aefc",
-      "generatedDigest": "d3ebbdb85d9321ad5c3c40f985233cef00b53e6811239230c8287757cc7b68f5",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "2e87f95d54dfaef6383f3bab5580a1c10bcff3f158d3ab4f5d72c6d0fcf6b8c0",
+      "generatedDigest": "515f406691a278f4a09350c4fc505bc0eda2b823fc2d9b8dd3c29f263ac13a29",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "parallax-scrolling-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "scrollytelling": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "trilho de leitura",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -11952,47 +13160,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.scrollytelling.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Scrollytelling",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A bright editorial chapter track with a visible reading rail, com paleta clara e composição chapter timeline; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Scrollytelling",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A bright editorial chapter track with a visible reading rail, with a light palette and a chapter timeline composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Scrollytelling",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A bright editorial chapter track with a visible reading rail, con paleta clara y composición chapter timeline; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Scrollytelling",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A bright editorial chapter track with a visible reading rail, avec une palette claire et une composition chapter timeline ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Scrollytelling",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A bright editorial chapter track with a visible reading rail, mit einer helle Palette und einer Komposition als chapter timeline; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Scrollytelling",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A bright editorial chapter track with a visible reading rail, используя светлую палитру и композицию «chapter timeline»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Scrollytelling",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A bright editorial chapter track with a visible reading rail، مع لوحة فاتحة وتكوين «chapter timeline»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Scrollytelling",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A bright editorial chapter track with a visible reading rail की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और chapter timeline संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Scrollytelling",
+          "name": "替代",
           "description": "此提案保留 A bright editorial chapter track with a visible reading rail 的视觉特征，采用浅色色板与chapter timeline构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Scrollytelling",
+          "name": "別案",
           "description": "この案はA bright editorial chapter track with a visible reading railの視覚的特徴を保ち、ライト配色と「chapter timeline」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Scrollytelling",
+          "name": "대체",
           "description": "이 제안은 A bright editorial chapter track with a visible reading rail의 시각적 특징을 유지하면서 밝은 팔레트와 chapter timeline 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -12084,16 +13292,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"scrollytelling\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "1bb6c45c4657dcaacf7cda844b2b93fd356cafa6c525af838959507bde2d260b",
-      "generatedDigest": "47e69d92ce8e7bb34a846e76b971b9e4cf8f5800bde8dd70e338cf3e4f287cfa",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "d92e178416c370c53b54fb375bdd3cea216b08575785346174dcc43f5e2348c4",
+      "generatedDigest": "030e9af9e66625a737e807db5ed63ae737383b9a8256fe1b320f69f09316fda6",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "scrollytelling-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "micro-interactions": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "feedback tátil de foco e acionamento",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -12104,47 +13328,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.micro-interactions.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Micro Interactions",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A tactile dark control surface with crisp state feedback, com paleta escura e composição interaction map; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Micro Interactions",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A tactile dark control surface with crisp state feedback, with a dark palette and a interaction map composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Micro Interactions",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A tactile dark control surface with crisp state feedback, con paleta oscura y composición interaction map; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Micro Interactions",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A tactile dark control surface with crisp state feedback, avec une palette sombre et une composition interaction map ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Micro Interactions",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A tactile dark control surface with crisp state feedback, mit einer dunkle Palette und einer Komposition als interaction map; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Micro Interactions",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A tactile dark control surface with crisp state feedback, используя тёмную палитру и композицию «interaction map»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Micro Interactions",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A tactile dark control surface with crisp state feedback، مع لوحة داكنة وتكوين «interaction map»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Micro Interactions",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A tactile dark control surface with crisp state feedback की दृश्य पहचान बनाए रखता है, गहरी रंग-पैलेट और interaction map संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Micro Interactions",
+          "name": "替代",
           "description": "此提案保留 A tactile dark control surface with crisp state feedback 的视觉特征，采用深色色板与interaction map构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Micro Interactions",
+          "name": "別案",
           "description": "この案はA tactile dark control surface with crisp state feedbackの視覚的特徴を保ち、ダーク配色と「interaction map」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Micro Interactions",
+          "name": "대체",
           "description": "이 제안은 A tactile dark control surface with crisp state feedback의 시각적 특징을 유지하면서 어두운 팔레트와 interaction map 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -12236,16 +13460,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"micro-interactions\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "a1f6c4587c6148cb2a5a9437096c763bab6af671d29bad64059a8ae28fda2cf0",
-      "generatedDigest": "1dc7f71c45b002ce8c2a6de0687a30945a736d53d60e80db9066019f87bd4079",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "adfbd7207ef3e9d8154456a241fffc34f2735574dc055f7499362e256ee80b0e",
+      "generatedDigest": "dfc8445062e3e2df92de5c749543d2c63d0a964497593d8067446d70eb23ee86",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "micro-interactions-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "isometric": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "grelha axonométrica",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -12256,47 +13496,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.isometric.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Isometric",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A dark axonometric city plan with stacked planes, com paleta escura e composição isometric city; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Isometric",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A dark axonometric city plan with stacked planes, with a dark palette and a isometric city composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Isometric",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A dark axonometric city plan with stacked planes, con paleta oscura y composición isometric city; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Isometric",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A dark axonometric city plan with stacked planes, avec une palette sombre et une composition isometric city ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Isometric",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A dark axonometric city plan with stacked planes, mit einer dunkle Palette und einer Komposition als isometric city; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Isometric",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A dark axonometric city plan with stacked planes, используя тёмную палитру и композицию «isometric city»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Isometric",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A dark axonometric city plan with stacked planes، مع لوحة داكنة وتكوين «isometric city»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Isometric",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A dark axonometric city plan with stacked planes की दृश्य पहचान बनाए रखता है, गहरी रंग-पैलेट और isometric city संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Isometric",
+          "name": "替代",
           "description": "此提案保留 A dark axonometric city plan with stacked planes 的视觉特征，采用深色色板与isometric city构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Isometric",
+          "name": "別案",
           "description": "この案はA dark axonometric city plan with stacked planesの視覚的特徴を保ち、ダーク配色と「isometric city」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Isometric",
+          "name": "대체",
           "description": "이 제안은 A dark axonometric city plan with stacked planes의 시각적 특징을 유지하면서 어두운 팔레트와 isometric city 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -12388,16 +13628,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"isometric\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "a4340142104f6966aef4e5c1c04e025d6048dfeeb6025d2e83b14c756fab0759",
-      "generatedDigest": "58ba22392c7bec8a31ff089050dea7ca9ebfb63abef677fb48e9663c62cfef7c",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "ad8d654374ca0336d903bfea062cb4bfdce11f10aa826e64caa5731fd5362103",
+      "generatedDigest": "ad8fe763bf04fc6888cc153c5dba516e7cb36e06c58afd7406c5c40d0518679f",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "isometric-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "fluid-liquid-morph": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "dark"
+      "polarity": "dark",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "metaballs e contornos viscosos",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -12408,47 +13664,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.fluid-liquid-morph.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Fluid Liquid Morph",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A pale fluid field with capillary contours and pooled surfaces, com paleta clara e composição fluid field; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Fluid Liquid Morph",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A pale fluid field with capillary contours and pooled surfaces, with a light palette and a fluid field composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Fluid Liquid Morph",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A pale fluid field with capillary contours and pooled surfaces, con paleta clara y composición fluid field; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Fluid Liquid Morph",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A pale fluid field with capillary contours and pooled surfaces, avec une palette claire et une composition fluid field ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Fluid Liquid Morph",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A pale fluid field with capillary contours and pooled surfaces, mit einer helle Palette und einer Komposition als fluid field; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Fluid Liquid Morph",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A pale fluid field with capillary contours and pooled surfaces, используя светлую палитру и композицию «fluid field»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Fluid Liquid Morph",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A pale fluid field with capillary contours and pooled surfaces، مع لوحة فاتحة وتكوين «fluid field»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Fluid Liquid Morph",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A pale fluid field with capillary contours and pooled surfaces की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और fluid field संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Fluid Liquid Morph",
+          "name": "替代",
           "description": "此提案保留 A pale fluid field with capillary contours and pooled surfaces 的视觉特征，采用浅色色板与fluid field构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Fluid Liquid Morph",
+          "name": "別案",
           "description": "この案はA pale fluid field with capillary contours and pooled surfacesの視覚的特徴を保ち、ライト配色と「fluid field」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Fluid Liquid Morph",
+          "name": "대체",
           "description": "이 제안은 A pale fluid field with capillary contours and pooled surfaces의 시각적 특징을 유지하면서 밝은 팔레트와 fluid field 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -12540,16 +13796,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"fluid-liquid-morph\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "98112ce7189c770c571a3d6694efad959e594dba8125a3e838fec717accbab95",
-      "generatedDigest": "21b99a8aa5b7e4a63b7601df960488df076415be0ea187f53924135f2045328f",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "9d1f10dfdf1f04c4f730b66d50c6653d8a227a3b844ff69daf6d8cf2e7c9a48f",
+      "generatedDigest": "402358c5615559273337e4804230c57873afe3197f3604a077149776f1996a75",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "fluid-liquid-morph-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "ai-native-generative-ui": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "realce de módulos recém-montados",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -12560,47 +13832,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.ai-native-generative-ui.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Ai Native Generative Ui",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A dark adaptive workspace with explicit generative modules, com paleta escura e composição adaptive workspace; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Ai Native Generative Ui",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A dark adaptive workspace with explicit generative modules, with a dark palette and a adaptive workspace composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Ai Native Generative Ui",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A dark adaptive workspace with explicit generative modules, con paleta oscura y composición adaptive workspace; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Ai Native Generative Ui",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A dark adaptive workspace with explicit generative modules, avec une palette sombre et une composition adaptive workspace ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Ai Native Generative Ui",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A dark adaptive workspace with explicit generative modules, mit einer dunkle Palette und einer Komposition als adaptive workspace; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Ai Native Generative Ui",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A dark adaptive workspace with explicit generative modules, используя тёмную палитру и композицию «adaptive workspace»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Ai Native Generative Ui",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A dark adaptive workspace with explicit generative modules، مع لوحة داكنة وتكوين «adaptive workspace»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Ai Native Generative Ui",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A dark adaptive workspace with explicit generative modules की दृश्य पहचान बनाए रखता है, गहरी रंग-पैलेट और adaptive workspace संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Ai Native Generative Ui",
+          "name": "替代",
           "description": "此提案保留 A dark adaptive workspace with explicit generative modules 的视觉特征，采用深色色板与adaptive workspace构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Ai Native Generative Ui",
+          "name": "別案",
           "description": "この案はA dark adaptive workspace with explicit generative modulesの視覚的特徴を保ち、ダーク配色と「adaptive workspace」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Ai Native Generative Ui",
+          "name": "대체",
           "description": "이 제안은 A dark adaptive workspace with explicit generative modules의 시각적 특징을 유지하면서 어두운 팔레트와 adaptive workspace 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -12692,16 +13964,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"ai-native-generative-ui\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "cd311a068ca3376a2fa9132ed1b4712d084fe931ee66ca2e732b1f6f6dc30a88",
-      "generatedDigest": "8bd593afc99ca87a8f1bf21a7bd640351ad42419f6c03f3e0cfdce5f08e67479",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "4ac96c1c347342595c89d411724dc959b0a2d5a94a4fc27930132fd90ea30cf3",
+      "generatedDigest": "1e7a3d6053530697641a08d90127a6bbc104e35ba811d24dad1bcb5a7cfaaa23",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "ai-native-generative-ui-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "organic-biophilic": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "folhas e texturas vegetais",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -12712,47 +14000,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.organic-biophilic.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Organic Biophilic",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A shaded canopy map with tree-ring and mycelial contours, com paleta escura e composição canopy map; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Organic Biophilic",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A shaded canopy map with tree-ring and mycelial contours, with a dark palette and a canopy map composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Organic Biophilic",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A shaded canopy map with tree-ring and mycelial contours, con paleta oscura y composición canopy map; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Organic Biophilic",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A shaded canopy map with tree-ring and mycelial contours, avec une palette sombre et une composition canopy map ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Organic Biophilic",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A shaded canopy map with tree-ring and mycelial contours, mit einer dunkle Palette und einer Komposition als canopy map; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Organic Biophilic",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A shaded canopy map with tree-ring and mycelial contours, используя тёмную палитру и композицию «canopy map»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Organic Biophilic",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A shaded canopy map with tree-ring and mycelial contours، مع لوحة داكنة وتكوين «canopy map»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Organic Biophilic",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A shaded canopy map with tree-ring and mycelial contours की दृश्य पहचान बनाए रखता है, गहरी रंग-पैलेट और canopy map संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Organic Biophilic",
+          "name": "替代",
           "description": "此提案保留 A shaded canopy map with tree-ring and mycelial contours 的视觉特征，采用深色色板与canopy map构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Organic Biophilic",
+          "name": "別案",
           "description": "この案はA shaded canopy map with tree-ring and mycelial contoursの視覚的特徴を保ち、ダーク配色と「canopy map」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Organic Biophilic",
+          "name": "대체",
           "description": "이 제안은 A shaded canopy map with tree-ring and mycelial contours의 시각적 특징을 유지하면서 어두운 팔레트와 canopy map 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -12844,16 +14132,32 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"organic-biophilic\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "836cb97160c0b02373d0af6435fb736be1ce7c043298c5f4cd47458b5c5c0727",
-      "generatedDigest": "3b46084b27a9560bbb9b11db71bc9b5261ef6c4cc447b9a278e3e3cf830e73e3",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "ff9935fddc691c018f71876d34a9cc902dcd63e51b4f1c45e86b2b81211a3029",
+      "generatedDigest": "6f3b41d4138a150fa20303ad23dad2f86dcebdf4ccb03b08045064dc1fc16fdc",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "organic-biophilic-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   },
   "kawaii-pastel-soft": {
     "default": {
       "id": "default",
       "status": "canonical",
-      "polarity": "light"
+      "polarity": "light",
+      "studioEffect": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "contornos macios e motivos doces",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      }
     },
     "alternate": {
       "id": "alternate",
@@ -12864,47 +14168,47 @@ export const VARIANTS = {
       "descriptionKey": "appearance.kawaii-pastel-soft.alternate.description",
       "locales": {
         "pt-BR": {
-          "name": "Contraparte de revisão: Kawaii Pastel Soft",
+          "name": "Alternativa",
           "description": "A proposta preserva os sinais de A cozy midnight storybook with candy stars and cloud forms, com paleta escura e composição storybook cards; examine contraste, leitura e encaixe em telas pequenas."
         },
         "en-US": {
-          "name": "Review counterpart: Kawaii Pastel Soft",
+          "name": "Alternate",
           "description": "This proposal keeps the visual cues of A cozy midnight storybook with candy stars and cloud forms, with a dark palette and a storybook cards composition; review contrast, reading flow and small-screen fit."
         },
         "es-ES": {
-          "name": "Variante para revisión: Kawaii Pastel Soft",
+          "name": "Alternativa",
           "description": "La propuesta conserva los rasgos de A cozy midnight storybook with candy stars and cloud forms, con paleta oscura y composición storybook cards; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
         },
         "fr-FR": {
-          "name": "Variante à examiner: Kawaii Pastel Soft",
+          "name": "Alternative",
           "description": "La proposition conserve les codes de A cozy midnight storybook with candy stars and cloud forms, avec une palette sombre et une composition storybook cards ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
         },
         "de-DE": {
-          "name": "Prüfvariante: Kawaii Pastel Soft",
+          "name": "Alternativ",
           "description": "Der Entwurf bewahrt die Merkmale von A cozy midnight storybook with candy stars and cloud forms, mit einer dunkle Palette und einer Komposition als storybook cards; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
         },
         "ru-RU": {
-          "name": "Вариант для проверки: Kawaii Pastel Soft",
+          "name": "Альтернативное",
           "description": "Предложение сохраняет черты стиля A cozy midnight storybook with candy stars and cloud forms, используя тёмную палитру и композицию «storybook cards»; проверьте контраст, чтение и узкие экраны."
         },
         "ar-SA": {
-          "name": "نسخة للمراجعة: Kawaii Pastel Soft",
+          "name": "البديل",
           "description": "يحافظ الاقتراح على سمات A cozy midnight storybook with candy stars and cloud forms، مع لوحة داكنة وتكوين «storybook cards»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
         },
         "hi-IN": {
-          "name": "समीक्षा विकल्प: Kawaii Pastel Soft",
+          "name": "वैकल्पिक",
           "description": "यह प्रस्ताव A cozy midnight storybook with candy stars and cloud forms की दृश्य पहचान बनाए रखता है, गहरी रंग-पैलेट और storybook cards संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
         },
         "zh-CN": {
-          "name": "待审阅的配色方案: Kawaii Pastel Soft",
+          "name": "替代",
           "description": "此提案保留 A cozy midnight storybook with candy stars and cloud forms 的视觉特征，采用深色色板与storybook cards构图；请检查对比度、阅读流畅度和小屏适配。"
         },
         "ja-JP": {
-          "name": "レビュー用の対案: Kawaii Pastel Soft",
+          "name": "別案",
           "description": "この案はA cozy midnight storybook with candy stars and cloud formsの視覚的特徴を保ち、ダーク配色と「storybook cards」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
         },
         "ko-KR": {
-          "name": "검토용 대안: Kawaii Pastel Soft",
+          "name": "대체",
           "description": "이 제안은 A cozy midnight storybook with candy stars and cloud forms의 시각적 특징을 유지하면서 어두운 팔레트와 storybook cards 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
         }
       },
@@ -12996,9 +14300,17 @@ export const VARIANTS = {
       "backgroundMotion": true,
       "motionTarget": ".kpi",
       "backgroundTarget": "#stage[data-style=\"kawaii-pastel-soft\"][data-variant=\"alternate\"]::before",
-      "contentDigest": "1533791169d23c8bc7dcb1f49c884517d27ae888dc0091435ee30aeec3e536e1",
-      "generatedDigest": "c216a4b589d4d173d8ee36ce30814b06bf3c3f42be84bb60425f757ed795f7a0",
-      "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1"
+      "contentDigest": "ec897d3d898d3d7e10ab2d3dae5ba540ba74b3b344376a1e9fdd26bfe55ae928",
+      "generatedDigest": "4fc0442842851836514584a4c8b13bbaf86c5830b84f6fad3f997581817849e0",
+      "studioEffect": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "kawaii-pastel-soft-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      },
+      "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff"
     }
   }
 };

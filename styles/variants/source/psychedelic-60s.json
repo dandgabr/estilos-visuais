@@ -145,47 +145,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-psychedelic-60s/SKILL.md",
+    "nearestStyle": "fluid-liquid-morph",
+    "distinction": "distorção ornamental de cartaz aplicada ao tipo e aos contornos",
+    "signatures": {
+      "composition": "composição de pôster ondulante",
+      "typography": "tipo de silhueta líquida",
+      "materialOrInteraction": "contrastes e ondulações ópticas"
+    },
+    "appearanceDifference": "centered liquid headline over stacked poster bands; content cards follow a loose but clear vertical rhythm. Desktop usa trilho principal+secundário; mobile preserva ordem e fluxo único.",
+    "effects": {
+      "default": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "contrastes e ondulações ópticas",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"psychedelic-60s\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "psychedelic-60s-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "3b46c7efea78aa822575e3e84284ca390a3248049496e4c2cc5abccf3f560f80",
+  "contentDigest": "f98f4ab575a63b545e66bd5636df212a95d8ed113339ea46a2ec599c1bdc5f2f",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "f0d7268a7b81a6aab8f134dfa0defd6270c0d02cb3a0aad427a6764e31e06d28",
-  "contentDigest": "5a64d3c2b50d0fa551649d0e2220b5d7ef92920016c9207e1a5e6168c8e2baa9",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "5a64d3c2b50d0fa551649d0e2220b5d7ef92920016c9207e1a5e6168c8e2baa9",
+      "contentDigest": "f98f4ab575a63b545e66bd5636df212a95d8ed113339ea46a2ec599c1bdc5f2f",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "5a64d3c2b50d0fa551649d0e2220b5d7ef92920016c9207e1a5e6168c8e2baa9",
+      "contentDigest": "f98f4ab575a63b545e66bd5636df212a95d8ed113339ea46a2ec599c1bdc5f2f",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

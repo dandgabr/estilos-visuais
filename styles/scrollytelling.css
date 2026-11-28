@@ -10,7 +10,7 @@
 #stage[data-style="scrollytelling"] .app { padding-bottom: 20vh; }
 #stage[data-style="scrollytelling"] .fx-st-bar { position: sticky; top: 0; height: 4px; z-index: 40; background: rgba(255,255,255,.08); margin-bottom: -4px; pointer-events: none; }
 #stage[data-style="scrollytelling"] .fx-st-bar b { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: 0 50%; background: var(--accent); }
-#stage[data-style="scrollytelling"] .fx-st-dots { position: sticky; top: 45vh; height: 0; z-index: 10; pointer-events: none; }
+#stage[data-style="scrollytelling"] .fx-st-dots { position: sticky; top: 45vh; height: 0; z-index: 31; pointer-events: none; }
 #stage[data-style="scrollytelling"] .fx-st-dots ol { list-style: none; margin: 0; padding: 0; position: absolute; right: 10px; top: -40px; display: grid; gap: 14px; }
 #stage[data-style="scrollytelling"] .fx-st-dots li { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); transition: background .3s, transform .3s; }
 #stage[data-style="scrollytelling"] .fx-st-dots li.on { background: var(--accent); border-color: var(--accent); transform: scale(1.4); }
@@ -63,29 +63,30 @@
 @media (prefers-reduced-motion: reduce) {
   #stage[data-style="scrollytelling"][data-fx="on"] #view-painel > section, #stage[data-style="scrollytelling"][data-fx="on"] .kpi, #stage[data-style="scrollytelling"][data-fx="on"] .feature, #stage[data-style="scrollytelling"][data-fx="on"] .bars i { opacity: 1 !important; transform: none !important; }
 }
-@media (max-width: 640px) { #stage[data-style="scrollytelling"] .fx-st-dots { display: none; } }
+
 #stage[data-style="scrollytelling"] #view-painel > section.split { display: grid; align-content: center; }
 #stage[data-style="scrollytelling"] #view-painel > section.split::before { grid-column: 1 / -1; }
 
-/* One vertical scene per screen; oversized scenes retain native scrolling. */
-#stage[data-style="scrollytelling"]:has(#view-painel:not([hidden])) {
-  scroll-snap-type:y mandatory;
-  scroll-padding-top:var(--story-header-offset,120px);
-  scroll-behavior:smooth;
-  overscroll-behavior-y:contain;
-}
-#stage[data-style="scrollytelling"]:has(#view-painel:not([hidden])) .topbar {
-  position:sticky!important;top:0;z-index:30;background:var(--surface)!important;
-}
+/* Chapters follow the document's native scrolling, including during effect pauses. */
+#stage[data-style="scrollytelling"] .topbar { position:relative!important; }
 #stage[data-style="scrollytelling"] #view-painel[id="view-painel"]:not([hidden]) {
   display:flex!important;flex-direction:column!important;gap:0!important;
 }
 #stage[data-style="scrollytelling"] #view-painel[id="view-painel"] > section {
-  box-sizing:border-box;min-height:var(--story-scene-height,80svh)!important;
-  scroll-snap-align:start;scroll-snap-stop:always;
+  box-sizing:border-box;min-height:clamp(16rem,65svh,48rem)!important;
   padding-block:clamp(24px,5vh,48px);margin-block:0;
 }
-#stage[data-style="scrollytelling"] .footer { scroll-snap-align:end; }
 @media (prefers-reduced-motion:reduce) {
  #stage[data-style="scrollytelling"] { scroll-behavior:auto!important; }
+}
+
+#stage[data-style="scrollytelling"] .fx-st-dots li { width:auto; height:auto; background:none; border:0; }
+#stage[data-style="scrollytelling"] .fx-st-dots button { display:grid; place-items:center; min-width:24px; min-height:24px; padding:0; border:0; background:transparent; color:var(--fg); cursor:pointer; pointer-events:auto; }
+#stage[data-style="scrollytelling"] .fx-st-dots button::before { content:""; width:8px; height:8px; border:1px solid currentColor; border-radius:50%; box-sizing:border-box; }
+#stage[data-style="scrollytelling"] .fx-st-dots button[aria-current="true"]::before { background:currentColor; }
+#stage[data-style="scrollytelling"] .fx-st-dots button:focus-visible { outline:2px solid currentColor; }
+
+@media (max-width:640px) {
+  #stage[data-style="scrollytelling"][data-fx="on"] .fx-st-dots { position:sticky; top:4px; height:0; }
+  #stage[data-style="scrollytelling"][data-fx="on"] .fx-st-dots ol { position:absolute; top:0; right:auto; inset-inline-end:.5rem; display:flex; gap:.15rem; background:var(--surface); border-radius:1rem; }
 }

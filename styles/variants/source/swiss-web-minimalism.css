@@ -258,10 +258,13 @@
   #stage[data-style="swiss-web-minimalism"][data-variant="alternate"] .chart { grid-column: 1 / -1; }
 }
 
-@supports (animation-timeline: view(block)) {
+@supports (view-timeline-name: --swiss-rule) {
+  #stage[data-style="swiss-web-minimalism"][data-variant="alternate"] #t-recursos {
+    view-timeline: --swiss-rule block;
+  }
   #stage[data-style="swiss-web-minimalism"][data-variant="alternate"] #t-recursos::before {
     animation: swiss-rule-reveal 1s linear both;
-    animation-timeline: view(block);
+    animation-timeline: --swiss-rule;
     animation-range: entry 0% entry 80%;
   }
 }

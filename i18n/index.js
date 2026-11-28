@@ -1,16 +1,14 @@
-const catalogLoaders = {
-  'pt-BR': () => import('./locales/pt-BR.js?v=theme-scenes-progress-20261019'),
-  'en-US': () => import('./locales/en-US.js?v=theme-scenes-progress-20261019'),
-  'es-ES': () => import('./locales/es-ES.js?v=theme-scenes-progress-20261019'),
-  'fr-FR': () => import('./locales/fr-FR.js?v=theme-scenes-progress-20261019'),
-  'de-DE': () => import('./locales/de-DE.js?v=theme-scenes-progress-20261019'),
-  'ru-RU': () => import('./locales/ru-RU.js?v=theme-scenes-progress-20261019'),
-  'ar-SA': () => import('./locales/ar-SA.js?v=theme-scenes-progress-20261019'),
-  'hi-IN': () => import('./locales/hi-IN.js?v=theme-scenes-progress-20261019'),
-  'zh-CN': () => import('./locales/zh-CN.js?v=theme-scenes-progress-20261019'),
-  'ja-JP': () => import('./locales/ja-JP.js?v=theme-scenes-progress-20261019'),
-  'ko-KR': () => import('./locales/ko-KR.js?v=theme-scenes-progress-20261019'),
-};
+const localeTags = new Set(['pt-BR', 'en-US', 'es-ES', 'fr-FR', 'de-DE', 'ru-RU', 'ar-SA', 'hi-IN', 'zh-CN', 'ja-JP', 'ko-KR']);
+const version = new URL(import.meta.url).search || '?v=studio-20261128';
+const failures = new Map();
+function loadCatalog(tag) {
+  const attempt = failures.get(tag) ?? 0;
+  const retry = attempt ? `&retry=${attempt}` : '';
+  return import(`./locales/${tag}.js${version}${retry}`).catch((error) => {
+    failures.set(tag, attempt + 1);
+    throw error;
+  });
+}
 
 const aliases = new Map([
   ['pt', 'pt-BR'], ['en', 'en-US'], ['es', 'es-ES'], ['fr', 'fr-FR'], ['de', 'de-DE'],
@@ -18,7 +16,6 @@ const aliases = new Map([
   ['ja', 'ja-JP'], ['ko', 'ko-KR'],
 ]);
 let catalog = {};
-let fallback = {};
 let staticStrings = {};
 let styleDescriptions = {};
 let activeLocale = 'en-US';
@@ -27,7 +24,7 @@ const textSources = new WeakMap();
 const attrSources = new WeakMap();
 
 export function availableLocales() {
-  return Object.keys(catalogLoaders);
+  return [...localeTags];
 }
 
 function canonical(tag) {
@@ -53,16 +50,19 @@ export function t(key, vars = {}) {
   let value = catalog[key];
   if (value == null) {
     missingKeys.add(`${activeLocale}:${key}`);
-    value = fallback[key] ?? key;
+    value = key;
   }
   return String(value).replace(/\{([\w.-]+)\}/g, (_, name) => String(vars[name] ?? `{${name}}`));
 }
 
-export async function setLocale(locale) {
-  const resolved = catalogLoaders[locale] ? locale : 'en-US';
-  const [next, english] = await Promise.all([catalogLoaders[resolved](), catalogLoaders['en-US']()]);
+let localeRequest = 0;
+export async function setLocale(locale, { beforeCommit } = {}) {
+  const request = ++localeRequest;
+  const resolved = localeTags.has(locale) ? locale : 'en-US';
+  const next = await loadCatalog(resolved);
+  if (request !== localeRequest) return null;
+  beforeCommit?.();
   catalog = next.default.keys ?? next.default;
-  fallback = english.default.keys ?? english.default;
   staticStrings = next.default.strings ?? {};
   styleDescriptions = next.default.styleDescriptions ?? {};
   activeLocale = resolved;
