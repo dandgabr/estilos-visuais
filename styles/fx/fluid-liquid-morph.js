@@ -10,6 +10,7 @@ export default function mount(stage) {
 
   let width = 0, height = 0;
   const ctx = canvas.getContext('2d');
+  if (!ctx) { canvas.remove(); return; }
   let rafId = null;
 
   // Bolhas líquidas orgânicas
@@ -24,7 +25,7 @@ export default function mount(stage) {
 
   function resize() {
     width = canvas.width = stage.clientWidth;
-    height = canvas.height = Math.max(stage.clientHeight, stage.scrollHeight);
+    height = canvas.height = stage.clientHeight;
   }
   resize();
 
@@ -46,7 +47,7 @@ export default function mount(stage) {
   const onPointerMove = (e) => {
     const rect = stage.getBoundingClientRect();
     pointer.x = e.clientX - rect.left;
-    pointer.y = e.clientY - rect.top + stage.scrollTop;
+    pointer.y = e.clientY - rect.top;
     pointer.active = true;
   };
   const onPointerLeave = () => { pointer.active = false; };
@@ -59,7 +60,7 @@ export default function mount(stage) {
     if (reduce.matches) return;
     const rect = stage.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
-    const clickY = e.clientY - rect.top + stage.scrollTop;
+    const clickY = e.clientY - rect.top;
 
     // Adiciona uma bolha temporária expansiva e colorida no ponto de clique
     balls.push({

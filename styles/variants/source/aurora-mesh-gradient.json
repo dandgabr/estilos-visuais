@@ -168,47 +168,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-aurora-mesh-gradient/SKILL.md",
+    "nearestStyle": "gradient-duotone",
+    "distinction": "vários focos difusos formam a malha",
+    "signatures": {
+      "composition": "manchas cromáticas em campos sobrepostos",
+      "typography": "hierarquia de texto sobre fundo difuso",
+      "materialOrInteraction": "malha de gradientes suaves"
+    },
+    "appearanceDifference": "broad mesh hero above an orderly metric band; gradients confined to the hero backdrop and never behind small text.",
+    "effects": {
+      "default": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "malha de gradientes suaves",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "aurora-mesh-gradient-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "5c121736a7825e18c9f7fda6ca491cf67a7cb6a380001d69fb61b76161dcb955",
+  "contentDigest": "c88acd2da238de6b28b3ac7d471841242522c603902ca8f57a99843b29a085e3",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "fc73bd3a20b9ae141a1461a7207431f477a4c0bab6b36fe7af94c7f946d2ab09",
-  "contentDigest": "779b9065a5cc87a325e747cf9312f7c0360da85aec688e411ba09385f725d1b8",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "779b9065a5cc87a325e747cf9312f7c0360da85aec688e411ba09385f725d1b8",
+      "contentDigest": "c88acd2da238de6b28b3ac7d471841242522c603902ca8f57a99843b29a085e3",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "779b9065a5cc87a325e747cf9312f7c0360da85aec688e411ba09385f725d1b8",
+      "contentDigest": "c88acd2da238de6b28b3ac7d471841242522c603902ca8f57a99843b29a085e3",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

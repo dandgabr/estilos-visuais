@@ -4,21 +4,18 @@ const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module
 export default function mount(stage) {
   let disposed = false, raf = 0, io = null, ro = null, visible = true;
   const cleanups = [];
-  const poster = document.createElement('div');
-  poster.className = 'fx-3d-poster'; poster.setAttribute('aria-hidden', 'true');
-  stage.prepend(poster);
-  cleanups.push(() => poster.remove());
+  const poster = stage.querySelector('.fx-3d-poster');
+  const showPoster = () => { poster.hidden = false; };
+  cleanups.push(showPoster);
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   (async () => {
     let THREE;
     try {
-      const c = document.createElement('canvas');
-      if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw new Error('sem WebGL');
       THREE = await import(THREE_URL);
     } catch (e) { console.warn('3D: fallback estático', e.message); return; }
-    if (disposed) return;
+    if (disposed || reduce.matches || document.hidden) return;
 
     let renderer;
     try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' }); }
@@ -49,10 +46,11 @@ export default function mount(stage) {
     const points = new THREE.Points(pg, pm); scene.add(points);
 
     const target = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
-    let scrollP = 0, last = performance.now();
+    let scrollP = 0, last = performance.now(), lost = false;
 
     const resize = () => {
       const w = stage.clientWidth, h = stage.clientHeight || 600;
+      if (lost || w <= 0 || h <= 0) return;
       renderer.setSize(w, h, false); camera.aspect = w / h;
       group.position.x = w < 700 ? 0 : 1.8; group.position.y = w < 700 ? 1.6 : .6;
       camera.updateProjectionMatrix(); render(0);
@@ -67,21 +65,27 @@ export default function mount(stage) {
       camera.position.x = cur.x * .6; camera.position.y = -cur.y * .4 - scrollP * 3;
       camera.position.z = 7 - scrollP * 3.5;
       camera.lookAt(0, -scrollP * 2, 0);
-      renderer.render(scene, camera);
+      try {
+        renderer.render(scene, camera);
+        if (!lost && !renderer.getContext().isContextLost()) poster.hidden = true;
+      } catch {
+        lost = true;
+        showPoster();
+      }
     }
     function loop(t) {
       raf = 0;
-      if (disposed || !visible || reduce.matches) return;
+      if (disposed || !visible || reduce.matches || document.hidden || lost) return;
       const dt = Math.min(.05, (t - last) / 1000); last = t;
       render(dt); raf = requestAnimationFrame(loop);
     }
-    const start = () => { if (!raf && visible && !reduce.matches && !disposed) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+    const start = () => { if (!raf && visible && !reduce.matches && !disposed && !document.hidden && !lost) { last = performance.now(); raf = requestAnimationFrame(loop); } };
 
     io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); else { cancelAnimationFrame(raf); raf = 0; } });
     io.observe(stage);
     const onVis = () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else start(); };
-    const onLost = (e) => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; };
-    const onRestored = () => { start(); };
+    const onLost = (e) => { e.preventDefault(); lost = true; showPoster(); cancelAnimationFrame(raf); raf = 0; };
+    const onRestored = () => { lost = false; resize(); start(); };
     const onRM = () => { if (reduce.matches) { cancelAnimationFrame(raf); raf = 0; render(0); } else start(); };
     ro = new ResizeObserver(resize); ro.observe(stage);
     stage.addEventListener('scroll', onScroll, { passive: true });
@@ -90,9 +94,6 @@ export default function mount(stage) {
     canvas.addEventListener('webglcontextlost', onLost);
     canvas.addEventListener('webglcontextrestored', onRestored);
     reduce.addEventListener('change', onRM);
-    poster.style.display = 'none';
-    resize(); start();
-
     cleanups.push(() => {
       cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
       stage.removeEventListener('scroll', onScroll); stage.removeEventListener('pointermove', onMove);
@@ -102,7 +103,8 @@ export default function mount(stage) {
       [solid, wire, ring].forEach((m) => m.material.dispose());
       renderer.dispose(); renderer.forceContextLoss?.(); canvas.remove();
     });
-  })();
+    resize(); start();
+  })().catch((error) => { if (!disposed) console.warn('3D: fallback estático', error); });
 
   return () => { disposed = true; cleanups.forEach((f) => { try { f(); } catch {} }); };
 }

@@ -91,47 +91,47 @@
   },
   "locales": {
     "pt-BR": {
-      "name": "Contraparte de revisão: Organic Biophilic",
+      "name": "Alternativa",
       "description": "A proposta preserva os sinais de A shaded canopy map with tree-ring and mycelial contours, com paleta escura e composição canopy map; examine contraste, leitura e encaixe em telas pequenas."
     },
     "en-US": {
-      "name": "Review counterpart: Organic Biophilic",
+      "name": "Alternate",
       "description": "This proposal keeps the visual cues of A shaded canopy map with tree-ring and mycelial contours, with a dark palette and a canopy map composition; review contrast, reading flow and small-screen fit."
     },
     "es-ES": {
-      "name": "Variante para revisión: Organic Biophilic",
+      "name": "Alternativa",
       "description": "La propuesta conserva los rasgos de A shaded canopy map with tree-ring and mycelial contours, con paleta oscura y composición canopy map; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
     },
     "fr-FR": {
-      "name": "Variante à examiner: Organic Biophilic",
+      "name": "Alternative",
       "description": "La proposition conserve les codes de A shaded canopy map with tree-ring and mycelial contours, avec une palette sombre et une composition canopy map ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
     },
     "de-DE": {
-      "name": "Prüfvariante: Organic Biophilic",
+      "name": "Alternativ",
       "description": "Der Entwurf bewahrt die Merkmale von A shaded canopy map with tree-ring and mycelial contours, mit einer dunkle Palette und einer Komposition als canopy map; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
     },
     "ru-RU": {
-      "name": "Вариант для проверки: Organic Biophilic",
+      "name": "Альтернативное",
       "description": "Предложение сохраняет черты стиля A shaded canopy map with tree-ring and mycelial contours, используя тёмную палитру и композицию «canopy map»; проверьте контраст, чтение и узкие экраны."
     },
     "ar-SA": {
-      "name": "نسخة للمراجعة: Organic Biophilic",
+      "name": "البديل",
       "description": "يحافظ الاقتراح على سمات A shaded canopy map with tree-ring and mycelial contours، مع لوحة داكنة وتكوين «canopy map»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
     },
     "hi-IN": {
-      "name": "समीक्षा विकल्प: Organic Biophilic",
+      "name": "वैकल्पिक",
       "description": "यह प्रस्ताव A shaded canopy map with tree-ring and mycelial contours की दृश्य पहचान बनाए रखता है, गहरी रंग-पैलेट और canopy map संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
     },
     "zh-CN": {
-      "name": "待审阅的配色方案: Organic Biophilic",
+      "name": "替代",
       "description": "此提案保留 A shaded canopy map with tree-ring and mycelial contours 的视觉特征，采用深色色板与canopy map构图；请检查对比度、阅读流畅度和小屏适配。"
     },
     "ja-JP": {
-      "name": "レビュー用の対案: Organic Biophilic",
+      "name": "別案",
       "description": "この案はA shaded canopy map with tree-ring and mycelial contoursの視覚的特徴を保ち、ダーク配色と「canopy map」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
     },
     "ko-KR": {
-      "name": "검토용 대안: Organic Biophilic",
+      "name": "대체",
       "description": "이 제안은 A shaded canopy map with tree-ring and mycelial contours의 시각적 특징을 유지하면서 어두운 팔레트와 canopy map 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
     }
   },
@@ -156,47 +156,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-organic-biophilic/SKILL.md",
+    "nearestStyle": "solarpunk",
+    "distinction": "formas e movimento de folhas estruturam a atmosfera",
+    "signatures": {
+      "composition": "blocos de contorno biomórfico",
+      "typography": "leitura de ritmo natural",
+      "materialOrInteraction": "folhas e texturas vegetais"
+    },
+    "appearanceDifference": "No mobile: uma coluna compacta; no desktop: canopy map, com ordem hero/metrics/resources deliberadamente alterada.",
+    "effects": {
+      "default": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "folhas e texturas vegetais",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "organic-biophilic-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "6f3b41d4138a150fa20303ad23dad2f86dcebdf4ccb03b08045064dc1fc16fdc",
+  "contentDigest": "ff9935fddc691c018f71876d34a9cc902dcd63e51b4f1c45e86b2b81211a3029",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "3b46084b27a9560bbb9b11db71bc9b5261ef6c4cc447b9a278e3e3cf830e73e3",
-  "contentDigest": "836cb97160c0b02373d0af6435fb736be1ce7c043298c5f4cd47458b5c5c0727",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "836cb97160c0b02373d0af6435fb736be1ce7c043298c5f4cd47458b5c5c0727",
+      "contentDigest": "ff9935fddc691c018f71876d34a9cc902dcd63e51b4f1c45e86b2b81211a3029",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "836cb97160c0b02373d0af6435fb736be1ce7c043298c5f4cd47458b5c5c0727",
+      "contentDigest": "ff9935fddc691c018f71876d34a9cc902dcd63e51b4f1c45e86b2b81211a3029",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

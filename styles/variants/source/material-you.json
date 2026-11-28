@@ -168,47 +168,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-material-you/SKILL.md",
+    "nearestStyle": "claymorphism",
+    "distinction": "camadas tonais estruturais com contornos de componentes",
+    "signatures": {
+      "composition": "agrupamento por superfícies tonais",
+      "typography": "tipografia de sistema",
+      "materialOrInteraction": "cápsulas e contornos arredondados"
+    },
+    "appearanceDifference": "hero is a broad tonal surface; metric cards form a balanced 2x2 grid with consistent gutters.",
+    "effects": {
+      "default": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "cápsulas e contornos arredondados",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Quando o KPI entra na viewport pelo controle IntersectionObserver do runtime.",
+        "outcome": "material-you-metric-in",
+        "fallback": "Sem IntersectionObserver, o runtime calcula interseção por geometria; com JavaScript indisponível, KPIs permanecem visíveis."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "fb021da8c2746810dd00694ae2c3558812f2e0511ddbc0f57479a8d46e572d78",
+  "contentDigest": "a167ab73de9c126eb81656a9d21f93e3e47e29767f1b8b11b3f1aafe9f719ef9",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "1528b636ce6f2c9b8f563f06c733eb149382cc58aec60f1c451cf9e623d8e1b3",
-  "contentDigest": "43a062f95e2210ad1f131b42cb8ccb01b05a68ad9ac8b4b6b37834a791b4ccab",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "43a062f95e2210ad1f131b42cb8ccb01b05a68ad9ac8b4b6b37834a791b4ccab",
+      "contentDigest": "a167ab73de9c126eb81656a9d21f93e3e47e29767f1b8b11b3f1aafe9f719ef9",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "43a062f95e2210ad1f131b42cb8ccb01b05a68ad9ac8b4b6b37834a791b4ccab",
+      "contentDigest": "a167ab73de9c126eb81656a9d21f93e3e47e29767f1b8b11b3f1aafe9f719ef9",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

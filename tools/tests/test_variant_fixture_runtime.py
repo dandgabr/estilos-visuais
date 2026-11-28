@@ -139,11 +139,11 @@ class VariantFixtureRuntimeTests(unittest.TestCase):
                     review.wait_for_function(
                         "document.querySelector('#appearance-live')?.textContent.trim()"
                     )
-                    review_button = review.locator("#appearance-trigger")
-                    self.assertEqual(review_button.get_attribute("aria-disabled"), "false")
-                    self.assertEqual(review_button.get_attribute("aria-pressed"), "false")
+                    review_button = review.locator("#appearance-options input[value=alternate]")
+                    self.assertTrue(review_button.is_enabled())
+                    self.assertFalse(review_button.is_checked())
                     self.assertIsNone(review.locator("#stage").get_attribute("data-variant"))
-                    default_state = review.locator("#appearance-state").inner_text()
+                    default_state = review.locator("#appearance-default").inner_text()
                     self.assertIn("claro", default_state.lower())
                     default_live = review.locator("#appearance-live").inner_text()
 
@@ -155,8 +155,8 @@ class VariantFixtureRuntimeTests(unittest.TestCase):
                     )
                     self.assertEqual(review.url, original_url)
                     self.assertEqual(review.evaluate("location.hash"), original_hash)
-                    self.assertEqual(review_button.get_attribute("aria-pressed"), "true")
-                    alternate_state = review.locator("#appearance-state").inner_text()
+                    self.assertTrue(review_button.is_checked())
+                    alternate_state = review.locator("#appearance-alternate").inner_text()
                     self.assertNotEqual(alternate_state, default_state)
                     self.assertIn("escuro", alternate_state.lower())
                     live_alternate = review.locator("#appearance-live").inner_text()
@@ -185,15 +185,15 @@ class VariantFixtureRuntimeTests(unittest.TestCase):
 
                     self.assertTrue(review.locator('#view-painel').evaluate('e=>e.hidden'))
                     review.wait_for_function(
-                        "document.querySelector('#t-recursos')?.getAttribute('data-motion-visible') === 'false'"
+                        "document.querySelector('#stage').dataset.motionActive === 'false' && !document.querySelector('#t-recursos').hasAttribute('data-motion-visible')"
                     )
 
-                    review_button.click()
+                    review.locator("#appearance-options [value=default]").click()
                     review.wait_for_function(
                         "document.querySelector('#stage')?.dataset.variant === undefined"
                     )
-                    self.assertEqual(review_button.get_attribute("aria-pressed"), "false")
-                    self.assertIn("Padrão", review.locator("#appearance-state").inner_text())
+                    self.assertFalse(review_button.is_checked())
+                    self.assertIn("Padrão", review.locator("#appearance-default").inner_text())
                     self.assertNotIn(
                         'link[data-variant-stylesheet="alternate"]',
                         review.locator("head").inner_html(),
@@ -233,12 +233,12 @@ class VariantFixtureRuntimeTests(unittest.TestCase):
                     page.locator('#stage[data-style="lunarpunk"]').wait_for()
                     errors = []
                     page.on("pageerror", lambda error: errors.append(str(error)))
-                    page.locator("#appearance-trigger").click()
+                    page.locator("#appearance-options input[value=alternate]").click()
                     page.wait_for_function(
                         "document.querySelector('#stage')?.dataset.variant === 'alternate'"
                     )
                     self.assertFalse(errors, f"runtime initialization threw: {errors}")
-                    self.assertEqual(page.locator("#appearance-trigger").get_attribute("aria-pressed"), "true")
+                    self.assertTrue(page.locator("#appearance-options input[value=alternate]").is_checked())
                     page.locator('link[data-variant-stylesheet="alternate"]').wait_for(state="attached")
                     self.assertTrue(
                         page.locator('link[data-variant-stylesheet="alternate"]').evaluate(
@@ -247,7 +247,7 @@ class VariantFixtureRuntimeTests(unittest.TestCase):
                     )
                     page.locator(".hero").scroll_into_view_if_needed()
                     page.wait_for_function(
-                        "document.querySelector('.hero')?.getAttribute('data-motion-visible') === 'false'"
+                        "!document.querySelector('.hero').hasAttribute('data-motion-visible')"
                     )
                 finally:
                     browser.close()
@@ -290,7 +290,7 @@ class VariantFixtureRuntimeTests(unittest.TestCase):
                     """)
                     page.goto(f"{review_server.base_url}/#lunarpunk/painel")
                     page.locator('#stage[data-style="lunarpunk"]').wait_for()
-                    page.locator("#appearance-trigger").click()
+                    page.locator("#appearance-options input[value=alternate]").click()
                     page.wait_for_function(
                         "document.querySelector('#stage')?.dataset.variant === 'alternate'"
                     )
@@ -320,13 +320,13 @@ class VariantFixtureRuntimeTests(unittest.TestCase):
                         "document.querySelector('#stage')?.dataset.motionActive === 'false'"
                     )
                     page.wait_for_function(
-                        "document.querySelector('.hero')?.getAttribute('data-motion-visible') === 'false'"
+                        "!document.querySelector('.hero').hasAttribute('data-motion-visible')"
                     )
                     page.wait_for_function("""
-                        getComputedStyle(document.querySelector('.hero'), '::before').animationPlayState
-                          === 'paused' &&
-                        getComputedStyle(document.querySelector('.app'), '::before').animationPlayState
-                          === 'paused'
+                        getComputedStyle(document.querySelector('.hero'), '::before').animationName
+                          === 'none' &&
+                        getComputedStyle(document.querySelector('.app'), '::before').animationName
+                          === 'none' && !document.querySelector('.lunarpunk-canvas')
                     """)
 
                     page.evaluate("window.__setDocumentHiddenForTest(false)")
@@ -348,7 +348,7 @@ class VariantFixtureRuntimeTests(unittest.TestCase):
         finally:
             review_server.close()
 
-    def test_motion_fallback_pauses_targets_outside_viewport_without_intersection_observer(self):
+    def test_motion_fallback_keeps_readable_specimen_without_intersection_observer(self):
         review_server = FixtureServer(self.review_root)
         try:
             with sync_playwright() as playwright:
@@ -370,25 +370,16 @@ class VariantFixtureRuntimeTests(unittest.TestCase):
                     """)
                     page.goto(f"{review_server.base_url}/#lunarpunk/painel")
                     page.locator('#stage[data-style="lunarpunk"]').wait_for()
-                    page.locator("#appearance-trigger").click()
+                    page.locator("#appearance-options input[value=alternate]").click()
                     page.wait_for_function(
                         "document.querySelector('#stage')?.dataset.variant === 'alternate'"
                     )
-                    page.wait_for_function(
-                        "document.querySelector('.hero')?.getAttribute('data-motion-visible') === 'true'"
-                    )
-
-                    page.evaluate("document.querySelector('#stage').scrollTo(0, document.querySelector('#stage').scrollHeight)")
-                    page.wait_for_function("document.querySelector('#stage').scrollTop > 0")
-                    page.wait_for_function(
-                        "document.querySelector('.hero')?.getAttribute('data-motion-visible') === 'false'"
-                    )
-
-                    page.evaluate("document.querySelector('#stage').scrollTo(0, 0)")
-                    page.wait_for_function("document.querySelector('#stage').scrollTop === 0")
-                    page.wait_for_function(
-                        "document.querySelector('.hero')?.getAttribute('data-motion-visible') === 'true'"
-                    )
+                    self.assertEqual(page.locator("#stage").get_attribute("data-motion-active"), "false")
+                    self.assertTrue(page.locator(".hero .display").is_visible())
+                    self.assertEqual(page.locator(".lunarpunk-canvas").count(), 0)
+                    page.locator("#stage").evaluate("stage => stage.scrollTop = stage.scrollHeight")
+                    self.assertGreater(page.locator("#stage").evaluate("stage => stage.scrollTop"), 0)
+                    self.assertEqual(page.locator("#stage").get_attribute("data-motion-active"), "false")
                 finally:
                     browser.close()
         finally:
@@ -456,7 +447,7 @@ class VariantFixtureRuntimeTests(unittest.TestCase):
                     """)
                     page.goto(f"{review_server.base_url}/#{SLUG}/painel")
                     page.locator(f'#stage[data-style="{SLUG}"]').wait_for()
-                    page.locator("#appearance-trigger").click()
+                    page.locator("#appearance-options input[value=alternate]").click()
                     page.wait_for_function(
                         "document.querySelector('#stage')?.dataset.variant === 'alternate'"
                     )
@@ -467,9 +458,7 @@ class VariantFixtureRuntimeTests(unittest.TestCase):
                     self.assertEqual(
                         page.locator("#stage").get_attribute("data-variant"), "alternate"
                     )
-                    self.assertEqual(
-                        page.locator("#appearance-trigger").get_attribute("aria-pressed"), "true"
-                    )
+                    self.assertTrue(page.locator("#appearance-options input[value=alternate]").is_checked())
                 finally:
                     browser.close()
         finally:
@@ -498,15 +487,15 @@ class VariantFixtureRuntimeTests(unittest.TestCase):
                     release.wait_for_function(
                         "localStorage.getItem('coacus-appearance-swiss-web-minimalism') === 'default'"
                     )
-                    release_button = release.locator("#appearance-trigger")
-                    self.assertEqual(release_button.get_attribute("aria-disabled"), "true")
-                    self.assertEqual(release_button.get_attribute("aria-pressed"), "false")
+                    release_button = release.locator("#appearance-options input[value=alternate]")
+                    self.assertTrue(release_button.is_disabled())
+                    self.assertFalse(release_button.is_checked())
                     release_hash = release.evaluate("location.hash")
-                    release_button.focus()
+                    release.locator("#appearance-options [value=default]").focus()
                     release.keyboard.press("Enter")
                     release.keyboard.press("Space")
                     self.assertIsNone(release.locator("#stage").get_attribute("data-variant"))
-                    self.assertEqual(release_button.get_attribute("aria-pressed"), "false")
+                    self.assertFalse(release_button.is_checked())
                     self.assertEqual(release.evaluate("location.hash"), release_hash)
                     self.assertEqual(
                         release.evaluate(
@@ -535,10 +524,10 @@ class VariantFixtureRuntimeTests(unittest.TestCase):
                     )
                     page.goto(f"{release_server.base_url}/#nordic/painel")
                     page.locator('#stage[data-style="nordic"]').wait_for()
-                    state = page.locator("#appearance-state").inner_text().lower()
-                    self.assertIn("pendente", state)
+                    state = page.locator("#appearance-default").inner_text().lower()
+                    self.assertIn("padrão", state)
                     self.assertNotIn("padrão · escuro", state)
-                    self.assertEqual(page.locator("#appearance-trigger").get_attribute("aria-disabled"), "true")
+                    self.assertTrue(page.locator("#appearance-options input[value=alternate]").is_disabled())
                 finally:
                     browser.close()
         finally:

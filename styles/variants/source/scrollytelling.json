@@ -91,47 +91,47 @@
   },
   "locales": {
     "pt-BR": {
-      "name": "Contraparte de revisão: Scrollytelling",
+      "name": "Alternativa",
       "description": "A proposta preserva os sinais de A bright editorial chapter track with a visible reading rail, com paleta clara e composição chapter timeline; examine contraste, leitura e encaixe em telas pequenas."
     },
     "en-US": {
-      "name": "Review counterpart: Scrollytelling",
+      "name": "Alternate",
       "description": "This proposal keeps the visual cues of A bright editorial chapter track with a visible reading rail, with a light palette and a chapter timeline composition; review contrast, reading flow and small-screen fit."
     },
     "es-ES": {
-      "name": "Variante para revisión: Scrollytelling",
+      "name": "Alternativa",
       "description": "La propuesta conserva los rasgos de A bright editorial chapter track with a visible reading rail, con paleta clara y composición chapter timeline; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
     },
     "fr-FR": {
-      "name": "Variante à examiner: Scrollytelling",
+      "name": "Alternative",
       "description": "La proposition conserve les codes de A bright editorial chapter track with a visible reading rail, avec une palette claire et une composition chapter timeline ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
     },
     "de-DE": {
-      "name": "Prüfvariante: Scrollytelling",
+      "name": "Alternativ",
       "description": "Der Entwurf bewahrt die Merkmale von A bright editorial chapter track with a visible reading rail, mit einer helle Palette und einer Komposition als chapter timeline; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
     },
     "ru-RU": {
-      "name": "Вариант для проверки: Scrollytelling",
+      "name": "Альтернативное",
       "description": "Предложение сохраняет черты стиля A bright editorial chapter track with a visible reading rail, используя светлую палитру и композицию «chapter timeline»; проверьте контраст, чтение и узкие экраны."
     },
     "ar-SA": {
-      "name": "نسخة للمراجعة: Scrollytelling",
+      "name": "البديل",
       "description": "يحافظ الاقتراح على سمات A bright editorial chapter track with a visible reading rail، مع لوحة فاتحة وتكوين «chapter timeline»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
     },
     "hi-IN": {
-      "name": "समीक्षा विकल्प: Scrollytelling",
+      "name": "वैकल्पिक",
       "description": "यह प्रस्ताव A bright editorial chapter track with a visible reading rail की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और chapter timeline संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
     },
     "zh-CN": {
-      "name": "待审阅的配色方案: Scrollytelling",
+      "name": "替代",
       "description": "此提案保留 A bright editorial chapter track with a visible reading rail 的视觉特征，采用浅色色板与chapter timeline构图；请检查对比度、阅读流畅度和小屏适配。"
     },
     "ja-JP": {
-      "name": "レビュー用の対案: Scrollytelling",
+      "name": "別案",
       "description": "この案はA bright editorial chapter track with a visible reading railの視覚的特徴を保ち、ライト配色と「chapter timeline」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
     },
     "ko-KR": {
-      "name": "검토용 대안: Scrollytelling",
+      "name": "대체",
       "description": "이 제안은 A bright editorial chapter track with a visible reading rail의 시각적 특징을 유지하면서 밝은 팔레트와 chapter timeline 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
     }
   },
@@ -156,47 +156,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-scrollytelling/SKILL.md",
+    "nearestStyle": "parallax-scrolling",
+    "distinction": "progresso e destinos de capítulo dão estrutura narrativa",
+    "signatures": {
+      "composition": "capítulos empilhados",
+      "typography": "títulos e rótulos de capítulo",
+      "materialOrInteraction": "trilho de leitura"
+    },
+    "appearanceDifference": "No mobile: uma coluna compacta; no desktop: chapter timeline, com ordem hero/metrics/resources deliberadamente alterada.",
+    "effects": {
+      "default": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "trilho de leitura",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "scrollytelling-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "030e9af9e66625a737e807db5ed63ae737383b9a8256fe1b320f69f09316fda6",
+  "contentDigest": "d92e178416c370c53b54fb375bdd3cea216b08575785346174dcc43f5e2348c4",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "47e69d92ce8e7bb34a846e76b971b9e4cf8f5800bde8dd70e338cf3e4f287cfa",
-  "contentDigest": "1bb6c45c4657dcaacf7cda844b2b93fd356cafa6c525af838959507bde2d260b",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "1bb6c45c4657dcaacf7cda844b2b93fd356cafa6c525af838959507bde2d260b",
+      "contentDigest": "d92e178416c370c53b54fb375bdd3cea216b08575785346174dcc43f5e2348c4",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "1bb6c45c4657dcaacf7cda844b2b93fd356cafa6c525af838959507bde2d260b",
+      "contentDigest": "d92e178416c370c53b54fb375bdd3cea216b08575785346174dcc43f5e2348c4",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

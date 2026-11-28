@@ -279,46 +279,6 @@
       "description": "아이보리와 아이스 블루의 두 밝은 영역을 선명한 중앙 경계로 나눕니다."
     }
   },
-  "evidence": {
-    "renderAudit": {
-      "path": "docs/temp/reports/2026-10-18-split-screen-dualism-render-audit.json",
-      "status": "captured-headless",
-      "engine": "Chromium 155.0.8059.79",
-      "viewports": {
-        "320": {
-          "default": "docs/temp/reports/2026-10-18-split-screen-dualism-render-audit/320-default.png",
-          "alternate": "docs/temp/reports/2026-10-18-split-screen-dualism-render-audit/320-alternate.png"
-        },
-        "375": {
-          "default": "docs/temp/reports/2026-10-18-split-screen-dualism-render-audit/375-default.png",
-          "alternate": "docs/temp/reports/2026-10-18-split-screen-dualism-render-audit/375-alternate.png"
-        },
-        "768": {
-          "default": "docs/temp/reports/2026-10-18-split-screen-dualism-render-audit/768-default.png",
-          "alternate": "docs/temp/reports/2026-10-18-split-screen-dualism-render-audit/768-alternate.png"
-        },
-        "1280": {
-          "default": "docs/temp/reports/2026-10-18-split-screen-dualism-render-audit/1280-default.png",
-          "alternate": "docs/temp/reports/2026-10-18-split-screen-dualism-render-audit/1280-alternate.png"
-        }
-      },
-      "summary": "Raw report includes per-viewport element rectangles, 25 foreground surfaces, link/status/muted pairs, and focus outlines in both modes. Every capture records and asserts data-style=split-screen-dualism, default/alternate marker, active canonical and alternate stylesheet source markers and exact CSS hashes, computed stage background, and two-pole geometry before the PNG. At 320/375px, the global center meridian is removed to avoid crossing the reading column; paired edge rails preserve two-pole identity on grouped surfaces."
-    },
-    "artifacts": [
-      {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
-      },
-      {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
-      }
-    ]
-  },
   "sources": [
     {
       "title": "Coacus UI Style: Split-Screen Dualism & Asymmetric Polarity",
@@ -346,31 +306,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
-  "generatedDigest": "ed3f1d62eb07e113ed7e7842a0a66aaff7492410ae470fb2083457c8e6bb7dc9",
-  "contentDigest": "4ec967d5e58784bf4155c0543327d9dd09b72f36e065c7f6ba95363d1797e161",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-split-screen-dualism/SKILL.md",
+    "nearestStyle": "broken-grid",
+    "distinction": "divisão deliberada em dois campos completos",
+    "signatures": {
+      "composition": "dois campos de leitura complementares",
+      "typography": "hierarquias em espelho",
+      "materialOrInteraction": "fronteira visual entre polaridades"
+    },
+    "appearanceDifference": "Grade deliberada 2×2 em todos os tamanhos. Capturado em Chromium 155 headless; conferir o valor no objeto breakpoints.",
+    "effects": {
+      "default": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "fronteira visual entre polaridades",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": ".brand-mark",
+        "trigger": "Enquanto #stage[data-variant=\"alternate\"] estiver ativo, data-motion-active=true e .brand-mark estiver visível; o runtime integrado deve marcar elementMotion=true e motionTarget=.brand-mark.",
+        "outcome": "ssd-meridian-turn 8s ease-in-out infinite",
+        "fallback": "Forma estática dividida ao meio via gradiente; sem depender do giro para identificar marca ou estado."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "adf561967f1a5768842afff18a5a8552a8bec3d62b662ae79b3ccc28ddbbe74d",
+  "contentDigest": "abf44dbb2785542249d6d9110c50362e3c01b57676690b203549ea4d3a87b8ff",
+  "evidence": {
+    "artifacts": [
+      {
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
+      },
+      {
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
+      }
+    ]
+  },
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "4ec967d5e58784bf4155c0543327d9dd09b72f36e065c7f6ba95363d1797e161",
+      "contentDigest": "abf44dbb2785542249d6d9110c50362e3c01b57676690b203549ea4d3a87b8ff",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "4ec967d5e58784bf4155c0543327d9dd09b72f36e065c7f6ba95363d1797e161",
+      "contentDigest": "abf44dbb2785542249d6d9110c50362e3c01b57676690b203549ea4d3a87b8ff",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

@@ -62,7 +62,7 @@ export default function mount(stage) {
   };
 
   stage.addEventListener('pointermove', onPointerMove, { passive: true });
-  reduce.addEventListener('change', () => {
+  const onPreferenceChange = () => {
     if (reduce.matches && raf) {
       cancelAnimationFrame(raf);
       raf = 0;
@@ -70,11 +70,13 @@ export default function mount(stage) {
     } else if (!reduce.matches && !raf) {
       raf = requestAnimationFrame(apply);
     }
-  });
+  };
+  reduce.addEventListener('change', onPreferenceChange);
   raf = requestAnimationFrame(apply);
 
   return () => {
     stage.removeEventListener('pointermove', onPointerMove);
+    reduce.removeEventListener('change', onPreferenceChange);
     if (raf) cancelAnimationFrame(raf);
     root.remove();
     if (hero) { hero.style.transform = ''; hero.style.opacity = ''; }

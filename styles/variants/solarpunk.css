@@ -60,3 +60,10 @@
 /* Complete paint layers must follow the active variant palette. */
 #stage[data-style="solarpunk"][data-variant="alternate"] .hero { background:var(--surface)!important;border-radius:var(--radius);padding:24px; }
 #stage[data-style="solarpunk"][data-variant="alternate"] .section-title { background:var(--surface);padding:6px 12px;border-radius:var(--radius-sm); }
+
+@media (min-width: 1200px) {
+  #stage[data-style="solarpunk"][data-variant="alternate"] .hero .display {
+    font-size: clamp(2.3rem, 3.8vw, 4rem);
+    overflow-wrap: anywhere;
+  }
+}

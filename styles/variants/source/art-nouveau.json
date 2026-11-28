@@ -145,47 +145,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-art-nouveau/SKILL.md",
+    "nearestStyle": "art-deco",
+    "distinction": "linhas em chicote e ornamento botânico",
+    "signatures": {
+      "composition": "composição com vinhetas orgânicas",
+      "typography": "serifas decorativas",
+      "materialOrInteraction": "motivos botânicos sinuosos"
+    },
+    "appearanceDifference": "asymmetric vine-like reading path; content and metrics occupy interleaved garden beds. Desktop usa trilho principal+secundário; mobile preserva ordem e fluxo único.",
+    "effects": {
+      "default": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "motivos botânicos sinuosos",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"art-nouveau\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "art-nouveau-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "e5429351aad95106799e2c7610322ef95e137f2c0c7e85745f4274ea64430535",
+  "contentDigest": "42112d084de9b89f4cfba73f09acdecfffd5effcc85a3cef3c1a81421909e102",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "7dce7c1cedff397314929c3f8601a4ce5ace57d09d93e3e1f77c500a46322651",
-  "contentDigest": "0fb304b7637f625dab88ae88b70634511f5fe409907dbe316f74bde4ae04b042",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "0fb304b7637f625dab88ae88b70634511f5fe409907dbe316f74bde4ae04b042",
+      "contentDigest": "42112d084de9b89f4cfba73f09acdecfffd5effcc85a3cef3c1a81421909e102",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "0fb304b7637f625dab88ae88b70634511f5fe409907dbe316f74bde4ae04b042",
+      "contentDigest": "42112d084de9b89f4cfba73f09acdecfffd5effcc85a3cef3c1a81421909e102",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

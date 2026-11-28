@@ -217,47 +217,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-lunarpunk/SKILL.md",
+    "nearestStyle": "solarpunk",
+    "distinction": "a fonte luminosa é lunar e bioluminescente",
+    "signatures": {
+      "composition": "painéis de ecologia noturna",
+      "typography": "rótulos de observação lunar",
+      "materialOrInteraction": "prata luminosa e pontos de luz"
+    },
+    "appearanceDifference": "Até 899px: composição centralizada com crescente de 52px no topo, leitura em coluna. A partir de 900px: texto em coluna esquerda e disco lunar decorativo em coluna direita; o hero vira um díptico assimétrico quando o espaço útil comporta a leitura.",
+    "effects": {
+      "default": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "prata luminosa e pontos de luz",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"lunarpunk\"][data-variant=\"alternate\"] .hero::before",
+        "trigger": "Progresso de visibilidade do hero (CSS view timeline); nenhum conteúdo é revelado/ocultado.",
+        "outcome": "Lunar phase sweep: the halo disk changes scale slightly and drifts a few pixels using transform only; phase changes with view progress and stays decorative.",
+        "fallback": "If scroll-driven timelines are unsupported, the crescent disk remains fully visible and static; its painted gradient is the base rule."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "26d5eff042ccdb3036094e40e6aad414d69f6c0797d69c7a8282cb2ae706ef6b",
+  "contentDigest": "4513e94e379447626257269bc4a8cc4c2c407955bd5f3b572b7782081f0bd28f",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "88beea2baaa551ddeeaf435c5f6738f1f3324885416fdac332d2f3812641fa08",
-  "contentDigest": "8cca4ee5da81df7b9379299d2f752dad5c828bcd59ea961a879593b627334268",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "8cca4ee5da81df7b9379299d2f752dad5c828bcd59ea961a879593b627334268",
+      "contentDigest": "4513e94e379447626257269bc4a8cc4c2c407955bd5f3b572b7782081f0bd28f",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "8cca4ee5da81df7b9379299d2f752dad5c828bcd59ea961a879593b627334268",
+      "contentDigest": "4513e94e379447626257269bc4a8cc4c2c407955bd5f3b572b7782081f0bd28f",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

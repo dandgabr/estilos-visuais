@@ -204,47 +204,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-swiss-web-minimalism/SKILL.md",
+    "nearestStyle": "nordic",
+    "distinction": "arquitetura editorial rígida, com linhas de registro",
+    "signatures": {
+      "composition": "grelha modular e alinhamentos",
+      "typography": "tipografia grotesca e margem irregular",
+      "materialOrInteraction": "filetes finos de registro"
+    },
+    "appearanceDifference": "grelha editorial: hero em largura inteira; métricas à esquerda e recursos à direita em desktop; sequência de leitura original preservada",
+    "effects": {
+      "default": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "filetes finos de registro",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": "#t-recursos::before",
+        "trigger": "CSS view(block) timeline do título enquanto #t-recursos entra no scrollport #stage; revela a linha de forma linear entre entry 0% e entry 80%. Não dispara ao alternar modo nem por relógio independente.",
+        "outcome": "swiss-rule-reveal",
+        "fallback": "Sem suporte a view timelines, a linha fica visível em largura completa e estática; título, leitura e foco mantêm o fluxo normal."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "24306f65e55cad4695771b2e1a26b90d6de855aa46f89fa55859ec26697d4abb",
+  "contentDigest": "b322eb75e86cf060601b2cd6042b04f5e85503a0c536622ba3ed4b5d714a63ae",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "17a124412274b50e6f1892eca15182a3b005c8280ef9d4b16d0675424081bdcb",
-  "contentDigest": "f4c81eec82523dbdc44a0028c79375d4ec749bab5a1727f8f863cd4075e6c3f8",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "f4c81eec82523dbdc44a0028c79375d4ec749bab5a1727f8f863cd4075e6c3f8",
+      "contentDigest": "b322eb75e86cf060601b2cd6042b04f5e85503a0c536622ba3ed4b5d714a63ae",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "f4c81eec82523dbdc44a0028c79375d4ec749bab5a1727f8f863cd4075e6c3f8",
+      "contentDigest": "b322eb75e86cf060601b2cd6042b04f5e85503a0c536622ba3ed4b5d714a63ae",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

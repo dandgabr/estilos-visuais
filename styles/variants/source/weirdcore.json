@@ -145,47 +145,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-weirdcore/SKILL.md",
+    "nearestStyle": "dreamcore",
+    "distinction": "compressão e enquadramento deliberadamente desconfortáveis",
+    "signatures": {
+      "composition": "enquadramento liminar",
+      "typography": "mensagens estranhas sobre espaço vazio",
+      "materialOrInteraction": "textura lo-fi"
+    },
+    "appearanceDifference": "narrow corridor masthead with a single warning rail; metrics in a compact strip. Desktop usa trilho principal+secundário; mobile preserva ordem e fluxo único.",
+    "effects": {
+      "default": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "textura lo-fi",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": "#stage[data-style=\"weirdcore\"][data-variant=\"alternate\"] .hero::after",
+        "trigger": "Ao aplicar a contraparte, regra CSS de entrada do filete decorativo do hero.",
+        "outcome": "weirdcore-element",
+        "fallback": "Sem suporte a animação CSS, filete permanece estático; conteúdo não depende do movimento."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "05c3a4605602e9196e410505064d456b96996975342c3e80160ceb5d9ee8d4b9",
+  "contentDigest": "57ed0e5eaccd90b1c2bcffbccbd1811170a2624878224d74d6fbb5488582fe04",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "3f1ec3e1b2736438fefed4f19ecf93331bd4392e55cf8d5eefa6df644e6ed4f1",
-  "contentDigest": "c98f405a7d9c6cfa66da0ca904225f79b5771424f02063543cbaa6c2a03945a7",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "c98f405a7d9c6cfa66da0ca904225f79b5771424f02063543cbaa6c2a03945a7",
+      "contentDigest": "57ed0e5eaccd90b1c2bcffbccbd1811170a2624878224d74d6fbb5488582fe04",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "c98f405a7d9c6cfa66da0ca904225f79b5771424f02063543cbaa6c2a03945a7",
+      "contentDigest": "57ed0e5eaccd90b1c2bcffbccbd1811170a2624878224d74d6fbb5488582fe04",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

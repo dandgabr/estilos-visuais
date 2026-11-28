@@ -279,11 +279,11 @@ class VariantGeneratorTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "slug mismatch"):
                 generator.load_sources(source_dir, ["nordic"])
 
-    def test_release_preflight_requires_82_approved_candidates(self):
+    def test_release_preflight_requires_all_approved_candidates(self):
         with tempfile.TemporaryDirectory() as temp:
             write_source(Path(temp), "candidate-style")
             sources = generator.load_sources(Path(temp) / "source", ["candidate-style"])
-            with self.assertRaisesRegex(ValueError, "requires 82 approved alternates"):
+            with self.assertRaisesRegex(ValueError, "requires 1 approved alternates"):
                 generator.validate_release(sources, ["candidate-style"])
 
     def test_default_cli_refuses_incomplete_release_before_writing_outputs(self):

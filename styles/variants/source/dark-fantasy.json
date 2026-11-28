@@ -91,47 +91,47 @@
   },
   "locales": {
     "pt-BR": {
-      "name": "Contraparte de revisão: Dark Fantasy",
+      "name": "Alternativa",
       "description": "A proposta preserva os sinais de A grim chronicle in iron, parchment and restrained crimson, com paleta clara e composição chronicle spread; examine contraste, leitura e encaixe em telas pequenas."
     },
     "en-US": {
-      "name": "Review counterpart: Dark Fantasy",
+      "name": "Alternate",
       "description": "This proposal keeps the visual cues of A grim chronicle in iron, parchment and restrained crimson, with a light palette and a chronicle spread composition; review contrast, reading flow and small-screen fit."
     },
     "es-ES": {
-      "name": "Variante para revisión: Dark Fantasy",
+      "name": "Alternativa",
       "description": "La propuesta conserva los rasgos de A grim chronicle in iron, parchment and restrained crimson, con paleta clara y composición chronicle spread; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
     },
     "fr-FR": {
-      "name": "Variante à examiner: Dark Fantasy",
+      "name": "Alternative",
       "description": "La proposition conserve les codes de A grim chronicle in iron, parchment and restrained crimson, avec une palette claire et une composition chronicle spread ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
     },
     "de-DE": {
-      "name": "Prüfvariante: Dark Fantasy",
+      "name": "Alternativ",
       "description": "Der Entwurf bewahrt die Merkmale von A grim chronicle in iron, parchment and restrained crimson, mit einer helle Palette und einer Komposition als chronicle spread; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
     },
     "ru-RU": {
-      "name": "Вариант для проверки: Dark Fantasy",
+      "name": "Альтернативное",
       "description": "Предложение сохраняет черты стиля A grim chronicle in iron, parchment and restrained crimson, используя светлую палитру и композицию «chronicle spread»; проверьте контраст, чтение и узкие экраны."
     },
     "ar-SA": {
-      "name": "نسخة للمراجعة: Dark Fantasy",
+      "name": "البديل",
       "description": "يحافظ الاقتراح على سمات A grim chronicle in iron, parchment and restrained crimson، مع لوحة فاتحة وتكوين «chronicle spread»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
     },
     "hi-IN": {
-      "name": "समीक्षा विकल्प: Dark Fantasy",
+      "name": "वैकल्पिक",
       "description": "यह प्रस्ताव A grim chronicle in iron, parchment and restrained crimson की दृश्य पहचान बनाए रखता है, हल्की रंग-पैलेट और chronicle spread संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
     },
     "zh-CN": {
-      "name": "待审阅的配色方案: Dark Fantasy",
+      "name": "替代",
       "description": "此提案保留 A grim chronicle in iron, parchment and restrained crimson 的视觉特征，采用浅色色板与chronicle spread构图；请检查对比度、阅读流畅度和小屏适配。"
     },
     "ja-JP": {
-      "name": "レビュー用の対案: Dark Fantasy",
+      "name": "別案",
       "description": "この案はA grim chronicle in iron, parchment and restrained crimsonの視覚的特徴を保ち、ライト配色と「chronicle spread」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
     },
     "ko-KR": {
-      "name": "검토용 대안: Dark Fantasy",
+      "name": "대체",
       "description": "이 제안은 A grim chronicle in iron, parchment and restrained crimson의 시각적 특징을 유지하면서 밝은 팔레트와 chronicle spread 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
     }
   },
@@ -156,47 +156,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-dark-fantasy/SKILL.md",
+    "nearestStyle": "dungeon-synth",
+    "distinction": "molduras de ferro e papel envelhecido",
+    "signatures": {
+      "composition": "painéis de pergaminho e inventário",
+      "typography": "serifas ornamentadas",
+      "materialOrInteraction": "metal e bordas queimadas"
+    },
+    "appearanceDifference": "No mobile: uma coluna compacta; no desktop: chronicle spread, com ordem hero/metrics/resources deliberadamente alterada.",
+    "effects": {
+      "default": {
+        "type": "material",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Renderização visível do palco",
+        "outcome": "metal e bordas queimadas",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "dark-fantasy-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "805d8f638c9177ad3cd099f1591b8f39b283b161a8758dd0895f828ac98e275d",
+  "contentDigest": "204cb698873a0dbb24b7a46d12f14099e9d34ce9f1e396f41d2387c9ca6e3a22",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "b1ee0fe74c716a19af8cd31b7da5a27381178c60d6d4eb8a56fd5a2c5dfd7c19",
-  "contentDigest": "2ec3ffe0e36294c21d3bba81ada5add5aad3eb03168b6bd701d7f5317621c55d",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "2ec3ffe0e36294c21d3bba81ada5add5aad3eb03168b6bd701d7f5317621c55d",
+      "contentDigest": "204cb698873a0dbb24b7a46d12f14099e9d34ce9f1e396f41d2387c9ca6e3a22",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "2ec3ffe0e36294c21d3bba81ada5add5aad3eb03168b6bd701d7f5317621c55d",
+      "contentDigest": "204cb698873a0dbb24b7a46d12f14099e9d34ce9f1e396f41d2387c9ca6e3a22",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

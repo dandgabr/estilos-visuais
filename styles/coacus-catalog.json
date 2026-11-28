@@ -1,0 +1,334 @@
+{
+  "repository": "https://github.com/dandgabr/Coacus",
+  "revision": "28bcb254699db062ae179764bbdc3c772bb682f9",
+  "styles": {
+    "3d-immersive-webgl": {
+      "path": "knowledge/skills/domains/design/ui-style-3d-immersive-webgl/SKILL.md",
+      "sha256": "b60141aebde32e8534465c0ed9817c74870903c97569faef866d2e8c228a742f"
+    },
+    "acid-anti-design": {
+      "path": "knowledge/skills/domains/design/ui-style-acid-anti-design/SKILL.md",
+      "sha256": "3edb3893ec5fcca80983ce4050ab23b94d4b88d8a995229c6c62279a8277a7b8"
+    },
+    "agitprop-poster": {
+      "path": "knowledge/skills/domains/design/ui-style-agitprop-poster/SKILL.md",
+      "sha256": "dd9f40338057d5e76b63063c05a47eba20bf951f3462ffca7d2ae3bb2b92621f"
+    },
+    "ai-native-generative-ui": {
+      "path": "knowledge/skills/domains/design/ui-style-ai-native-generative-ui/SKILL.md",
+      "sha256": "f9e778969bc8cd11d43db107ce825e69393ddad66c22bca15816ec8ebb81664a"
+    },
+    "analog-newspaper-broadsheet": {
+      "path": "knowledge/skills/domains/design/ui-style-analog-newspaper-broadsheet/SKILL.md",
+      "sha256": "5d028eb62cd52855660f7eadc5efc57208f18d4803335bab765d61dc38e4507a"
+    },
+    "art-deco": {
+      "path": "knowledge/skills/domains/design/ui-style-art-deco/SKILL.md",
+      "sha256": "fb3c5be2b126c68103f01251d4acd6198579c9b4a23b8a074c77300374003a86"
+    },
+    "art-nouveau": {
+      "path": "knowledge/skills/domains/design/ui-style-art-nouveau/SKILL.md",
+      "sha256": "155429a353cb41edfc17d07e8ed8c3bf08d0131b2c01c5733ae7539d6db295dc"
+    },
+    "arts-and-crafts": {
+      "path": "knowledge/skills/domains/design/ui-style-arts-and-crafts/SKILL.md",
+      "sha256": "a132bd6fdf3cd932cc40c2d51908522324d8c0e4a8b0e2fad134e4198d62c2ad"
+    },
+    "atompunk": {
+      "path": "knowledge/skills/domains/design/ui-style-atompunk/SKILL.md",
+      "sha256": "62b4e7128d486c6ff0faee2c8180cbf3bcd74219fae606c0c433d2b749101d49"
+    },
+    "aurora-mesh-gradient": {
+      "path": "knowledge/skills/domains/design/ui-style-aurora-mesh-gradient/SKILL.md",
+      "sha256": "329ca1bf434538f6dcf8666dc1bb40f99312fbbfe422ba5faab4b01b27d09a43"
+    },
+    "bauhaus": {
+      "path": "knowledge/skills/domains/design/ui-style-bauhaus/SKILL.md",
+      "sha256": "fad8114652bafa2275cc0ee82a43cac28bac603a07f94eafa9443bee9bdd6dc0"
+    },
+    "bento-grid": {
+      "path": "knowledge/skills/domains/design/ui-style-bento-grid/SKILL.md",
+      "sha256": "25e4207df49712bed3f03540558b26c5d06fb541e00df819c850749d1305fa84"
+    },
+    "biopunk": {
+      "path": "knowledge/skills/domains/design/ui-style-biopunk/SKILL.md",
+      "sha256": "a68c95884a15c85c9638638267a2c736005706f0dff39e0604656ffedcb2d451"
+    },
+    "blueprint-cad-schematic": {
+      "path": "knowledge/skills/domains/design/ui-style-blueprint-cad-schematic/SKILL.md",
+      "sha256": "be67d2cb561a45ae59c7fa4cb48e8f69039b697f644ae6bf05ef719574c40559"
+    },
+    "broken-grid": {
+      "path": "knowledge/skills/domains/design/ui-style-broken-grid/SKILL.md",
+      "sha256": "213465be350e7fd7252349bd2b243b552777aef1949cd49524ec08e66acc31a8"
+    },
+    "brutalist-monochrome": {
+      "path": "knowledge/skills/domains/design/ui-style-brutalist-monochrome/SKILL.md",
+      "sha256": "376030ce45576505215326cc2a872c55952a6fa8c1379dd82eca72fbcb3e32a2"
+    },
+    "calm-quiet-ui": {
+      "path": "knowledge/skills/domains/design/ui-style-calm-quiet-ui/SKILL.md",
+      "sha256": "2268b19035cdb3f05c646f85314847887bed920cd6861fcb7e6f87d32044e302"
+    },
+    "card-based-ui": {
+      "path": "knowledge/skills/domains/design/ui-style-card-based-ui/SKILL.md",
+      "sha256": "7113eba70bcf931d564fd4bf56634adba6be071daaebf9cbf12be0df8be27e31"
+    },
+    "cassette-futurism": {
+      "path": "knowledge/skills/domains/design/ui-style-cassette-futurism/SKILL.md",
+      "sha256": "bf289758f4384314301c362eb36d5c72887fff4659634ff58065e01d6dcd6796"
+    },
+    "claymorphism": {
+      "path": "knowledge/skills/domains/design/ui-style-claymorphism/SKILL.md",
+      "sha256": "f329768d9efff27f5c4b49af5f172c5a0a19831297ff5e64387e5da1768edab4"
+    },
+    "clockpunk": {
+      "path": "knowledge/skills/domains/design/ui-style-clockpunk/SKILL.md",
+      "sha256": "1f9f5c3e5a2e6b500eb3466670d7f21e1f9948ef775892d7bb218b184b8929b5"
+    },
+    "collage-scrapbook": {
+      "path": "knowledge/skills/domains/design/ui-style-collage-scrapbook/SKILL.md",
+      "sha256": "49c1ec852d60c3488697c8edbc3bcf398dcfaf831e5dfa26bc939d7428c5480e"
+    },
+    "constructivism": {
+      "path": "knowledge/skills/domains/design/ui-style-constructivism/SKILL.md",
+      "sha256": "1dfe251ed6276e56763ba05e270e3101d627d403103affc9fca4e7f1245e01e5"
+    },
+    "cyberpunk": {
+      "path": "knowledge/skills/domains/design/ui-style-cyberpunk/SKILL.md",
+      "sha256": "4cddbc7a36ded499be5875fe045f459799da03d3694e03f25108536dd3a2c341"
+    },
+    "dark-fantasy": {
+      "path": "knowledge/skills/domains/design/ui-style-dark-fantasy/SKILL.md",
+      "sha256": "1ef1c9a5e69e465deb043a8892f9364346485d53cba4f05c4135db5e9b2d5a87"
+    },
+    "dark-mode-first": {
+      "path": "knowledge/skills/domains/design/ui-style-dark-mode-first/SKILL.md",
+      "sha256": "5af725f04ed43470af7e647a443e2e28d496fb6395211b55e40182d08de35421"
+    },
+    "de-stijl": {
+      "path": "knowledge/skills/domains/design/ui-style-de-stijl/SKILL.md",
+      "sha256": "13a88a8c71174ee2b3709b5ba17f35c953a8de5c5f41e72acbf91d3a33764397"
+    },
+    "dieselpunk": {
+      "path": "knowledge/skills/domains/design/ui-style-dieselpunk/SKILL.md",
+      "sha256": "0fcbf90d32c6632a2dcc8bb26a77b2255d37c69386a27242f4614672784ddc87"
+    },
+    "dracula": {
+      "path": "knowledge/skills/domains/design/ui-style-dracula/SKILL.md",
+      "sha256": "4cc02204c7a79a945f13e665cc0d9a3606add8da235222db50b6cd8dc6059863"
+    },
+    "dreamcore": {
+      "path": "knowledge/skills/domains/design/ui-style-dreamcore/SKILL.md",
+      "sha256": "cb4b6419a8e5b81247dc305e551810270be82e46c57f3b679306593ca094ab7d"
+    },
+    "dungeon-synth": {
+      "path": "knowledge/skills/domains/design/ui-style-dungeon-synth/SKILL.md",
+      "sha256": "a228085eaf4f562d5e9db80039490e37989132be08189ae6c342e69ace5c25e3"
+    },
+    "editorial-archive-luxury": {
+      "path": "knowledge/skills/domains/design/ui-style-editorial-archive-luxury/SKILL.md",
+      "sha256": "29066b1e25192834932f9f45af8053478ca8ee15fc25c377855b765fdab850c9"
+    },
+    "expressive-variable-typography": {
+      "path": "knowledge/skills/domains/design/ui-style-expressive-variable-typography/SKILL.md",
+      "sha256": "f65f384beb922dd3c3ac4b507b7233833f75f527aa17f885323e650b7caa42cc"
+    },
+    "flat-design": {
+      "path": "knowledge/skills/domains/design/ui-style-flat-design/SKILL.md",
+      "sha256": "0ab097e03a9c58aeddd729c37182fc781f4f557a77811dac92607147bd2054fd"
+    },
+    "fluid-liquid-morph": {
+      "path": "knowledge/skills/domains/design/ui-style-fluid-liquid-morph/SKILL.md",
+      "sha256": "94850947f22d4c8a0e00e83fa1bfa3530a7bf6beba097f0318cb66e47d4f1cbb"
+    },
+    "frutiger-aero": {
+      "path": "knowledge/skills/domains/design/ui-style-frutiger-aero/SKILL.md",
+      "sha256": "1314b2334f5155686b7da5cd6843c8be99931bf4e665e4e9408725dd3509527e"
+    },
+    "glassmorphism": {
+      "path": "knowledge/skills/domains/design/ui-style-glassmorphism/SKILL.md",
+      "sha256": "2e931bcffdf2a6b3460ae43a0ab94f7a245464c3f4cd6c61213f7c6a4e3b1a3f"
+    },
+    "glitch": {
+      "path": "knowledge/skills/domains/design/ui-style-glitch/SKILL.md",
+      "sha256": "d07f2bf884a460eab9001afb058d51d7f084d5d35f8a48b0b971c285562fe068"
+    },
+    "gothicpunk": {
+      "path": "knowledge/skills/domains/design/ui-style-gothicpunk/SKILL.md",
+      "sha256": "b37fa04215c52da65a46bc454536fda53ee0d1b669cf78ceb4fdc6670b00f2a8"
+    },
+    "gradient-duotone": {
+      "path": "knowledge/skills/domains/design/ui-style-gradient-duotone/SKILL.md",
+      "sha256": "80c93b10a1d911e9979a3ffb9a7fb10220eb27f86d48a8be51b463f31585105e"
+    },
+    "grain-noise-texture": {
+      "path": "knowledge/skills/domains/design/ui-style-grain-noise-texture/SKILL.md",
+      "sha256": "b133aa090be3adb681b0aba6bf7fdf5bf0e04408d042103943ebeb95c359a6ca"
+    },
+    "hand-drawn-sketch": {
+      "path": "knowledge/skills/domains/design/ui-style-hand-drawn-sketch/SKILL.md",
+      "sha256": "b5c91517811b55d3cd82fda615b052b5737454019fc884ce64d753058301a632"
+    },
+    "holographic-foil-iridescent": {
+      "path": "knowledge/skills/domains/design/ui-style-holographic-foil-iridescent/SKILL.md",
+      "sha256": "d0f8ef26b17a6ae38a0a91854629edbd42e09c2e02513fdb51faade44e6aa64d"
+    },
+    "indie-web-revival": {
+      "path": "knowledge/skills/domains/design/ui-style-indie-web-revival/SKILL.md",
+      "sha256": "7aa560455f4c5d009c45735f4507b6585ca8ed91e4ddc763aa05a174a94f5f11"
+    },
+    "isometric": {
+      "path": "knowledge/skills/domains/design/ui-style-isometric/SKILL.md",
+      "sha256": "964996ea5ce158bbfd054f1afc28d548a43293b3e44e94e9b73588e66085fc31"
+    },
+    "kawaii-pastel-soft": {
+      "path": "knowledge/skills/domains/design/ui-style-kawaii-pastel-soft/SKILL.md",
+      "sha256": "53598f9a7d70d1f15e59bd6e7d77eb726671c12bea27c11f469c1d20c74da499"
+    },
+    "kinetic-typography": {
+      "path": "knowledge/skills/domains/design/ui-style-kinetic-typography/SKILL.md",
+      "sha256": "46c60db8538d951318c53b4affa8653c5d3cda386568ff652baec3a6f45ccf9b"
+    },
+    "linear-saas": {
+      "path": "knowledge/skills/domains/design/ui-style-linear-saas/SKILL.md",
+      "sha256": "137e79d5ad7d61f37264b5c3740b83e0fd96713bc69cf31317a8dd9813c8059e"
+    },
+    "lunarpunk": {
+      "path": "knowledge/skills/domains/design/ui-style-lunarpunk/SKILL.md",
+      "sha256": "e50f1dfb5a602f56f508cd7b0ef8acd6c5758d0a322c6649d5cdebe7fc184bfd"
+    },
+    "material-you": {
+      "path": "knowledge/skills/domains/design/ui-style-material-you/SKILL.md",
+      "sha256": "de7a82e88a642db104fb55dab99e31dd0f3f18b1ee2baa092cde2fefcf4249fe"
+    },
+    "maximalism": {
+      "path": "knowledge/skills/domains/design/ui-style-maximalism/SKILL.md",
+      "sha256": "09e4d55fa7728f3ba2564408d799c64105aca981670c70ce750d6a7c97e4c7c8"
+    },
+    "memphis": {
+      "path": "knowledge/skills/domains/design/ui-style-memphis/SKILL.md",
+      "sha256": "954a857c541625cd502b7c442748d5176982b008ab1176d578d76324a5f9c923"
+    },
+    "metro-modern-ui": {
+      "path": "knowledge/skills/domains/design/ui-style-metro-modern-ui/SKILL.md",
+      "sha256": "0388f5cc8d3b333607b110c408841b983cc8edce1aaba9e4c91c4725fc16ed32"
+    },
+    "micro-interactions": {
+      "path": "knowledge/skills/domains/design/ui-style-micro-interactions/SKILL.md",
+      "sha256": "86f7a0f797b1e47efdbd1773bca5aba503126cbc32c99a8253f14648a8d364f5"
+    },
+    "mid-century-modern": {
+      "path": "knowledge/skills/domains/design/ui-style-mid-century-modern/SKILL.md",
+      "sha256": "05b0fbf907b7c7033c55019631a2a2c1cc8cbdd8514785176e83afd6679c0b7b"
+    },
+    "nanopunk": {
+      "path": "knowledge/skills/domains/design/ui-style-nanopunk/SKILL.md",
+      "sha256": "55623bad1ee9e70569efb7bbe03c21108ae0466a89e55b7308b9af154b8d9e74"
+    },
+    "neo-brutalism": {
+      "path": "knowledge/skills/domains/design/ui-style-neo-brutalism/SKILL.md",
+      "sha256": "1c5621d90de223163c0d8d2a65ea0961c0bab35ed38709e0b2ef08e3ed962791"
+    },
+    "neumorphism": {
+      "path": "knowledge/skills/domains/design/ui-style-neumorphism/SKILL.md",
+      "sha256": "fdcd68aac4104428746f5c3ca1dbb404c7435147b83a48f16ea007e22ea0a4ac"
+    },
+    "nordic": {
+      "path": "knowledge/skills/domains/design/ui-style-nordic/SKILL.md",
+      "sha256": "4a95cd3e42a363a4c5f4cd62409cfea387fcd8652aaf6cac9f6d40933a18bab3"
+    },
+    "organic-biophilic": {
+      "path": "knowledge/skills/domains/design/ui-style-organic-biophilic/SKILL.md",
+      "sha256": "acce5f7f8b64610833d664efdc7c55eaafbdf481d05c99706bc1dc0032b4427c"
+    },
+    "parallax-scrolling": {
+      "path": "knowledge/skills/domains/design/ui-style-parallax-scrolling/SKILL.md",
+      "sha256": "156362c0a196da83438f3882317c94943884ab2fa622401aa2248f22b6dd9403"
+    },
+    "pixel-art": {
+      "path": "knowledge/skills/domains/design/ui-style-pixel-art/SKILL.md",
+      "sha256": "5cc91e813c62c4eacc8e8d764d9a51f370a470512b8e199196199e8bffa60e08"
+    },
+    "pop-art-halftone": {
+      "path": "knowledge/skills/domains/design/ui-style-pop-art-halftone/SKILL.md",
+      "sha256": "03a71d1617df83fcf7cb54c2f2988dc80f347ad61d66e0a07beec75adb9ab441"
+    },
+    "psychedelic-60s": {
+      "path": "knowledge/skills/domains/design/ui-style-psychedelic-60s/SKILL.md",
+      "sha256": "0e61dc9784f80e3da07b97eb74b1a29cccf773ac21d06082a06cf8a2fa9cab2b"
+    },
+    "retro-computing": {
+      "path": "knowledge/skills/domains/design/ui-style-retro-computing/SKILL.md",
+      "sha256": "5cf0ab50f54bc6255e8309e3f8657aee20a30b6abfe7ec005d65e93826e002b2"
+    },
+    "risograph": {
+      "path": "knowledge/skills/domains/design/ui-style-risograph/SKILL.md",
+      "sha256": "de5d6e441c8815f70dc473342a9c3ae84ec3008291e4e9d0f71baa1f216a9c64"
+    },
+    "sandalpunk": {
+      "path": "knowledge/skills/domains/design/ui-style-sandalpunk/SKILL.md",
+      "sha256": "a0d0f73b6eea6bef4447f1eb5a3f6ce4a33261941511ae5034c14de09bb9b127"
+    },
+    "scrollytelling": {
+      "path": "knowledge/skills/domains/design/ui-style-scrollytelling/SKILL.md",
+      "sha256": "62417196a5aa67c40203239748744a6666736b9f35ba493022443b10e166d6bc"
+    },
+    "silkpunk": {
+      "path": "knowledge/skills/domains/design/ui-style-silkpunk/SKILL.md",
+      "sha256": "b0963879ea49e465573dbfc0f9348b91981dbc8b8314c134c691c63911496342"
+    },
+    "skeuomorphism": {
+      "path": "knowledge/skills/domains/design/ui-style-skeuomorphism/SKILL.md",
+      "sha256": "d7525999648bacf6108aae28277bd465d85ad5199a85e0c65c826e35ad6b5589"
+    },
+    "solarpunk": {
+      "path": "knowledge/skills/domains/design/ui-style-solarpunk/SKILL.md",
+      "sha256": "6932f0f0980b36e911cfc668a1e106ee801c4aafe74b6a68a07560ddaed0dde2"
+    },
+    "split-screen-dualism": {
+      "path": "knowledge/skills/domains/design/ui-style-split-screen-dualism/SKILL.md",
+      "sha256": "e2c7340f9c571c35c47badb9f3e38a19436a8ba72f56e143c081fb41efc60eb0"
+    },
+    "steampunk": {
+      "path": "knowledge/skills/domains/design/ui-style-steampunk/SKILL.md",
+      "sha256": "5ef5e13700164ebb8daf7a40cb038ac7b0fcc42b50cbca15b1e88ead17600673"
+    },
+    "swiss-web-minimalism": {
+      "path": "knowledge/skills/domains/design/ui-style-swiss-web-minimalism/SKILL.md",
+      "sha256": "8bef70d8239ef241dea022c0c65752f1e161bcc663f7ab5177eac81117950048"
+    },
+    "synthwave": {
+      "path": "knowledge/skills/domains/design/ui-style-synthwave/SKILL.md",
+      "sha256": "cb223170546b09103c26a6496936bcc61c487fb743d55f7560b575852466b0e1"
+    },
+    "terminal-tui": {
+      "path": "knowledge/skills/domains/design/ui-style-terminal-tui/SKILL.md",
+      "sha256": "5d9e7a3811a06727d17dd5b539b40f42497f5281932bb3dbe79dec7974aed70c"
+    },
+    "vaporwave": {
+      "path": "knowledge/skills/domains/design/ui-style-vaporwave/SKILL.md",
+      "sha256": "f3405644d45902bae7dd25e2f2f90758263ca4a8486c8dc54d168cfc19b877b4"
+    },
+    "web-brutalism": {
+      "path": "knowledge/skills/domains/design/ui-style-web-brutalism/SKILL.md",
+      "sha256": "32013b0adfe0f1f9426d37199c6408267c09945cfeeab5a6f2939d7501aad20e"
+    },
+    "weirdcore": {
+      "path": "knowledge/skills/domains/design/ui-style-weirdcore/SKILL.md",
+      "sha256": "91e64b842be298f038b99cbbc173bdb4be9fb7d06531dfc21b0b9eaa17fcecb9"
+    },
+    "windows-xp": {
+      "path": "knowledge/skills/domains/design/ui-style-windows-xp/SKILL.md",
+      "sha256": "1925b4739e5fe16654c48f3e4d1334944a6a23c6458e0443aab419bee714132e"
+    },
+    "y2k-revival": {
+      "path": "knowledge/skills/domains/design/ui-style-y2k-revival/SKILL.md",
+      "sha256": "5eda8f33d623bb9e3bc2341ddc8682abd81c9b53d5860780394c18fa02cca9df"
+    },
+    "zine-independent": {
+      "path": "knowledge/skills/domains/design/ui-style-zine-independent/SKILL.md",
+      "sha256": "8e400f986d259e5bc4e8ae81bdd39db8e676a5d4ea577a7bebfc844dceba230f"
+    }
+  }
+}

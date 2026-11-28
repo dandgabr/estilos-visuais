@@ -4,7 +4,7 @@ export default function mount(stage) {
   const h = stage.querySelector('.display');
   const hero = stage.querySelector('.hero');
   if (!h || !hero) return () => {};
-  const original = h.innerHTML;
+  const original = [...h.childNodes];
   const text = h.textContent.trim();
   h.setAttribute('aria-label', text);
   h.classList.add('kt-split');
@@ -12,7 +12,7 @@ export default function mount(stage) {
   // quebra por palavras, preservando palavras inteiras na mesma linha
   h.textContent = '';
   let i = 0;
-  text.split(/\s+/).forEach((w, wi, arr) => {
+  text.split(/\s+/).forEach((w) => {
     const line = document.createElement('span'); line.className = 'kt-line'; line.setAttribute('aria-hidden', 'true');
     const word = document.createElement('span'); word.className = 'kt-word';
     for (const c of w) {
@@ -49,7 +49,7 @@ export default function mount(stage) {
     cancelAnimationFrame(raf); clearTimeout(t1);
     stage.removeEventListener('scroll', onScroll);
     marquee.remove();
-    h.innerHTML = original;
+    h.replaceChildren(...original);
     h.removeAttribute('aria-label');
     h.classList.remove('kt-split', 'kt-in');
   };

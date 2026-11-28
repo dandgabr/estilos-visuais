@@ -91,47 +91,47 @@
   },
   "locales": {
     "pt-BR": {
-      "name": "Contraparte de revisão: Kawaii Pastel Soft",
+      "name": "Alternativa",
       "description": "A proposta preserva os sinais de A cozy midnight storybook with candy stars and cloud forms, com paleta escura e composição storybook cards; examine contraste, leitura e encaixe em telas pequenas."
     },
     "en-US": {
-      "name": "Review counterpart: Kawaii Pastel Soft",
+      "name": "Alternate",
       "description": "This proposal keeps the visual cues of A cozy midnight storybook with candy stars and cloud forms, with a dark palette and a storybook cards composition; review contrast, reading flow and small-screen fit."
     },
     "es-ES": {
-      "name": "Variante para revisión: Kawaii Pastel Soft",
+      "name": "Alternativa",
       "description": "La propuesta conserva los rasgos de A cozy midnight storybook with candy stars and cloud forms, con paleta oscura y composición storybook cards; revise el contraste, la lectura y el ajuste en pantallas pequeñas."
     },
     "fr-FR": {
-      "name": "Variante à examiner: Kawaii Pastel Soft",
+      "name": "Alternative",
       "description": "La proposition conserve les codes de A cozy midnight storybook with candy stars and cloud forms, avec une palette sombre et une composition storybook cards ; vérifiez le contraste, la lecture et l’affichage sur petit écran."
     },
     "de-DE": {
-      "name": "Prüfvariante: Kawaii Pastel Soft",
+      "name": "Alternativ",
       "description": "Der Entwurf bewahrt die Merkmale von A cozy midnight storybook with candy stars and cloud forms, mit einer dunkle Palette und einer Komposition als storybook cards; prüfen Sie Kontrast, Lesefluss und kleine Bildschirme."
     },
     "ru-RU": {
-      "name": "Вариант для проверки: Kawaii Pastel Soft",
+      "name": "Альтернативное",
       "description": "Предложение сохраняет черты стиля A cozy midnight storybook with candy stars and cloud forms, используя тёмную палитру и композицию «storybook cards»; проверьте контраст, чтение и узкие экраны."
     },
     "ar-SA": {
-      "name": "نسخة للمراجعة: Kawaii Pastel Soft",
+      "name": "البديل",
       "description": "يحافظ الاقتراح على سمات A cozy midnight storybook with candy stars and cloud forms، مع لوحة داكنة وتكوين «storybook cards»؛ راجع التباين وسهولة القراءة والملاءمة للشاشات الصغيرة."
     },
     "hi-IN": {
-      "name": "समीक्षा विकल्प: Kawaii Pastel Soft",
+      "name": "वैकल्पिक",
       "description": "यह प्रस्ताव A cozy midnight storybook with candy stars and cloud forms की दृश्य पहचान बनाए रखता है, गहरी रंग-पैलेट और storybook cards संरचना के साथ; कंट्रास्ट, पढ़ने की सहजता और छोटी स्क्रीन पर जाँचें।"
     },
     "zh-CN": {
-      "name": "待审阅的配色方案: Kawaii Pastel Soft",
+      "name": "替代",
       "description": "此提案保留 A cozy midnight storybook with candy stars and cloud forms 的视觉特征，采用深色色板与storybook cards构图；请检查对比度、阅读流畅度和小屏适配。"
     },
     "ja-JP": {
-      "name": "レビュー用の対案: Kawaii Pastel Soft",
+      "name": "別案",
       "description": "この案はA cozy midnight storybook with candy stars and cloud formsの視覚的特徴を保ち、ダーク配色と「storybook cards」構成を採用します。コントラスト、読みやすさ、小画面での表示を確認してください。"
     },
     "ko-KR": {
-      "name": "검토용 대안: Kawaii Pastel Soft",
+      "name": "대체",
       "description": "이 제안은 A cozy midnight storybook with candy stars and cloud forms의 시각적 특징을 유지하면서 어두운 팔레트와 storybook cards 구성을 사용합니다. 대비, 읽기 흐름, 작은 화면을 확인하세요."
     }
   },
@@ -156,47 +156,72 @@
     }
   ],
   "author": "Codex implementation",
-  "snapshotDigest": "ac1925935b13c1a2790ef1bbc932998e7e1de2c7593a68a1627492786070d0e1",
+  "studio": {
+    "skillPath": "knowledge/skills/domains/design/ui-style-kawaii-pastel-soft/SKILL.md",
+    "nearestStyle": "claymorphism",
+    "distinction": "formas macias com motivos de confeitaria e escala lúdica",
+    "signatures": {
+      "composition": "blocos arredondados acolchoados",
+      "typography": "títulos em escala lúdica",
+      "materialOrInteraction": "contornos macios e motivos doces"
+    },
+    "appearanceDifference": "No mobile: uma coluna compacta; no desktop: storybook cards, com ordem hero/metrics/resources deliberadamente alterada.",
+    "effects": {
+      "default": {
+        "type": "interaction",
+        "view": "painel",
+        "target": "#stage",
+        "trigger": "Interação com o palco",
+        "outcome": "contornos macios e motivos doces",
+        "fallback": "Palco renderizado com a folha canônica, texto e controles estáveis."
+      },
+      "alternate": {
+        "type": "css",
+        "view": "painel",
+        "target": ".kpi",
+        "trigger": "Ao aplicar a contraparte, cada cartão KPI entra uma vez com deslocamento vertical curto de 8px; sem loop.",
+        "outcome": "kawaii-pastel-soft-settle",
+        "fallback": "Sem animação CSS, cartão visível no estado final; conteúdo e foco não dependem de movimento."
+      }
+    }
+  },
+  "snapshotDigest": "f5499263d6fdce46abf8649a7086b349b3332bf9c987691178834a180edbfbff",
+  "generatedDigest": "4fc0442842851836514584a4c8b13bbaf86c5830b84f6fad3f997581817849e0",
+  "contentDigest": "ec897d3d898d3d7e10ab2d3dae5ba540ba74b3b344376a1e9fdd26bfe55ae928",
   "evidence": {
     "artifacts": [
       {
-        "path": "docs/releases/2026-10-19/qa.json",
-        "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+        "path": "docs/releases/2026-11-28/validation.json",
+        "sha256": "34ab04e5b5433a3a0e74c7482fca80dfc389c80e22df9fcccbd0f3b9bd314b51"
       },
       {
-        "path": "docs/releases/2026-10-19/ux.json",
-        "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
-      },
-      {
-        "path": "docs/releases/2026-10-19/user-approval.json",
-        "sha256": "e15dced1eea260c6b3b96892b6bab64be820f2565ad5ba2a74b892bcdf37ea3b"
+        "path": "docs/releases/2026-11-28/reviews.json",
+        "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
       }
     ]
   },
-  "generatedDigest": "c216a4b589d4d173d8ee36ce30814b06bf3c3f42be84bb60425f757ed795f7a0",
-  "contentDigest": "1533791169d23c8bc7dcb1f49c884517d27ae888dc0091435ee30aeec3e536e1",
   "reviews": [
     {
-      "reviewer": "release_qa",
+      "reviewer": "qa-testing-specialist/implqa",
       "role": "QA",
       "verdict": "ACCEPT",
-      "contentDigest": "1533791169d23c8bc7dcb1f49c884517d27ae888dc0091435ee30aeec3e536e1",
+      "contentDigest": "ec897d3d898d3d7e10ab2d3dae5ba540ba74b3b344376a1e9fdd26bfe55ae928",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/qa.json",
-          "sha256": "e56816d616782631ec08acfa8cf13611da14c9f36cd871acbcc50fcec28ca444"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     },
     {
-      "reviewer": "release_ux",
+      "reviewer": "design-qa-specialist/implux",
       "role": "UX/UI",
       "verdict": "ACCEPT",
-      "contentDigest": "1533791169d23c8bc7dcb1f49c884517d27ae888dc0091435ee30aeec3e536e1",
+      "contentDigest": "ec897d3d898d3d7e10ab2d3dae5ba540ba74b3b344376a1e9fdd26bfe55ae928",
       "evidence": [
         {
-          "path": "docs/releases/2026-10-19/ux.json",
-          "sha256": "b6560da4041c744bce94ad3a24c0e17cde4ce523118bcc7ea380e485a912aa7f"
+          "path": "docs/releases/2026-11-28/reviews.json",
+          "sha256": "6f54f2c88b92fba1fdee5531036b8de54480fbc12a8b18972a5895058f4dc909"
         }
       ]
     }

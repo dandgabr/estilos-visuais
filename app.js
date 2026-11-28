@@ -1,6 +1,7 @@
-import { STYLES } from './styles/registry.js?v=theme-scenes-progress-20261019';
-import { resolveLocale, setLocale, t, localizedStyleDescription, localizedString } from './i18n/index.js?v=theme-scenes-progress-20261019';
-import { VARIANTS, DEFAULT_VARIANT, BUILD_KIND } from './styles/variants/registry.js?v=theme-scenes-progress-20261019';
+import { STYLES } from './styles/registry.js?v=studio-20261128';
+import { resolveLocale, setLocale, currentLocale, t, localizedStyleDescription, localizedString } from './i18n/index.js?v=studio-20261128';
+import { previewFrame } from './studio-preview.js?v=studio-20261128';
+import { VARIANTS, DEFAULT_VARIANT, BUILD_KIND } from './styles/variants/registry.js?v=studio-20261128';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
@@ -11,16 +12,29 @@ let currentStyle = null;
 let currentView = 'painel';
 let cleanup = null;
 let link = null;
-let styleLoadId = 0;
-let variantLoadId = 0;
+let routeRequest = 0;
+let pendingRoute = null;
+let retryAction = null;
+const feedback = new Map();
+let localeRequest = 0;
 let variantLink = null;
 let motionObserver = null;
-let motionTargets = [];
-let motionMedia = null;
-let motionFallbackHandler = null;
 let activeDriver = null;
 let currentVariant = 'default';
 let memoryLocale = 'auto';
+let memoryAutoTour = false;
+let effectsPaused = false;
+let filteredStyles = STYLES;
+const groups = [...new Set(STYLES.map(({ group }) => group))];
+const views = ['painel', 'projetos', 'equipe', 'relatorios'];
+const appVersion = new URL(import.meta.url).search;
+const mobileCatalog = matchMedia('(max-width: 760px)');
+const catalog = $('#gallery');
+const catalogDialog = $('#catalog-dialog');
+const compareDialog = $('#compare-dialog');
+const specimenPoster = stage.querySelector('.fx-3d-poster');
+const fallbackLocale = document.documentElement.lang;
+const escapeHash = (slug, view) => '#' + slug + (view === 'painel' ? '' : '/' + view);
 const memoryAppearances = new Map();
 const AUTONYMS = {
   'en-US': 'English', 'pt-BR': 'Português', 'es-ES': 'Español', 'fr-FR': 'Français',
@@ -30,7 +44,7 @@ const AUTONYMS = {
 
 function skillUrl(slug) {
   if (!STYLES.some((style) => style.slug === slug)) return '';
-  return `https://github.com/dandgabr/Coacus/blob/main/knowledge/skills/domains/design/ui-style-${slug}/SKILL.md`;
+  return `https://github.com/dandgabr/Coacus/blob/28bcb254699db062ae179764bbdc3c772bb682f9/knowledge/skills/domains/design/ui-style-${slug}/SKILL.md`;
 }
 
 function appendSkillAction(popover, styleObj) {
@@ -54,8 +68,11 @@ const store = {
   setSeenWelcomeTour() { try { localStorage.setItem('coacus-welcome-tour', 'true'); } catch { /* ignore */ } },
   hasSeenStyleTour(slug) { try { return localStorage.getItem(`coacus-style-tour-${slug}`) === 'true'; } catch { return false; } },
   setSeenStyleTour(slug) { try { localStorage.setItem(`coacus-style-tour-${slug}`, 'true'); } catch { /* ignore */ } },
-  isAutoTourEnabled() { try { return localStorage.getItem('coacus-auto-tour') !== 'false'; } catch { return true; } },
-  setAutoTourEnabled(enabled) { try { localStorage.setItem('coacus-auto-tour', enabled ? 'true' : 'false'); } catch { /* ignore */ } },
+  isAutoTourEnabled() {
+    try { return (localStorage.getItem('coacus-auto-tour') ?? String(memoryAutoTour)) === 'true'; }
+    catch { return memoryAutoTour; }
+  },
+  setAutoTourEnabled(enabled) { memoryAutoTour = enabled; try { localStorage.setItem('coacus-auto-tour', enabled ? 'true' : 'false'); } catch { /* ignore */ } },
   getLocale() { try { memoryLocale = localStorage.getItem('coacus-locale') || memoryLocale; } catch { /* session-only */ } return memoryLocale; },
   setLocale(locale) { memoryLocale = locale; try { localStorage.setItem('coacus-locale', locale); } catch { /* session-only */ } },
   normalizeAppearance(slug, value) {
@@ -85,51 +102,76 @@ function updateLocaleControl(preference) {
   if (selected) selected.checked = false;
   const radio = $(`#locale-options input[name="locale"][value="${CSS.escape(preference)}"]`);
   if (radio) radio.checked = true;
-  const effective = resolveLocale(preference, navigator.languages);
-  $('#locale-trigger-value').textContent = preference === 'auto'
-    ? `${t('locale.automatic')} · ${AUTONYMS[effective]}`
-    : `${AUTONYMS[effective]} · ${effective}`;
+  const effective = currentLocale();
+  $('#locale-trigger-value').textContent = AUTONYMS[effective];
+  $('#locale-trigger').title = preference === 'auto' ? t('locale.automatic') : effective;
   $('#locale-effective').textContent = preference === 'auto'
     ? t('locale.effective', { name: `${AUTONYMS[effective]} (${effective})` })
     : '';
 }
 
+function appearanceAvailable(slug) {
+  return store.normalizeAppearance(slug, 'alternate') === 'alternate';
+}
+
+function appearanceName(id) {
+  const meta = VARIANTS[currentStyle]?.[id];
+  const polarity = meta?.polarity ? t(`appearance.polarity.${meta.polarity}`) : '';
+  const name = meta?.nameKey ? t(meta.nameKey) : t(`studio.${id}`);
+  return polarity ? `${name} · ${polarity}` : name;
+}
+
 function updateAppearanceControl() {
-  const entry = VARIANTS[currentStyle];
-  const alternate = entry?.alternate;
-  const defaultPolarity = entry?.default?.polarity || entry?.defaultPolarity || null;
-  const alternatePolarity = alternate?.polarity
-    || (defaultPolarity ? (defaultPolarity === 'light' ? 'dark' : 'light') : null);
-  const available = alternate?.status === 'approved'
-    || (BUILD_KIND === 'review' && alternate?.status === 'ready_for_review');
-  const trigger = $('#appearance-trigger');
-  const isAlternate = currentVariant === 'alternate';
-  trigger.setAttribute('aria-pressed', String(isAlternate));
-  trigger.setAttribute('aria-describedby', 'appearance-state');
-  trigger.setAttribute('aria-disabled', String(!available));
-  const state = !defaultPolarity
-    ? t('appearance.state.unclassified')
-    : isAlternate
-      ? t('appearance.state.alternate', { polarity: t(`appearance.polarity.${alternatePolarity}`), defaultPolarity: t(`appearance.polarity.${defaultPolarity}`) })
-      : t('appearance.state.default', { polarity: t(`appearance.polarity.${defaultPolarity}`), alternatePolarity: t(`appearance.polarity.${alternatePolarity}`) });
-  $('#appearance-state').textContent = available ? state : `${state} · ${t('appearance.state.unavailable')}`;
+  const available = appearanceAvailable(currentStyle);
+  $('#appearance-options').disabled = !currentStyle;
+  $('#appearance-options [value="alternate"]').disabled = !available;
+  $(`#appearance-options [value="${currentVariant}"]`).checked = true;
+  for (const id of ['default', 'alternate']) {
+    const label = $(`#appearance-${id}`);
+    label.textContent = appearanceName(id);
+    label.title = label.textContent;
+  }
+  $('#compare-trigger').disabled = !available;
+}
+
+function report(message = '', retry = null, owner = 'route') {
+  if (message) feedback.set(owner, { message, retry });
+  else feedback.delete(owner);
+  const active = feedback.get('route') ?? feedback.get('locale') ?? feedback.get('demo');
+  retryAction = active?.retry;
+  $('#studio-feedback').hidden = !active;
+  $('#studio-message').textContent = active ? t(active.message) : '';
+  $('#studio-retry').hidden = !retryAction;
 }
 
 async function applyLocalePreference(preference, persist = true) {
-  if (activeDriver?.isActive()) activeDriver.destroy();
-  if (persist) store.setLocale(preference);
+  const request = ++localeRequest;
   const effective = resolveLocale(preference, navigator.languages);
-  await setLocale(effective);
-  updateLocaleControl(preference);
-  updateAppearanceControl();
-  renderList($('#search').value);
-  const active = STYLES.find((style) => style.slug === currentStyle);
-  if (active) {
-    $('#cur-desc').textContent = localizedStyleDescription(active.slug, active.desc);
-    $('#style-skill-link').setAttribute('aria-label', t('skill.open', { name: active.name }));
-    $('#style-skill-link').title = t('skill.title', { name: active.name });
-    document.title = `${active.name} · Estilos Coacus`;
+  let committedPreference = preference;
+  let committed = true;
+  try {
+    if (!await setLocale(effective, { beforeCommit: stopEffects }) || request !== localeRequest) return;
+    report('', null, 'locale');
+  } catch {
+    if (request !== localeRequest) return;
+    if (!currentStyle) {
+      const recovery = effective === fallbackLocale ? 'en-US' : fallbackLocale;
+      await setLocale(recovery, { beforeCommit: stopEffects }).catch(() => {});
+      if (request !== localeRequest) return;
+    }
+    committedPreference = store.getLocale();
+    report('studio.error', () => applyLocalePreference(preference, persist), 'locale');
+    committed = false;
   }
+  activeDriver?.destroy();
+  if (compareDialog.open) compareDialog.close();
+  if (persist && committed) store.setLocale(preference);
+  updateLocaleControl(committedPreference);
+  updateAppearanceControl();
+  renderCategories();
+  renderList();
+  refreshThemeDetails();
+  void refreshEffects();
 }
 
 function openSelector(panelId, trigger) {
@@ -150,354 +192,298 @@ function closeSelector(panelId, returnFocus = false) {
   if (returnFocus) trigger.focus();
 }
 
-function stopVariantMotion() {
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let stageVisible = true;
+let effectGeneration = 0;
+let effectStarted = false;
+let motionTargets = [];
+
+function stopEffects() {
+  ++effectGeneration;
+  effectStarted = false;
   motionObserver?.disconnect();
   motionObserver = null;
-  if (motionFallbackHandler) {
-    window.removeEventListener('scroll', motionFallbackHandler);
-    window.removeEventListener('resize', motionFallbackHandler);
-    stage.removeEventListener('scroll', motionFallbackHandler);
-  }
-  motionFallbackHandler = null;
-  if (motionTargets.length) motionTargets.forEach((target) => {
-    if (target !== stage) target.removeAttribute('data-motion-visible');
-  });
+  motionTargets.forEach((target) => target.removeAttribute('data-motion-visible'));
   motionTargets = [];
-  if (motionVisibilityHandler) document.removeEventListener('visibilitychange', motionVisibilityHandler);
-  if (motionMedia && motionMediaHandler) motionMedia.removeEventListener('change', motionMediaHandler);
-  motionVisibilityHandler = null;
-  motionMedia = null;
-  stage.removeAttribute('data-motion-active');
+  stage.dataset.motionActive = 'false';
+  try { cleanup?.(); } catch (error) { console.warn(error); }
+  cleanup = null;
 }
 
-let motionVisibilityHandler = null;
-let motionMediaHandler = null;
+function effectsAllowed() {
+  return currentStyle && typeof IntersectionObserver === 'function'
+    && stageVisible && !document.hidden && !effectsPaused
+    && !reduceMotion.matches && !compareDialog.open;
+}
 
-function setupVariantMotion(meta) {
-  stopVariantMotion();
-  if (!meta?.elementMotion && !meta?.backgroundMotion) return;
-  motionMedia = matchMedia('(prefers-reduced-motion: reduce)');
-  const visible = new Set();
-  const refresh = () => {
-    const stageVisible = visible.has(stage);
-    const elementVisible = motionTargets.some((target) => target !== stage && visible.has(target));
-    const active = !motionMedia.matches && !document.hidden
-      && ((meta.backgroundMotion && stageVisible) || (meta.elementMotion && elementVisible));
-    stage.dataset.motionActive = String(active);
-  };
-  const refreshElementTargets = () => {
-    if (meta.elementMotion) {
-      motionTargets.forEach((target) => {
-        if (target !== stage) target.dataset.motionVisible = String(!motionMedia.matches && !document.hidden && visible.has(target));
-      });
+function setupCssEffects(meta) {
+  const selector = meta?.motionTarget?.replace(/::(?:before|after)\b/g, '');
+  motionTargets = selector ? [...stage.querySelectorAll(selector)] : [];
+  if (!motionTargets.length || !window.IntersectionObserver) return;
+  motionObserver = new IntersectionObserver((entries) => {
+    if (!effectsAllowed()) return;
+    for (const entry of entries) {
+      if (motionTargets.includes(entry.target)) entry.target.dataset.motionVisible = String(entry.isIntersecting);
     }
-  };
-  motionVisibilityHandler = () => {
-    refreshElementTargets();
-    refresh();
-  };
-  motionMediaHandler = () => {
-    refreshElementTargets();
-    refresh();
-  };
-  document.addEventListener('visibilitychange', motionVisibilityHandler);
-  motionMedia.addEventListener('change', motionMediaHandler);
-  const selector = (meta.motionTarget || '.app').replace(/::(?:before|after)\b/g, '');
-  const elementTargets = meta.elementMotion
-    ? [...(stage.matches(selector) ? [stage] : []), ...stage.querySelectorAll(selector)]
-    : [];
-  motionTargets = [...new Set([...(meta.backgroundMotion ? [stage] : []), ...elementTargets])];
-  if (!motionTargets.length) return;
-  if (typeof window.IntersectionObserver !== 'function') {
-    const refreshFallbackVisibility = () => {
-      const viewportWidth = document.documentElement.clientWidth;
-      const viewportHeight = document.documentElement.clientHeight;
-      for (const target of motionTargets) {
-        const rect = target.getBoundingClientRect();
-        const intersectionWidth = Math.max(0, Math.min(rect.right, viewportWidth) - Math.max(rect.left, 0));
-        const intersectionHeight = Math.max(0, Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0));
-        const area = Math.max(0, rect.width) * Math.max(0, rect.height);
-        const ratio = area ? (intersectionWidth * intersectionHeight) / area : 0;
-        if (ratio >= 0.12) visible.add(target);
-        else visible.delete(target);
-      }
-      refreshElementTargets();
-      refresh();
-    };
-    motionFallbackHandler = refreshFallbackVisibility;
-    window.addEventListener('scroll', motionFallbackHandler, { passive: true });
-    window.addEventListener('resize', motionFallbackHandler, { passive: true });
-    stage.addEventListener('scroll', motionFallbackHandler, { passive: true });
-    refreshFallbackVisibility();
-    return;
-  }
-  motionObserver = new IntersectionObserver((changes) => {
-    for (const change of changes) {
-      if (change.isIntersecting) visible.add(change.target);
-      else visible.delete(change.target);
-      if (meta.elementMotion && change.target !== stage) {
-        change.target.dataset.motionVisible = String(change.isIntersecting && !motionMedia.matches && !document.hidden);
-      }
-    }
-    refresh();
-  }, { root: null, threshold: 0.12 });
+  }, { root: stage });
   motionTargets.forEach((target) => motionObserver.observe(target));
-  refresh();
 }
 
-function loadVariantCss(meta, loadId, slug) {
+async function refreshEffects() {
+  if (!effectsAllowed()) { stopEffects(); return; }
+  if (effectStarted) return;
+  effectStarted = true;
+  stage.dataset.motionActive = 'true';
+  const style = STYLES.find(({ slug }) => slug === currentStyle);
+  setupCssEffects(VARIANTS[currentStyle]?.[currentVariant]);
+  if (!style.fx || currentView !== 'painel') return;
+  const generation = ++effectGeneration;
+  try {
+    const mod = await import(`./styles/fx/${style.slug}.js${appVersion}`);
+    if (generation !== effectGeneration || !effectsAllowed()) return;
+    const tokens = ['--bg', '--surface', '--accent', '--warn', '--cy', '--mint', '--vio', '--moon'];
+    const computed = getComputedStyle(stage);
+    const colors = Object.fromEntries(tokens.map((token) => [token, computed.getPropertyValue(token).trim()]));
+    cleanup = mod.default(stage, {
+      variantId: currentVariant, colors,
+      strings: { loading: t('studio.loading'), complete: t('studio.demo') },
+    });
+  } catch (error) {
+    if (generation === effectGeneration) console.warn(`FX: ${style.slug}`, error);
+  }
+}
+
+try { effectsPaused = localStorage.getItem('coacus-effects-paused') === 'true'; } catch { /* session-only */ }
+const effectsToggle = $('#effects-toggle');
+function updateEffectControl() {
+  effectsToggle.setAttribute('aria-pressed', String(effectsPaused || reduceMotion.matches));
+  effectsToggle.disabled = reduceMotion.matches;
+}
+updateEffectControl();
+effectsToggle.onclick = () => {
+  effectsPaused = !effectsPaused;
+  try { localStorage.setItem('coacus-effects-paused', String(effectsPaused)); } catch { /* session-only */ }
+  updateEffectControl();
+  void refreshEffects();
+};
+reduceMotion.addEventListener('change', () => { updateEffectControl(); void refreshEffects(); });
+document.addEventListener('visibilitychange', refreshEffects);
+if (window.IntersectionObserver) {
+  const stageObserver = new IntersectionObserver(([entry]) => {
+    stageVisible = entry.isIntersecting;
+    void refreshEffects();
+  });
+  stageObserver.observe(stage);
+}
+
+function stylesheetUrl(slug, variant = DEFAULT_VARIANT) {
+  if (variant === DEFAULT_VARIANT) return `styles/${slug}.css${appVersion}`;
+  const url = new URL(VARIANTS[slug].alternate.css, document.baseURI);
+  url.search = appVersion;
+  url.searchParams.set('variant', variant);
+  return url.href;
+}
+
+function prepareStylesheet(href, signal) {
   return new Promise((resolve, reject) => {
-    const next = document.createElement('link');
-    next.rel = 'stylesheet';
-    const appQuery = new URL(import.meta.url).searchParams.toString();
-    next.href = `${meta.css}?variant=${encodeURIComponent(meta.id)}${appQuery ? `&${appQuery}` : ''}`;
-    next.dataset.variantStylesheet = meta.id;
-    next.onload = () => {
-      if (loadId !== variantLoadId || slug !== currentStyle) {
-        next.remove();
-        resolve(false);
-        return;
-      }
-      variantLink?.remove();
-      variantLink = next;
-      resolve(true);
+    if (signal.aborted) { reject(signal.reason); return; }
+    const sheet = document.createElement('link');
+    sheet.rel = 'stylesheet';
+    sheet.media = 'not all';
+    sheet.href = href;
+    const settle = (error) => {
+      clearTimeout(timeout);
+      signal.removeEventListener('abort', abort);
+      sheet.onload = sheet.onerror = null;
+      if (error) { sheet.remove(); reject(error); }
+      else resolve(sheet);
     };
-    next.onerror = () => { next.remove(); reject(new Error(`Failed to load ${meta.css}`)); };
-    document.head.append(next);
+    const abort = () => settle(signal.reason);
+    const fail = () => {
+      // A failed optional @import can emit error even when the local sheet is parsed.
+      try {
+        if (sheet.sheet?.cssRules.length) { settle(); return; }
+      } catch { /* the main sheet was unavailable */ }
+      settle(new Error(href));
+    };
+    const timeout = setTimeout(fail, 8000);
+    signal.addEventListener('abort', abort, { once: true });
+    sheet.onload = () => settle();
+    sheet.onerror = fail;
+    document.head.append(sheet);
   });
 }
 
-async function mountCurrentFx(styleObj, expectedStyleLoadId, expectedVariantLoadId) {
-  try { cleanup?.(); } catch (error) { console.error('Erro no cleanup de FX:', error); }
-  cleanup = null;
-  if (!styleObj?.fx) return;
-  try {
-    const mod = await import(`./styles/fx/${styleObj.slug}.js${new URL(import.meta.url).search}`);
-    if (currentStyle !== styleObj.slug || expectedStyleLoadId !== styleLoadId || expectedVariantLoadId !== variantLoadId) return;
-    const tokens = ['--bg','--surface','--accent','--warn','--cy','--mint','--vio','--moon'];
-    const colors = Object.fromEntries(tokens.map((token) => [token, getComputedStyle(stage).getPropertyValue(token).trim()]));
-    const dispose = await mod.default(stage, { variantId: currentVariant, colors });
-    if (currentStyle !== styleObj.slug || expectedStyleLoadId !== styleLoadId || expectedVariantLoadId !== variantLoadId) {
-      dispose?.();
-      return;
+const normalize = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+
+function renderCategories() {
+  const select = $('#category');
+  const selected = select.value;
+  select.replaceChildren(new Option(t('studio.all'), ''), ...groups.map((group) => new Option(localizedString(group), group)));
+  select.value = selected;
+}
+
+function renderList() {
+  const query = normalize($('#search').value);
+  const category = $('#category').value;
+  const fragment = document.createDocumentFragment();
+  filteredStyles = STYLES.filter(({ name, slug, group }) => (!category || group === category)
+    && normalize(`${name} ${slug} ${group} ${localizedString(group)}`).includes(query));
+
+  let previousGroup = null;
+  for (const style of filteredStyles) {
+    if (style.group !== previousGroup) {
+      const heading = document.createElement('h2');
+      heading.textContent = localizedString(style.group);
+      fragment.append(heading);
+      previousGroup = style.group;
     }
-    cleanup = dispose ?? null;
-  } catch (error) {
-    if (currentStyle === styleObj.slug && expectedStyleLoadId === styleLoadId && expectedVariantLoadId === variantLoadId) {
-      console.warn(`Módulo FX decorativo de ${styleObj.slug} indisponível`, error);
-    }
+    const anchor = document.createElement('a');
+    anchor.href = escapeHash(style.slug, currentView);
+    anchor.textContent = style.name;
+    anchor.dataset.slug = style.slug;
+    if (style.slug === currentStyle) anchor.setAttribute('aria-current', 'true');
+    fragment.append(anchor);
+  }
+  const focused = list.contains(document.activeElement) ? document.activeElement.dataset.slug : null;
+  list.replaceChildren(fragment);
+  if (focused) list.querySelector(`[data-slug="${focused}"]`)?.focus({ preventScroll: true });
+  $('#count').textContent = t('studio.count', { shown: filteredStyles.length, total: STYLES.length });
+  $('#empty-results').hidden = filteredStyles.length !== 0;
+  $('#clear-filters').hidden = !query && !category;
+  for (const control of [$('#prev'), $('#next')]) {
+    control.disabled = !filteredStyles.length || (filteredStyles.length === 1 && filteredStyles[0].slug === currentStyle);
   }
 }
 
-async function setVariant(slug, variantId, persist = true, remountFx = true) {
-  if (slug !== currentStyle) return false;
-  const styleObj = STYLES.find((style) => style.slug === slug);
-  const styleToken = styleLoadId;
-  const meta = VARIANTS[slug]?.[variantId];
-  const requestId = ++variantLoadId;
-  if (variantId === DEFAULT_VARIANT || !meta) {
-    variantLink?.remove();
-    variantLink = null;
-    stage.removeAttribute('data-variant');
-    currentVariant = DEFAULT_VARIANT;
-    stopVariantMotion();
-    if (persist && styleObj) store.setAppearance(slug, DEFAULT_VARIANT);
-    updateAppearanceControl();
-    $('#appearance-live').textContent = variantId === DEFAULT_VARIANT
-      ? t('appearance.live.default', { polarity: t(`appearance.polarity.${VARIANTS[slug]?.default?.polarity || VARIANTS[slug]?.defaultPolarity || 'dark'}`) })
-      : t('appearance.live.fallback');
-    if (variantId !== DEFAULT_VARIANT && !meta) store.setAppearance(slug, DEFAULT_VARIANT);
-    if (remountFx) await mountCurrentFx(styleObj, styleToken, requestId);
-    return true;
-  }
-
-  try {
-    const loaded = await loadVariantCss(meta, requestId, slug);
-    if (!loaded || requestId !== variantLoadId || styleToken !== styleLoadId) return false;
-    stage.dataset.variant = variantId;
-    currentVariant = variantId;
-    setupVariantMotion(meta);
-    if (persist) store.setAppearance(slug, variantId);
-    updateAppearanceControl();
-    $('#appearance-live').textContent = t('appearance.live.alternate', { polarity: t(`appearance.polarity.${meta.polarity}`) });
-    if (remountFx) await mountCurrentFx(styleObj, styleToken, requestId);
-    return true;
-  } catch (error) {
-    if (requestId !== variantLoadId || styleToken !== styleLoadId) return false;
-    variantLink?.remove();
-    variantLink = null;
-    stage.removeAttribute('data-variant');
-    currentVariant = DEFAULT_VARIANT;
-    stopVariantMotion();
-    store.setAppearance(slug, DEFAULT_VARIANT);
-    updateAppearanceControl();
-    $('#appearance-live').textContent = t('appearance.loadError');
-    if (remountFx) await mountCurrentFx(styleObj, styleToken, requestId);
-    console.error('Falha ao carregar aparência; restaurada a aparência padrão.', error);
-    return false;
-  }
-}
-
-function applyAppearance(variantId) {
-  if (currentStyle) return setVariant(currentStyle, variantId);
-}
-
-// 1. Renderização da Lista Lateral de Estilos
-function renderList(filter = '') {
-  const q = filter.trim().toLowerCase();
-  list.textContent = '';
-  const groups = new Map();
-  for (const s of STYLES) {
-    if (q && !(s.name + ' ' + s.slug + ' ' + s.group).toLowerCase().includes(q)) continue;
-    if (!groups.has(s.group)) groups.set(s.group, []);
-    groups.get(s.group).push(s);
-  }
-  for (const [group, items] of groups) {
-    const h = document.createElement('h2');
-    h.textContent = localizedString(group);
-    list.append(h);
-    for (const s of items) {
-      const a = document.createElement('a');
-      a.href = '#' + s.slug + (currentView !== 'painel' ? '/' + currentView : '');
-      a.textContent = s.name;
-      a.dataset.slug = s.slug;
-      if (s.slug === currentStyle) a.setAttribute('aria-current', 'true');
-      list.append(a);
-    }
-  }
-  $('#count').textContent = t('gallery.count', { count: STYLES.length });
-}
-
-// 2. Carregador Dinâmico de CSS com Troca Segura
-function loadCss(slug, loadId) {
-  return new Promise((resolve) => {
-    const next = document.createElement('link');
-    next.rel = 'stylesheet';
-    next.href = `styles/${slug}.css${new URL(import.meta.url).search}`;
-    next.onload = next.onerror = () => {
-      if (loadId !== styleLoadId) {
-        next.remove();
-        resolve();
-        return;
-      }
-      link?.remove();
-      link = next;
-      resolve();
-    };
-    document.head.append(next);
-  });
-}
-
-// 3. Controle das 4 Abas Demonstrativas (WAI-ARIA)
-function setView(viewId, updateHash = true) {
-  const validViews = ['painel', 'projetos', 'equipe', 'relatorios'];
-  if (!validViews.includes(viewId)) viewId = 'painel';
-  currentView = viewId;
-
-  // Atualiza estado das abas
+function commitView(view) {
+  currentView = view;
   $$('.nav-tab').forEach((tab) => {
-    const isActive = tab.dataset.view === viewId;
-    tab.classList.toggle('is-active', isActive);
-    tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    const selected = tab.dataset.view === view;
+    tab.tabIndex = selected ? 0 : -1;
+    tab.classList.toggle('is-active', selected);
+    tab.setAttribute('aria-selected', String(selected));
   });
-
-  // Alterna painéis
   $$('.view-pane').forEach((pane) => {
-    const isTarget = pane.id === `view-${viewId}`;
-    pane.hidden = !isTarget;
-    pane.classList.toggle('is-active', isTarget);
+    pane.hidden = pane.id !== `view-${view}`;
+    pane.classList.toggle('is-active', !pane.hidden);
   });
-
-  if (updateHash && currentStyle) {
-    const targetHash = viewId === 'painel' ? `#${currentStyle}` : `#${currentStyle}/${viewId}`;
-    if (location.hash !== targetHash) {
-      history.replaceState(null, '', targetHash);
-    }
-  }
 }
 
-// 4. Aplicação de Estilo Visual com Lifecycle Teardown
-async function setStyle(slug, viewParam = null) {
-  const s = STYLES.find((x) => x.slug === slug) ?? STYLES[0];
-  const targetView = viewParam || currentView || 'painel';
-
-  if (s.slug === currentStyle) {
-    setView(targetView, false);
-    return;
-  }
-
-  // Teardown de efeitos anteriores (garantia de zero memory-leaks)
-  try {
-    cleanup?.();
-  } catch (e) {
-    console.error('Erro no cleanup de FX anterior:', e);
-  }
-  cleanup = null;
-  ++variantLoadId;
-  variantLink?.remove();
-  variantLink = null;
-  stopVariantMotion();
-  currentStyle = s.slug;
-  const loadId = ++styleLoadId;
-
-  // Carrega CSS
-  await loadCss(s.slug, loadId);
-  if (loadId !== styleLoadId) return;
-  stage.dataset.style = s.slug;
-  stage.removeAttribute('data-variant');
-  stage.scrollTop = 0;
-  currentVariant = DEFAULT_VARIANT;
-
-  // Metadados no cabeçalho
-  $('#cur-name').textContent = s.name;
-  $('#cur-desc').textContent = localizedStyleDescription(s.slug, s.desc);
+function refreshThemeDetails() {
+  const style = STYLES.find(({ slug }) => slug === currentStyle);
+  if (!style) return;
+  $('#cur-name').textContent = style.name;
+  $('#cur-desc').textContent = localizedStyleDescription(style.slug, style.desc);
   const skillLink = $('#style-skill-link');
-  skillLink.href = skillUrl(s.slug);
-  skillLink.setAttribute('aria-label', t('skill.open', { name: s.name }));
-  skillLink.title = t('skill.title', { name: s.name });
-  document.title = `${s.name} · Estilos Coacus`;
-  updateAppearanceControl();
+  skillLink.hidden = false;
+  skillLink.href = skillUrl(style.slug);
+  stage.querySelectorAll('[data-theme-skill]').forEach((link) => { link.href = skillLink.href; });
+  skillLink.setAttribute('aria-label', t('skill.open', { name: style.name }));
+  skillLink.title = t('skill.title', { name: style.name });
+  document.title = `${style.name} · Estilos Coacus`;
+}
 
-  // Atualiza seleção na galeria
-  list.querySelectorAll('a').forEach((a) => {
-    if (a.dataset.slug === s.slug) a.setAttribute('aria-current', 'true');
-    else a.removeAttribute('aria-current');
-  });
-  list.querySelector(`a[data-slug="${s.slug}"]`)?.scrollIntoView({ block: 'nearest' });
-  store.setStyle(s.slug);
+function setRouteHash(slug, view, historyMode) {
+  const hash = escapeHash(slug, view);
+  if (location.hash !== hash) history[historyMode === 'push' ? 'pushState' : 'replaceState'](null, '', hash);
+}
 
-  // Aplica a visualização da aba
-  setView(targetView, false);
+async function openRoute(rawSlug, rawView, { appearance, historyMode = 'replace', focus = false } = {}) {
+  const slug = (STYLES.find((style) => style.slug === rawSlug) ?? STYLES[0]).slug;
+  const view = views.includes(rawView) ? rawView : 'painel';
+  const requested = appearance ?? (slug === currentStyle ? currentVariant : store.getAppearance(slug));
+  if (compareDialog.open && (slug !== currentStyle || view !== currentView || appearance)) compareDialog.close();
+  const request = ++routeRequest;
+  pendingRoute?.controller.abort();
+  const controller = new AbortController();
+  pendingRoute = { slug, view, controller, appearance, historyMode, focus };
+  const changedStyle = slug !== currentStyle;
+  const changedView = currentView !== view;
+  let nextBase;
+  let nextAlternate;
+  let resolved = requested;
+  let failedAlternate = false;
+  const retry = () => openRoute(slug, view, { appearance, historyMode, focus });
 
-  await setVariant(s.slug, store.getAppearance(s.slug), false, false);
-  if (loadId !== styleLoadId) return;
-  await mountCurrentFx(s, loadId, variantLoadId);
-  if (loadId !== styleLoadId) return;
-
-  // Tour guiado contextual do estilo (apenas na 1ª visita ou sob demanda, se ativado)
-  if (store.isAutoTourEnabled() && !store.hasSeenStyleTour(s.slug) && store.hasSeenWelcomeTour()) {
-    triggerStyleTour(s);
+  if (changedStyle || requested !== currentVariant) {
+    feedback.delete('demo');
+    report('studio.loading');
+  }
+  try {
+    if (changedStyle) nextBase = await prepareStylesheet(stylesheetUrl(slug), controller.signal);
+    if (requested === 'alternate' && (changedStyle || currentVariant !== requested)) {
+      try {
+        nextAlternate = await prepareStylesheet(stylesheetUrl(slug, requested), controller.signal);
+      } catch (error) {
+        if (!changedStyle || controller.signal.aborted) throw error;
+        failedAlternate = true;
+        resolved = DEFAULT_VARIANT;
+      }
+    }
+    if (request !== routeRequest) return false;
+    const changedScene = changedStyle || currentVariant !== resolved || changedView;
+    if (changedScene) stopEffects();
+    if (nextBase) {
+      link?.remove();
+      link = nextBase;
+      link.media = 'all';
+    }
+    if (changedStyle || currentVariant !== resolved) {
+      variantLink?.remove();
+      variantLink = nextAlternate ?? null;
+      if (variantLink) {
+        variantLink.media = 'all';
+        variantLink.dataset.variantStylesheet = resolved;
+      }
+      else stage.removeAttribute('data-variant');
+    }
+    currentStyle = slug;
+    currentVariant = resolved;
+    stage.dataset.style = slug;
+    if (resolved === 'alternate') stage.dataset.variant = resolved;
+    specimenPoster.hidden = slug !== '3d-immersive-webgl';
+    if (changedStyle || changedView) stage.scrollTop = 0;
+    commitView(view);
+    setRouteHash(slug, view, historyMode);
+    store.setStyle(slug);
+    if (appearance && !failedAlternate) store.setAppearance(slug, resolved);
+    report(failedAlternate ? 'studio.error' : '', failedAlternate ? () => openRoute(slug, view, { appearance: requested }) : null);
+    refreshThemeDetails();
+    updateAppearanceControl();
+    $('#appearance-live').textContent = appearanceName(resolved);
+    renderList();
+    if (changedScene) refreshEffects();
+    if (focus) $('#cur-name').focus({ preventScroll: true });
+    if (changedStyle && store.isAutoTourEnabled() && !store.hasSeenStyleTour(slug)
+        && !catalogDialog.open && !compareDialog.open) {
+      triggerStyleTour(STYLES.find((style) => style.slug === slug));
+    }
+    return !failedAlternate;
+  } catch {
+    if (request !== routeRequest) return false;
+    if (currentStyle) setRouteHash(currentStyle, currentView, 'replace');
+    updateAppearanceControl();
+    report('studio.error', retry);
+    return false;
+  } finally {
+    if (nextBase !== link) nextBase?.remove();
+    if (nextAlternate !== variantLink) nextAlternate?.remove();
+    if (request === routeRequest) pendingRoute = null;
   }
 }
 
-// 5. Navegação Anterior / Próximo
 function go(delta) {
-  const i = STYLES.findIndex((s) => s.slug === currentStyle);
-  const nextStyle = STYLES[(i + delta + STYLES.length) % STYLES.length];
-  location.hash = nextStyle.slug + (currentView !== 'painel' ? '/' + currentView : '');
+  const index = filteredStyles.findIndex((style) => style.slug === (pendingRoute?.slug ?? currentStyle));
+  const count = filteredStyles.length;
+  if (!count) return;
+  const next = index < 0 ? (delta < 0 ? count - 1 : 0) : (index + delta + count) % count;
+  void openRoute(filteredStyles[next].slug, pendingRoute?.view ?? currentView, { historyMode: 'push' });
 }
 
-// 6. Roteador de Hash Suportando Deep-Link (#estilo/aba)
 function handleHashChange() {
-  const raw = location.hash.slice(1);
-  if (!raw) {
-    setStyle(store.getStyle() || STYLES[0].slug, 'painel');
-    return;
-  }
-  const parts = raw.split('/');
-  const slug = parts[0];
-  const view = parts[1] || 'painel';
-  setStyle(slug, view);
+  const [slug, view] = location.hash.slice(1).split('/');
+  void openRoute(slug || store.getStyle(), view);
 }
 
 // 7. Integração Driver.js: Tours e Onboarding
@@ -510,6 +496,7 @@ function getDriverInstance(options = {}) {
     doneBtnText: 'Concluir',
     nextBtnText: 'Próximo →',
     prevBtnText: '← Anterior',
+    onDestroyed: () => $('#tour-btn').focus({ preventScroll: true }),
     ...options,
   });
 }
@@ -520,7 +507,7 @@ function startWelcomeTour() {
 
   driverObj.setSteps([
     {
-      element: '#gallery',
+      element: mobileCatalog.matches ? '#toggle' : '#gallery',
       popover: {
         title: t('tour.galleryTitle'),
         description: t('tour.galleryDescription'),
@@ -565,7 +552,7 @@ function startWelcomeTour() {
       },
     },
     {
-      element: '#appearance-trigger',
+      element: '#appearance-options',
       popover: {
         title: t('tour.appearanceTitle'),
         description: t('tour.appearanceDescription'),
@@ -622,101 +609,201 @@ function triggerStyleTour(styleObj) {
   store.setSeenStyleTour(styleObj.slug);
 }
 
-// 8. Event Listeners & Controles Globais
-$('#search').addEventListener('input', (e) => renderList(e.target.value));
+let comparisonRequest = null;
+let comparisonScroll;
+const comparison = $('#compare-results');
+$('#compare-trigger').onclick = async () => {
+  const slug = currentStyle;
+  if (!appearanceAvailable(slug)) return;
+  const request = new AbortController();
+  comparisonRequest = request;
+  comparisonScroll = { slug, view: currentView, top: stage.scrollTop };
+  compareDialog.showModal();
+  stopEffects();
+  comparison.textContent = t('studio.loading');
+  let loaded;
+  try {
+    if (!variantLink) {
+      loaded = await prepareStylesheet(stylesheetUrl(slug, 'alternate'), request.signal);
+    }
+    if (comparisonRequest !== request) return;
+    const files = ['shell.css' + appVersion, 'styles/base.css' + appVersion, stylesheetUrl(slug)];
+    const cards = ['default', 'alternate'].map((variant) => {
+      const card = document.createElement('section');
+      const heading = document.createElement('h3');
+      const description = document.createElement('p');
+      const open = document.createElement('button');
+      const meta = VARIANTS[slug][variant];
+      const name = appearanceName(variant);
+      heading.textContent = name;
+      const style = STYLES.find((item) => item.slug === slug);
+      description.textContent = meta.descriptionKey ? t(meta.descriptionKey) : localizedStyleDescription(slug, style.desc);
+      open.type = 'button';
+      open.className = 'shell-btn';
+      open.textContent = t('studio.open');
+      open.setAttribute('aria-label', `${open.textContent}: ${name}`);
+      open.onclick = () => {
+        compareDialog.close();
+        void openRoute(slug, currentView, { appearance: variant });
+      };
+      const stylesheets = variant === 'alternate' ? [...files, stylesheetUrl(slug, variant)] : files;
+      card.append(heading, description, open, previewFrame(stage, { stylesheets, variant, name }));
+      return card;
+    });
+    comparison.replaceChildren(...cards);
+  } catch {
+    if (comparisonRequest === request) comparison.textContent = t('studio.error');
+  } finally {
+    loaded?.remove();
+  }
+};
+$('#compare-close').onclick = () => compareDialog.close();
+compareDialog.addEventListener('close', () => {
+  comparisonRequest?.abort();
+  comparisonRequest = null;
+  comparison.replaceChildren();
+  $('#compare-trigger').focus({ preventScroll: true });
+  const saved = comparisonScroll;
+  comparisonScroll = null;
+  if (saved?.slug === currentStyle && saved.view === currentView) {
+    stage.scrollTo({ top: saved.top, behavior: 'instant' });
+  }
+  void refreshEffects();
+});
+
+function updateCatalogLayout() {
+  if (mobileCatalog.matches) {
+    catalogDialog.append(catalog);
+  } else {
+    if (catalogDialog.open) catalogDialog.close();
+    catalogDialog.after(catalog);
+  }
+  $('#catalog-close').hidden = !mobileCatalog.matches;
+  $('#toggle').setAttribute('aria-expanded', String(catalogDialog.open));
+}
+
+mobileCatalog.addEventListener('change', updateCatalogLayout);
+updateCatalogLayout();
+$('#toggle').addEventListener('click', () => {
+  catalogDialog.showModal();
+  $('#toggle').setAttribute('aria-expanded', 'true');
+  $('#search').focus();
+});
+function closeCatalog() {
+  catalogDialog.close();
+  $('#toggle').setAttribute('aria-expanded', 'false');
+  $('#toggle').focus({ preventScroll: true });
+}
+$('#catalog-close').onclick = closeCatalog;
+catalogDialog.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') { event.preventDefault(); closeCatalog(); }
+});
+catalogDialog.addEventListener('close', () => $('#toggle').setAttribute('aria-expanded', 'false'));
+$('#search').addEventListener('input', renderList);
+$('#category').addEventListener('change', renderList);
+$('#clear-filters').onclick = () => {
+  $('#search').value = '';
+  $('#category').value = '';
+  renderList();
+  $('#search').focus();
+};
 $('#prev').onclick = () => go(-1);
 $('#next').onclick = () => go(1);
-$('#toggle').onclick = () => document.body.classList.toggle('gallery-open');
-list.addEventListener('click', () => document.body.classList.remove('gallery-open'));
+list.addEventListener('click', (event) => {
+  const anchor = event.target.closest('a[data-slug]');
+  if (!anchor || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const focus = catalogDialog.open;
+  if (focus) closeCatalog();
+  void openRoute(anchor.dataset.slug, currentView, { historyMode: 'push', focus });
+});
 
-// Abas do Mockup (clique sem quebrar o hash)
-$$('.nav-tab').forEach((tab) => {
-  tab.addEventListener('click', () => {
-    setView(tab.dataset.view, true);
+const tabs = [...$$('.nav-tab')];
+const chooseTab = (tab) => {
+  const route = pendingRoute;
+  void openRoute(route?.slug ?? currentStyle, tab.dataset.view, {
+    appearance: route?.appearance,
+    historyMode: route?.historyMode ?? 'replace',
+    focus: route?.focus,
+  });
+};
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => chooseTab(tab));
+  tab.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const right = document.documentElement.dir === 'rtl' ? -1 : 1;
+    const target = { Home: 0, End: tabs.length - 1, ArrowRight: index + right, ArrowLeft: index - right }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    const next = tabs[(target + tabs.length) % tabs.length];
+    next.focus();
+    chooseTab(next);
   });
 });
 
-// Diálogo de Ajuda & Configuração de Tours
 const helpDialog = $('#help-dialog');
 const autoTourToggle = $('#auto-tour-toggle');
-
 $('#tour-btn').onclick = () => {
-  if (autoTourToggle) autoTourToggle.checked = store.isAutoTourEnabled();
-  helpDialog?.showModal();
+  autoTourToggle.checked = store.isAutoTourEnabled();
+  helpDialog.showModal();
 };
-
 $('#locale-trigger').addEventListener('click', (event) => {
-  event.stopPropagation();
   if ($('#locale-panel').hidden) openSelector('locale-panel', event.currentTarget);
   else closeSelector('locale-panel');
 });
-$('#appearance-trigger').addEventListener('click', () => {
-  const trigger = $('#appearance-trigger');
-  if (trigger.getAttribute('aria-disabled') === 'true' || !currentStyle) return;
-  const next = currentVariant === 'alternate' ? 'default' : 'alternate';
-  void applyAppearance(next);
+$('#appearance-options').addEventListener('change', (event) => {
+  const appearance = event.target.value;
+  if (appearance === 'default' || appearance === 'alternate') {
+    void openRoute(currentStyle, currentView, { appearance });
+  }
 });
-$('#locale-options').addEventListener('change', async (event) => {
+$('#locale-options').addEventListener('change', (event) => {
   if (event.target.matches('input[name="locale"]')) {
     closeSelector('locale-panel', true);
-    await applyLocalePreference(event.target.value);
+    void applyLocalePreference(event.target.value);
   }
 });
-$$('[data-close-selector]').forEach((button) => button.addEventListener('click', () => closeSelector(button.dataset.closeSelector, true)));
 document.addEventListener('click', (event) => {
-  if (event.target.closest('.selector')) return;
-  closeSelector('locale-panel');
+  if (!event.target.closest('.selector')) closeSelector('locale-panel');
 });
-
-$('#close-help-btn')?.addEventListener('click', () => helpDialog?.close());
-$('#dismiss-help-btn')?.addEventListener('click', () => helpDialog?.close());
-$('#accept-help-btn')?.addEventListener('click', () => {
-  if (autoTourToggle) store.setAutoTourEnabled(autoTourToggle.checked);
-  helpDialog?.close();
-});
-
-$('#start-style-tour-btn')?.addEventListener('click', () => {
-  helpDialog?.close();
-  const current = STYLES.find((x) => x.slug === currentStyle) || STYLES[0];
-  triggerStyleTour(current);
-});
-
-$('#start-welcome-tour-btn')?.addEventListener('click', () => {
-  helpDialog?.close();
-  startWelcomeTour();
-});
-
-// Roteador de Hash
-addEventListener('hashchange', handleHashChange);
-
-// Teclado
-addEventListener('keydown', (e) => {
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
-  if (e.key === 'Escape') {
-    if (!$('#locale-panel').hidden) { e.preventDefault(); closeSelector('locale-panel', true); }
-    return;
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !$('#locale-panel').hidden) {
+    event.preventDefault();
+    closeSelector('locale-panel', true);
   }
-  if (e.target.matches('input, textarea, select') || e.target.closest('.stage-preferences, .driver-popover, dialog')) return;
-  if (e.key === 'ArrowLeft') go(-1);
-  if (e.key === 'ArrowRight') go(1);
 });
+$('#close-help-btn').onclick = $('#dismiss-help-btn').onclick = () => helpDialog.close();
+$('#accept-help-btn').onclick = () => {
+  store.setAutoTourEnabled(autoTourToggle.checked);
+  helpDialog.close();
+};
+$('#start-style-tour-btn').onclick = () => {
+  helpDialog.close();
+  triggerStyleTour(STYLES.find((style) => style.slug === currentStyle) ?? STYLES[0]);
+};
+$('#start-welcome-tour-btn').onclick = () => {
+  helpDialog.close();
+  startWelcomeTour();
+};
 
-// Diálogo Modal de Exemplo
+$('#studio-retry').onclick = () => retryAction?.();
 const modal = $('#modal');
 $('#open-modal').onclick = () => modal.showModal();
-$('#close-modal').onclick = $('#ok-modal').onclick = () => modal.close();
+$('#close-modal').onclick = () => modal.close();
+$('#ok-modal').onclick = () => { modal.close(); report('studio.demo', null, 'demo'); };
+stage.addEventListener('submit', (event) => {
+  event.preventDefault();
+  report('studio.demo', null, 'demo');
+});
+stage.addEventListener('click', (event) => {
+  if (event.target.closest('button.btn:not([id]):not([type=submit]):not(:disabled)')) report('studio.demo', null, 'demo');
+});
 
-// Inicialização
 stage.querySelectorAll('.card').forEach((card) => { if (!card.hasAttribute('data-label-card')) card.dataset.labelCard = 'cartão'; });
 stage.querySelectorAll('.panel').forEach((panel) => { if (!panel.hasAttribute('data-label-panel')) panel.dataset.labelPanel = 'painel'; });
 await applyLocalePreference(store.getLocale(), false);
-renderList();
 handleHashChange();
-addEventListener('languagechange', async () => {
-  if (store.getLocale() === 'auto') await applyLocalePreference('auto', false);
+addEventListener('hashchange', handleHashChange);
+addEventListener('languagechange', () => {
+  if (store.getLocale() === 'auto') void applyLocalePreference('auto', false);
 });
-
-// Dispara onboarding se for a primeira visita do usuário
-if (!store.hasSeenWelcomeTour()) {
-  setTimeout(() => startWelcomeTour(), 600);
-}

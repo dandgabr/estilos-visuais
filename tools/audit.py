@@ -275,10 +275,8 @@ def audit(page, slug, port, shots, variant=None, variant_status="canonical"):
         page.reload()
         page.wait_for_function(f"document.querySelector('#stage').dataset.style === '{slug}'")
         if variant:
-            page.locator("#appearance-trigger").click()
             page.locator(f'#appearance-options input[name="appearance"][value="{variant}"]').check()
             page.wait_for_function("id=>document.querySelector('#stage').dataset.variant===id", arg=variant)
-            page.keyboard.press("Escape")
         page.wait_for_timeout(1500)
         sw, cw = page.evaluate(JS_OVERFLOW)
         rep["overflow"][w] = [sw, cw]

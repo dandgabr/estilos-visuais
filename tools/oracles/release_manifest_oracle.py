@@ -24,8 +24,10 @@ MANIFEST_NAMES = ("canonical-parity", "structural", "primary-locales", "compleme
 def load_slugs(root: Path = ROOT) -> list[str]:
     registry = root / "styles/registry.js"
     slugs = SLUG_RE.findall(registry.read_text(encoding="utf-8"))
-    if len(slugs) != 82 or len(set(slugs)) != 82:
-        raise ValueError(f"Expected 82 unique canonical style slugs in {registry}, got {len(slugs)}")
+    catalog = root / "styles/coacus-catalog.json"
+    expected = set(json.loads(catalog.read_text(encoding="utf-8"))["styles"]) if catalog.exists() else set(slugs)
+    if not slugs or len(set(slugs)) != len(slugs) or set(slugs) != expected:
+        raise ValueError(f"Invalid canonical style inventory in {registry}")
     return slugs
 
 
@@ -57,10 +59,10 @@ def load_alternate_inventory(root: Path = ROOT, *, mode: str = "staging") -> dic
 
     if mode == "release":
         approved = {slug for slug, status in inventory.items() if status == "approved"}
-        if len(approved) != 82 or approved != canonical:
+        if approved != canonical:
             raise ValueError(
-                "release requires 82 approved alternates; "
-                f"found {len(approved)} approved source(s) for 82 canonical style(s)"
+                f"release requires {len(canonical)} approved alternates; "
+                f"found {len(approved)} approved source(s) for {len(canonical)} canonical style(s)"
             )
         return {slug: "approved" for slug in slugs}
 
@@ -89,7 +91,7 @@ def _case(
 
 def _identity(case: dict[str, Any]) -> tuple[Any, ...]:
     return (
-        case.get("slug"), case.get("variant"), case.get("tab"),
+        case.get("slug"), case.get("variant"), case.get("status"), case.get("tab"),
         case.get("viewport", {}).get("width"), case.get("viewport", {}).get("height"),
         case.get("locale"), case.get("reducedMotion"),
     )
@@ -112,6 +114,31 @@ def validate_manifest(manifest: dict[str, Any]) -> None:
     for case in cases:
         if case.get("variant") not in VARIANTS:
             raise ValueError(f"{gate}: invalid or legacy variant id {case.get('variant')!r}")
+
+    axes = manifest["axes"]
+    pairs = [
+        (slug, variant, "canonical" if variant == "default" else axes["alternateStatuses"][slug])
+        for slug in axes["canonicalStyles"]
+        for variant in VARIANTS
+        if variant == "default" or (gate != "canonical-parity" and slug in axes["alternateStatuses"])
+    ]
+    def locales_for(variant):
+        if "localeFixed" in axes:
+            return [axes["localeFixed"]]
+        if "locales" in axes:
+            return axes["locales"]
+        additional = axes["additionalLocalesOnDefaultOnly"] if variant == "default" else []
+        return axes["baseLocalesAcrossAllVariants"] + additional
+
+    expected_identities = {
+        (slug, variant, status, tab, width, height, locale, axes["reducedMotionFixed"])
+        for slug, variant, status in pairs
+        for tab in axes["tabs"]
+        for width, height in axes["viewports"]
+        for locale in locales_for(variant)
+    }
+    if set(identities) != expected_identities:
+        raise ValueError(f"{gate}: unexpected case identities")
 
 
 def _manifest(gate: str, axes: dict[str, Any], cases: list[dict[str, Any]], expected: int) -> dict[str, Any]:

@@ -87,6 +87,14 @@ class ReleaseManifestOracleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate cases"):
             validate_manifest(duplicated)
 
+    def test_same_count_wrong_axes_are_rejected(self):
+        for field, value in (("slug", "unknown"), ("status", "unknown"), ("viewport", {"width": 7, "height": 7})):
+            with self.subTest(field=field):
+                manifest = build_manifests()["structural"]
+                manifest["cases"][0][field] = value
+                with self.assertRaisesRegex(ValueError, "unexpected case identities"):
+                    validate_manifest(manifest)
+
     def test_duplicate_sources_and_unknown_status_fail_closed(self):
         manifests = build_manifests()
         self.assertEqual(len(manifests["structural"]["cases"]), 16 * 164)

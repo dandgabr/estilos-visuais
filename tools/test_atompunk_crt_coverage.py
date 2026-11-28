@@ -18,7 +18,7 @@ class AtompunkCRT(unittest.TestCase):
                     page.add_init_script("localStorage.setItem('coacus-auto-tour','false');localStorage.setItem('coacus-welcome-tour','true');")
                     page.goto(f'{server.base_url}/#atompunk')
                     page.wait_for_function("document.querySelector('#stage')?.dataset.style==='atompunk'")
-                    page.locator('#appearance-trigger').click()
+                    page.locator("#appearance-options input[value=alternate]").click()
                     page.wait_for_function("document.querySelector('#stage')?.dataset.variant==='alternate'")
                     page.locator('.fx-atompunk-crt').wait_for()
                     page.evaluate('document.fonts.ready')
