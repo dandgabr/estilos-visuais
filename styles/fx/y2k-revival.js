@@ -3,9 +3,6 @@ export default function mount(stage) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return () => {};
 
-  // Track pointer for specular reflections across buttons and cards
-  const cards = stage.querySelectorAll('.card, .btn-primary');
-
   const onPointerMove = (e) => {
     const rect = stage.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -14,7 +11,12 @@ export default function mount(stage) {
     stage.style.setProperty('--y2k-specular-y', `${y.toFixed(1)}%`);
   };
 
+  const clearReflection = () => {
+    stage.style.removeProperty('--y2k-specular-x');
+    stage.style.removeProperty('--y2k-specular-y');
+  };
   stage.addEventListener('pointermove', onPointerMove, { passive: true });
+  stage.addEventListener('pointerleave', clearReflection);
 
   // Add twinkling starbursts in corners
   const starburst = document.createElement('div');
@@ -30,7 +32,6 @@ export default function mount(stage) {
   starburst.style.filter = 'drop-shadow(0 0 6px #ff007f)';
   starburst.style.transition = 'transform 0.4s ease, opacity 0.4s ease';
 
-  stage.style.position = 'relative';
   stage.appendChild(starburst);
 
   let twinkleTimer = setInterval(() => {
@@ -40,9 +41,9 @@ export default function mount(stage) {
 
   return () => {
     stage.removeEventListener('pointermove', onPointerMove);
+    stage.removeEventListener('pointerleave', clearReflection);
     clearInterval(twinkleTimer);
     if (starburst.parentNode) starburst.parentNode.removeChild(starburst);
-    stage.style.removeProperty('--y2k-specular-x');
-    stage.style.removeProperty('--y2k-specular-y');
+    clearReflection();
   };
 }

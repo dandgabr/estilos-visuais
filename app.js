@@ -1,6 +1,7 @@
-import { STYLES } from './styles/registry.js?v=studio-20261128';
-import { resolveLocale, setLocale, currentLocale, t, localizedStyleDescription, localizedString } from './i18n/index.js?v=studio-20261128';
-import { previewFrame } from './studio-preview.js?v=studio-20261128';
+import { STYLES, fontStylesheet } from './styles/registry.js?v=studio-menus-20261210';
+import { resolveLocale, setLocale, currentLocale, t, localizedStyleDescription, localizedString } from './i18n/index.js?v=studio-examples-pilot';
+import { previewFrame } from './studio-preview.js?v=studio-examples-pilot';
+import { createExamples, defaultExample, normalizeExample } from './studio-examples.js?v=studio-examples';
 import { VARIANTS, DEFAULT_VARIANT, BUILD_KIND } from './styles/variants/registry.js?v=studio-20261128';
 
 const $ = (s) => document.querySelector(s);
@@ -10,8 +11,10 @@ const stage = $('#stage');
 const list = $('#list');
 let currentStyle = null;
 let currentView = 'painel';
+let currentExample = defaultExample;
 let cleanup = null;
 let link = null;
+let fontLink = null;
 let routeRequest = 0;
 let pendingRoute = null;
 let retryAction = null;
@@ -26,32 +29,48 @@ let memoryAutoTour = false;
 let effectsPaused = false;
 let filteredStyles = STYLES;
 const groups = [...new Set(STYLES.map(({ group }) => group))];
-const views = ['painel', 'projetos', 'equipe', 'relatorios'];
+const views = ['painel', 'projetos', 'equipe', 'relatorios', 'exemplos'];
 const appVersion = new URL(import.meta.url).search;
 const mobileCatalog = matchMedia('(max-width: 760px)');
 const catalog = $('#gallery');
 const catalogDialog = $('#catalog-dialog');
 const compareDialog = $('#compare-dialog');
+const helpDialog = $('#help-dialog');
+const guideDialog = $('#guide-dialog');
+const styleTip = $('#style-tip');
 const specimenPoster = stage.querySelector('.fx-3d-poster');
 const fallbackLocale = document.documentElement.lang;
-const escapeHash = (slug, view) => '#' + slug + (view === 'painel' ? '' : '/' + view);
+const escapeHash = (slug, view, example = currentExample) => {
+  if (view === 'exemplos') return `#${slug}/exemplos/${example}`;
+  return '#' + slug + (view === 'painel' ? '' : '/' + view);
+};
 const memoryAppearances = new Map();
 const AUTONYMS = {
   'en-US': 'English', 'pt-BR': 'Português', 'es-ES': 'Español', 'fr-FR': 'Français',
   'de-DE': 'Deutsch', 'ru-RU': 'Русский', 'ar-SA': 'العربية', 'hi-IN': 'हिन्दी',
   'zh-CN': '简体中文', 'ja-JP': '日本語', 'ko-KR': '한국어',
 };
+const examples = createExamples({
+  panel: $('#view-exemplos'),
+  template: $('#examples-template'),
+  translate: t,
+  navigate: (example) => {
+    const route = pendingRoute;
+    void openRoute(route?.slug ?? currentStyle, 'exemplos', {
+      appearance: route?.appearance, example, historyMode: 'push',
+    });
+  },
+});
 
 function skillUrl(slug) {
   if (!STYLES.some((style) => style.slug === slug)) return '';
   return `https://github.com/dandgabr/Coacus/blob/28bcb254699db062ae179764bbdc3c772bb682f9/knowledge/skills/domains/design/ui-style-${slug}/SKILL.md`;
 }
 
-function appendSkillAction(popover, styleObj) {
-  const description = popover?.description;
+function appendSkillAction(description, styleObj) {
   if (!description || !skillUrl(styleObj.slug)) return;
   const link = document.createElement('a');
-  link.id = 'style-skill-tour-link';
+  if (!styleTip.contains(description)) link.id = 'style-skill-tour-link';
   link.href = skillUrl(styleObj.slug);
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
@@ -164,10 +183,13 @@ async function applyLocalePreference(preference, persist = true) {
     committed = false;
   }
   activeDriver?.destroy();
+  if (guideDialog.open) guideDialog.close();
+  styleTip.hidden = true;
   if (compareDialog.open) compareDialog.close();
   if (persist && committed) store.setLocale(preference);
   updateLocaleControl(committedPreference);
   updateAppearanceControl();
+  examples.localize();
   renderCategories();
   renderList();
   refreshThemeDetails();
@@ -197,8 +219,37 @@ let stageVisible = true;
 let effectGeneration = 0;
 let effectStarted = false;
 let motionTargets = [];
+let themeTransition = null;
+
+function cancelThemeTransition() {
+  if (!themeTransition) return;
+  const { layer, animation } = themeTransition;
+  themeTransition = null;
+  animation.cancel();
+  layer.remove();
+}
+
+function animateTheme(previous) {
+  if (!previous || effectsPaused || reduceMotion.matches || document.hidden || !stageVisible) return;
+  const { top, left, width, height } = stage.getBoundingClientRect();
+  const layer = document.createElement('div');
+  layer.className = 'theme-transition';
+  layer.setAttribute('aria-hidden', 'true');
+  Object.assign(layer.style, {
+    top: `${top}px`, left: `${left}px`, width: `${width}px`, height: `${height}px`,
+    background: previous,
+  });
+  document.body.append(layer);
+  const animation = layer.animate([{ opacity: .28 }, { opacity: 0 }], { duration: 150, easing: 'ease-out' });
+  themeTransition = { layer, animation };
+  animation.onfinish = () => {
+    if (themeTransition?.layer === layer) cancelThemeTransition();
+  };
+}
+window.addEventListener('resize', cancelThemeTransition);
 
 function stopEffects() {
+  cancelThemeTransition();
   ++effectGeneration;
   effectStarted = false;
   motionObserver?.disconnect();
@@ -218,7 +269,9 @@ function effectsAllowed() {
 
 function setupCssEffects(meta) {
   const selector = meta?.motionTarget?.replace(/::(?:before|after)\b/g, '');
-  motionTargets = selector ? [...stage.querySelectorAll(selector)] : [];
+  motionTargets = selector
+    ? [...stage.querySelectorAll(selector)].filter((target) => !target.closest('.view-pane[hidden]'))
+    : [];
   if (!motionTargets.length || !window.IntersectionObserver) return;
   motionObserver = new IntersectionObserver((entries) => {
     if (!effectsAllowed()) return;
@@ -284,6 +337,29 @@ function stylesheetUrl(slug, variant = DEFAULT_VARIANT) {
   return url.href;
 }
 
+function loadOptionalFontSheet(href) {
+  if (fontLink?.href === href) return;
+  fontLink?.remove();
+  fontLink = null;
+  if (!href) return;
+  const fonts = document.createElement('link');
+  // A pending stylesheet can delay later CSS loads even with an inactive media query.
+  fonts.rel = 'preload';
+  fonts.as = 'style';
+  fonts.href = href;
+  fonts.onload = () => {
+    if (fontLink !== fonts) return;
+    fonts.onload = null;
+    fonts.rel = 'stylesheet';
+  };
+  fonts.onerror = () => {
+    if (fontLink === fonts) fontLink = null;
+    fonts.remove();
+  };
+  fontLink = fonts;
+  document.head.append(fonts);
+}
+
 function prepareStylesheet(href, signal) {
   return new Promise((resolve, reject) => {
     if (signal.aborted) { reject(signal.reason); return; }
@@ -339,18 +415,25 @@ function renderList() {
       previousGroup = style.group;
     }
     const anchor = document.createElement('a');
-    anchor.href = escapeHash(style.slug, currentView);
     anchor.textContent = style.name;
     anchor.dataset.slug = style.slug;
-    if (style.slug === currentStyle) anchor.setAttribute('aria-current', 'true');
     fragment.append(anchor);
   }
   const focused = list.contains(document.activeElement) ? document.activeElement.dataset.slug : null;
   list.replaceChildren(fragment);
+  syncCatalogSelection();
   if (focused) list.querySelector(`[data-slug="${focused}"]`)?.focus({ preventScroll: true });
   $('#count').textContent = t('studio.count', { shown: filteredStyles.length, total: STYLES.length });
   $('#empty-results').hidden = filteredStyles.length !== 0;
   $('#clear-filters').hidden = !query && !category;
+}
+
+function syncCatalogSelection() {
+  for (const anchor of list.querySelectorAll('a[data-slug]')) {
+    anchor.href = escapeHash(anchor.dataset.slug, currentView);
+    if (anchor.dataset.slug === currentStyle) anchor.setAttribute('aria-current', 'true');
+    else anchor.removeAttribute('aria-current');
+  }
   for (const control of [$('#prev'), $('#next')]) {
     control.disabled = !filteredStyles.length || (filteredStyles.length === 1 && filteredStyles[0].slug === currentStyle);
   }
@@ -358,6 +441,7 @@ function renderList() {
 
 function commitView(view) {
   currentView = view;
+  examples.show(view === 'exemplos' ? currentExample : null);
   $$('.nav-tab').forEach((tab) => {
     const selected = tab.dataset.view === view;
     tab.tabIndex = selected ? 0 : -1;
@@ -389,22 +473,26 @@ function setRouteHash(slug, view, historyMode) {
   if (location.hash !== hash) history[historyMode === 'push' ? 'pushState' : 'replaceState'](null, '', hash);
 }
 
-async function openRoute(rawSlug, rawView, { appearance, historyMode = 'replace', focus = false } = {}) {
+async function openRoute(rawSlug, rawView, { appearance, example = currentExample, historyMode = 'replace', focus = false } = {}) {
   const slug = (STYLES.find((style) => style.slug === rawSlug) ?? STYLES[0]).slug;
   const view = views.includes(rawView) ? rawView : 'painel';
-  const requested = appearance ?? (slug === currentStyle ? currentVariant : store.getAppearance(slug));
-  if (compareDialog.open && (slug !== currentStyle || view !== currentView || appearance)) compareDialog.close();
+  example = normalizeExample(example);
+  const requested = appearance ? store.normalizeAppearance(slug, appearance)
+    : (slug === currentStyle ? currentVariant : store.getAppearance(slug));
+  if (compareDialog.open && (slug !== currentStyle || view !== currentView || example !== currentExample || appearance)) compareDialog.close();
   const request = ++routeRequest;
+  cancelThemeTransition();
   pendingRoute?.controller.abort();
   const controller = new AbortController();
-  pendingRoute = { slug, view, controller, appearance, historyMode, focus };
+  pendingRoute = { slug, view, example, controller, appearance, historyMode, focus };
   const changedStyle = slug !== currentStyle;
   const changedView = currentView !== view;
+  const changedExample = view === 'exemplos' && example !== currentExample;
   let nextBase;
   let nextAlternate;
   let resolved = requested;
   let failedAlternate = false;
-  const retry = () => openRoute(slug, view, { appearance, historyMode, focus });
+  const retry = () => openRoute(slug, view, { appearance, example, historyMode, focus });
 
   if (changedStyle || requested !== currentVariant) {
     feedback.delete('demo');
@@ -422,12 +510,17 @@ async function openRoute(rawSlug, rawView, { appearance, historyMode = 'replace'
       }
     }
     if (request !== routeRequest) return false;
-    const changedScene = changedStyle || currentVariant !== resolved || changedView;
+    const changedScene = changedStyle || currentVariant !== resolved || changedView || changedExample;
+    const restoreReadingPosition = changedScene && !changedView && !changedExample
+      ? examples.captureReadingPosition(stage) : null;
+    const previousColor = changedStyle && currentStyle
+      ? getComputedStyle(stage).getPropertyValue('--bg').trim() : null;
     if (changedScene) stopEffects();
     if (nextBase) {
       link?.remove();
       link = nextBase;
       link.media = 'all';
+      loadOptionalFontSheet(fontStylesheet(slug));
     }
     if (changedStyle || currentVariant !== resolved) {
       variantLink?.remove();
@@ -440,29 +533,36 @@ async function openRoute(rawSlug, rawView, { appearance, historyMode = 'replace'
     }
     currentStyle = slug;
     currentVariant = resolved;
+    if (view === 'exemplos') currentExample = example;
     stage.dataset.style = slug;
     if (resolved === 'alternate') stage.dataset.variant = resolved;
     specimenPoster.hidden = slug !== '3d-immersive-webgl';
-    if (changedStyle || changedView) stage.scrollTop = 0;
+    if (changedView || changedExample || (changedStyle && view !== 'exemplos')) stage.scrollTop = 0;
     commitView(view);
     setRouteHash(slug, view, historyMode);
     store.setStyle(slug);
     if (appearance && !failedAlternate) store.setAppearance(slug, resolved);
-    report(failedAlternate ? 'studio.error' : '', failedAlternate ? () => openRoute(slug, view, { appearance: requested }) : null);
+    report(failedAlternate ? 'studio.error' : '', failedAlternate ? () => openRoute(slug, view, { appearance: requested, example }) : null);
     refreshThemeDetails();
     updateAppearanceControl();
+    $('#start-style-tour-btn').disabled = false;
     $('#appearance-live').textContent = appearanceName(resolved);
-    renderList();
+    syncCatalogSelection();
     if (changedScene) refreshEffects();
     if (focus) $('#cur-name').focus({ preventScroll: true });
-    if (changedStyle && store.isAutoTourEnabled() && !store.hasSeenStyleTour(slug)
-        && !catalogDialog.open && !compareDialog.open) {
-      triggerStyleTour(STYLES.find((style) => style.slug === slug));
+    if (changedStyle) {
+      styleTip.hidden = true;
+      if (store.isAutoTourEnabled() && !store.hasSeenStyleTour(slug)) {
+        showStyleTip(STYLES.find((style) => style.slug === slug));
+      }
     }
+    restoreReadingPosition?.();
+    animateTheme(previousColor);
     return !failedAlternate;
   } catch {
     if (request !== routeRequest) return false;
     if (currentStyle) setRouteHash(currentStyle, currentView, 'replace');
+    if (currentView === 'exemplos') examples.show(currentExample);
     updateAppearanceControl();
     report('studio.error', retry);
     return false;
@@ -474,38 +574,59 @@ async function openRoute(rawSlug, rawView, { appearance, historyMode = 'replace'
 }
 
 function go(delta) {
+  const view = pendingRoute?.view ?? currentView;
   const index = filteredStyles.findIndex((style) => style.slug === (pendingRoute?.slug ?? currentStyle));
   const count = filteredStyles.length;
   if (!count) return;
   const next = index < 0 ? (delta < 0 ? count - 1 : 0) : (index + delta + count) % count;
-  void openRoute(filteredStyles[next].slug, pendingRoute?.view ?? currentView, { historyMode: 'push' });
+  void openRoute(filteredStyles[next].slug, view, { example: pendingRoute?.example, historyMode: 'push' });
 }
 
 function handleHashChange() {
-  const [slug, view] = location.hash.slice(1).split('/');
-  void openRoute(slug || store.getStyle(), view);
+  const [slug, view, example] = location.hash.slice(1).split('/');
+  void openRoute(slug || store.getStyle(), view, { example: example ?? defaultExample });
 }
 
-// 7. Integração Driver.js: Tours e Onboarding
-function getDriverInstance(options = {}) {
-  if (!window.driver?.js?.driver) return null;
-  return window.driver.js.driver({
-    showProgress: true,
-    animate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    allowClose: true,
-    doneBtnText: 'Concluir',
-    nextBtnText: 'Próximo →',
-    prevBtnText: '← Anterior',
-    onDestroyed: () => $('#tour-btn').focus({ preventScroll: true }),
-    ...options,
+let driverAssets;
+
+function loadTourDriver() {
+  if (driverAssets) return driverAssets;
+  const controller = new AbortController();
+  const script = document.createElement('script');
+  script.src = 'vendor/driver.js' + appVersion;
+  let stylesheet;
+  const loadScript = new Promise((resolve, reject) => {
+    const fail = () => reject(new Error('Driver.js unavailable'));
+    script.onload = () => {
+      if (typeof window.driver?.js?.driver === 'function') resolve(window.driver.js.driver);
+      else fail();
+    };
+    script.onerror = fail;
+    controller.signal.addEventListener('abort', fail, { once: true });
+    document.head.append(script);
   });
+  const loadStylesheet = prepareStylesheet('vendor/driver.css' + appVersion, controller.signal)
+    .then((sheet) => { stylesheet = sheet; });
+  const timeout = setTimeout(() => controller.abort(), 2000);
+  driverAssets = Promise.all([loadScript, loadStylesheet]).then(([createDriver]) => {
+    stylesheet.media = 'all';
+    return createDriver;
+  }).catch(() => {
+    controller.abort();
+    script.remove();
+    // Clean up a sheet that finished just before the script failed.
+    void loadStylesheet.then(() => stylesheet.remove()).catch(() => {});
+    driverAssets = null;
+    return null;
+  }).finally(() => {
+    clearTimeout(timeout);
+    script.onload = script.onerror = null;
+  });
+  return driverAssets;
 }
 
-function startWelcomeTour() {
-  const driverObj = getDriverInstance();
-  if (!driverObj) return;
-
-  driverObj.setSteps([
+function welcomeTourSteps() {
+  return [
     {
       element: mobileCatalog.matches ? '#toggle' : '#gallery',
       popover: {
@@ -578,35 +699,105 @@ function startWelcomeTour() {
         align: 'end',
       },
     },
-  ]);
-
-  driverObj.drive();
-  activeDriver = driverObj;
-  store.setSeenWelcomeTour();
+  ];
 }
 
-function triggerStyleTour(styleObj) {
-  const driverObj = getDriverInstance({
-    showProgress: false,
-    doneBtnText: 'Entendi',
-  });
-  if (!driverObj) return;
-
-  driverObj.setSteps([
-    {
-      element: '.stage-title',
-      popover: {
-        title: t('tour.styleTitle', { name: styleObj.name }),
-        description: t('tour.styleDescription', { description: localizedStyleDescription(styleObj.slug, styleObj.desc) }),
-        side: 'bottom',
-        onPopoverRender: (popover) => appendSkillAction(popover, styleObj),
-      },
+function styleTourStep(style) {
+  return {
+    element: '.stage-title',
+    popover: {
+      title: t('tour.styleTitle', { name: style.name }),
+      description: t('tour.styleDescription', { description: localizedStyleDescription(style.slug, style.desc) }),
+      side: 'bottom',
+      onPopoverRender: ({ description }) => appendSkillAction(description, style),
     },
-  ]);
+  };
+}
 
-  driverObj.drive();
-  activeDriver = driverObj;
-  store.setSeenStyleTour(styleObj.slug);
+function showStyleTip(style) {
+  const { title, description, onPopoverRender } = styleTourStep(style).popover;
+  $('#style-tip-title').textContent = title;
+  const body = $('#style-tip-description');
+  body.textContent = description;
+  onPopoverRender({ description: body });
+  styleTip.hidden = false;
+  store.setSeenStyleTour(style.slug);
+}
+
+$('#style-tip-close').onclick = () => {
+  styleTip.hidden = true;
+  $('#cur-name').focus({ preventScroll: true });
+};
+
+function openGuideDialog(steps, labels) {
+  let index = 0;
+  const previous = $('#guide-prev');
+  previous.textContent = labels.previous;
+  const next = $('#guide-next');
+  const description = $('#guide-description');
+  const render = () => {
+    const popover = steps[index].popover;
+    $('#guide-title').textContent = popover.title;
+    description.textContent = popover.description;
+    popover.onPopoverRender?.({ description });
+    previous.hidden = index === 0;
+    next.textContent = index === steps.length - 1 ? labels.done : labels.next;
+  };
+  previous.onclick = () => {
+    --index;
+    render();
+    if (previous.hidden) next.focus();
+  };
+  next.onclick = () => {
+    if (index === steps.length - 1) guideDialog.close();
+    else { ++index; render(); }
+  };
+  render();
+  guideDialog.showModal();
+  next.focus();
+}
+
+$('#guide-close').onclick = () => guideDialog.close();
+guideDialog.addEventListener('close', () => $('#tour-btn').focus({ preventScroll: true }));
+
+let tourRequest = 0;
+async function startHelpTour(styleOnly) {
+  const request = ++tourRequest;
+  helpDialog.setAttribute('aria-busy', 'true');
+  const createDriver = await loadTourDriver();
+  if (!helpDialog.open || request !== tourRequest) return;
+  helpDialog.removeAttribute('aria-busy');
+  const style = styleOnly && STYLES.find(({ slug }) => slug === currentStyle);
+  const steps = style ? [styleTourStep(style)] : welcomeTourSteps();
+  const labels = {
+    next: t('tour.next'),
+    previous: t('tour.previous'),
+    done: t(style ? 'tour.understood' : 'tour.done'),
+  };
+  helpDialog.close();
+  styleTip.hidden = true;
+  if (createDriver) {
+    try {
+      activeDriver = createDriver({
+        animate: !reduceMotion.matches,
+        showProgress: !style,
+        doneBtnText: labels.done,
+        nextBtnText: labels.next,
+        prevBtnText: labels.previous,
+        onDestroyed: () => {
+          activeDriver = null;
+          $('#tour-btn').focus({ preventScroll: true });
+        },
+        steps,
+      });
+      activeDriver.drive();
+    } catch {
+      activeDriver?.destroy();
+      openGuideDialog(steps, labels);
+    }
+  } else openGuideDialog(steps, labels);
+  if (style) store.setSeenStyleTour(style.slug);
+  else store.setSeenWelcomeTour();
 }
 
 let comparisonRequest = null;
@@ -628,6 +819,8 @@ $('#compare-trigger').onclick = async () => {
     }
     if (comparisonRequest !== request) return;
     const files = ['shell.css' + appVersion, 'styles/base.css' + appVersion, stylesheetUrl(slug)];
+    const fonts = fontStylesheet(slug);
+    if (fonts) files.push(fonts);
     const cards = ['default', 'alternate'].map((variant) => {
       const card = document.createElement('section');
       const heading = document.createElement('h3');
@@ -647,7 +840,9 @@ $('#compare-trigger').onclick = async () => {
         void openRoute(slug, currentView, { appearance: variant });
       };
       const stylesheets = variant === 'alternate' ? [...files, stylesheetUrl(slug, variant)] : files;
-      card.append(heading, description, open, previewFrame(stage, { stylesheets, variant, name }));
+      card.append(heading, description, open, previewFrame(stage, {
+        stylesheets, variant, name, signal: request.signal,
+      }));
       return card;
     });
     comparison.replaceChildren(...cards);
@@ -715,7 +910,8 @@ list.addEventListener('click', (event) => {
   event.preventDefault();
   const focus = catalogDialog.open;
   if (focus) closeCatalog();
-  void openRoute(anchor.dataset.slug, currentView, { historyMode: 'push', focus });
+  const route = pendingRoute;
+  void openRoute(anchor.dataset.slug, route?.view ?? currentView, { example: route?.example, historyMode: 'push', focus });
 });
 
 const tabs = [...$$('.nav-tab')];
@@ -723,27 +919,38 @@ const chooseTab = (tab) => {
   const route = pendingRoute;
   void openRoute(route?.slug ?? currentStyle, tab.dataset.view, {
     appearance: route?.appearance,
+    example: route?.example,
     historyMode: route?.historyMode ?? 'replace',
     focus: route?.focus,
   });
 };
-tabs.forEach((tab, index) => {
+tabs.forEach((tab) => {
   tab.addEventListener('click', () => chooseTab(tab));
   tab.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const visibleTabs = tabs.filter((item) => !item.hidden);
     const right = document.documentElement.dir === 'rtl' ? -1 : 1;
-    const target = { Home: 0, End: tabs.length - 1, ArrowRight: index + right, ArrowLeft: index - right }[event.key];
+    const position = visibleTabs.indexOf(tab);
+    const target = { Home: 0, End: visibleTabs.length - 1, ArrowRight: position + right, ArrowLeft: position - right }[event.key];
     if (target === undefined) return;
     event.preventDefault();
-    const next = tabs[(target + tabs.length) % tabs.length];
+    const next = visibleTabs[(target + visibleTabs.length) % visibleTabs.length];
     next.focus();
     chooseTab(next);
   });
 });
 
-const helpDialog = $('#help-dialog');
+$('#mock-login').onclick = () => {
+  const slug = pendingRoute?.slug ?? currentStyle;
+  void openRoute(slug, 'exemplos', {
+    appearance: pendingRoute?.appearance, example: 'login', historyMode: 'push',
+  });
+};
+
 const autoTourToggle = $('#auto-tour-toggle');
 $('#tour-btn').onclick = () => {
+  ++tourRequest;
+  helpDialog.removeAttribute('aria-busy');
   autoTourToggle.checked = store.isAutoTourEnabled();
   helpDialog.showModal();
 };
@@ -754,7 +961,10 @@ $('#locale-trigger').addEventListener('click', (event) => {
 $('#appearance-options').addEventListener('change', (event) => {
   const appearance = event.target.value;
   if (appearance === 'default' || appearance === 'alternate') {
-    void openRoute(currentStyle, currentView, { appearance });
+    const route = pendingRoute;
+    void openRoute(route?.slug ?? currentStyle, route?.view ?? currentView, {
+      appearance, example: route?.example, historyMode: route?.historyMode, focus: route?.focus,
+    });
   }
 });
 $('#locale-options').addEventListener('change', (event) => {
@@ -775,16 +985,11 @@ document.addEventListener('keydown', (event) => {
 $('#close-help-btn').onclick = $('#dismiss-help-btn').onclick = () => helpDialog.close();
 $('#accept-help-btn').onclick = () => {
   store.setAutoTourEnabled(autoTourToggle.checked);
+  if (!autoTourToggle.checked) styleTip.hidden = true;
   helpDialog.close();
 };
-$('#start-style-tour-btn').onclick = () => {
-  helpDialog.close();
-  triggerStyleTour(STYLES.find((style) => style.slug === currentStyle) ?? STYLES[0]);
-};
-$('#start-welcome-tour-btn').onclick = () => {
-  helpDialog.close();
-  startWelcomeTour();
-};
+$('#start-style-tour-btn').onclick = () => { void startHelpTour(true); };
+$('#start-welcome-tour-btn').onclick = () => { void startHelpTour(false); };
 
 $('#studio-retry').onclick = () => retryAction?.();
 const modal = $('#modal');
@@ -792,6 +997,7 @@ $('#open-modal').onclick = () => modal.showModal();
 $('#close-modal').onclick = () => modal.close();
 $('#ok-modal').onclick = () => { modal.close(); report('studio.demo', null, 'demo'); };
 stage.addEventListener('submit', (event) => {
+  if (event.target.closest('#view-exemplos')) return;
   event.preventDefault();
   report('studio.demo', null, 'demo');
 });

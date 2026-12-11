@@ -5,17 +5,22 @@ export default function mount(stage) {
   const hero = stage.querySelector('.hero');
   if (!h || !hero) return () => {};
   const original = [...h.childNodes];
+  const originalLabel = h.getAttribute('aria-label');
   const text = h.textContent.trim();
+  const segmenter = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(document.documentElement.lang, { granularity: 'grapheme' }) : null;
   h.setAttribute('aria-label', text);
   h.classList.add('kt-split');
 
-  // quebra por palavras, preservando palavras inteiras na mesma linha
+  // Keep joined Arabic script together while revealing other text by grapheme.
   h.textContent = '';
   let i = 0;
   text.split(/\s+/).forEach((w) => {
     const line = document.createElement('span'); line.className = 'kt-line'; line.setAttribute('aria-hidden', 'true');
     const word = document.createElement('span'); word.className = 'kt-word';
-    for (const c of w) {
+    const segments = /\p{Script=Arabic}/u.test(w) ? [w]
+      : segmenter ? [...segmenter.segment(w)].map(({ segment }) => segment) : Array.from(w);
+    for (const c of segments) {
       const s = document.createElement('span'); s.className = 'kt-ch'; s.textContent = c; s.style.setProperty('--i', i++);
       word.append(s);
     }
@@ -50,7 +55,8 @@ export default function mount(stage) {
     stage.removeEventListener('scroll', onScroll);
     marquee.remove();
     h.replaceChildren(...original);
-    h.removeAttribute('aria-label');
+    if (originalLabel === null) h.removeAttribute('aria-label');
+    else h.setAttribute('aria-label', originalLabel);
     h.classList.remove('kt-split', 'kt-in');
   };
 }

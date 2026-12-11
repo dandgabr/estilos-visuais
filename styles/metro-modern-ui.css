@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap');
 #stage[data-style="metro-modern-ui"]{
   --bg:#1d1d1d;--surface:#2d2d2d;--surface-2:#3a3a3a;--fg:#fff;--muted:#cfcfcf;--accent:#0063b1;--accent-fg:#fff;--border:transparent;
   --ok:#1b7a3e;--warn:#a85d00;--danger:#c2262e;--radius:0;--radius-sm:0;--shadow:none;
@@ -8,9 +7,9 @@
 #stage[data-style="metro-modern-ui"] .topbar{padding:20px 0}
 #stage[data-style="metro-modern-ui"] .brand{font-weight:300;font-size:1.6rem}
 #stage[data-style="metro-modern-ui"] .brand-mark{border-radius:0;background:#e3a21a;width:1.2em;height:1.2em}
-#stage[data-style="metro-modern-ui"] .nav a{font-weight:300;font-size:1.25rem;border-radius:0;color:#bdbdbd;padding:4px 10px}
-#stage[data-style="metro-modern-ui"] .nav a:hover{color:#fff}
-#stage[data-style="metro-modern-ui"] .nav a.is-active{background:none;color:#fff}
+#stage[data-style="metro-modern-ui"] .nav :is(a, button.nav-tab){font-weight:300;font-size:1.25rem;border-radius:0;color:#bdbdbd;padding:4px 10px}
+#stage[data-style="metro-modern-ui"] .nav :is(a, button.nav-tab):hover{color:#fff}
+#stage[data-style="metro-modern-ui"] .nav :is(a, button.nav-tab).is-active{background:none;color:#fff}
 #stage[data-style="metro-modern-ui"] .hero{padding:40px 0 32px}
 #stage[data-style="metro-modern-ui"] .eyebrow{color:#9dc9ee;font-weight:600}
 #stage[data-style="metro-modern-ui"] .display{font-weight:300;letter-spacing:-.02em;font-size:clamp(2.6rem,8vw,5.6rem);line-height:1}
@@ -42,7 +41,7 @@
 #stage[data-style="metro-modern-ui"] .feature a{font-weight:600}
 #stage[data-style="metro-modern-ui"] .chart{background:#2d2d2d}
 #stage[data-style="metro-modern-ui"] .bars i{border-radius:0;background:#e3a21a}
-#stage[data-style="metro-modern-ui"] input[type=text],#stage[data-style="metro-modern-ui"] input[type=email],#stage[data-style="metro-modern-ui"] select,#stage[data-style="metro-modern-ui"] textarea{background:#fff;color:#111;border:2px solid #9a9a9a;border-radius:0}
+#stage[data-style="metro-modern-ui"] input[type=text],#stage[data-style="metro-modern-ui"] input:is([type=email], [type=password]),#stage[data-style="metro-modern-ui"] select,#stage[data-style="metro-modern-ui"] textarea{background:#fff;color:#111;border:2px solid #9a9a9a;border-radius:0}
 #stage[data-style="metro-modern-ui"] input:focus-visible,#stage[data-style="metro-modern-ui"] select:focus-visible,#stage[data-style="metro-modern-ui"] textarea:focus-visible{outline:0;border-color:#0063b1}
 #stage[data-style="metro-modern-ui"] input[type=checkbox],#stage[data-style="metro-modern-ui"] input[type=range]{accent-color:#3b9af0}
 #stage[data-style="metro-modern-ui"] .switch{border-radius:0;background:#fff;height:22px;width:48px;border:2px solid #fff;background:transparent}

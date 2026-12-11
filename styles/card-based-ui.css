@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap');
 #stage[data-style="card-based-ui"]{
   --bg:#eceff4;--surface:#fff;--surface-2:#f3f5f9;--fg:#1c2230;--muted:#586075;--accent:#3b5bdb;--accent-fg:#fff;--border:#e1e5ee;
   --ok:#17803d;--warn:#a35f00;--danger:#c92a2a;--radius:14px;--radius-sm:8px;--shadow:0 1px 2px rgba(20,30,60,.06),0 4px 14px rgba(20,30,60,.06);
@@ -22,7 +21,7 @@
 #stage[data-style="card-based-ui"] .feature a{color:#3b5bdb;font-weight:700;text-decoration:none}
 #stage[data-style="card-based-ui"] .bars i{border-radius:6px 6px 0 0;background:linear-gradient(#5c7cfa,#3b5bdb)}
 #stage[data-style="card-based-ui"] .panel{border-radius:14px}
-#stage[data-style="card-based-ui"] input[type=text],#stage[data-style="card-based-ui"] input[type=email],#stage[data-style="card-based-ui"] select,#stage[data-style="card-based-ui"] textarea{background:var(--surface-2)}
+#stage[data-style="card-based-ui"] input[type=text],#stage[data-style="card-based-ui"] input:is([type=email], [type=password]),#stage[data-style="card-based-ui"] select,#stage[data-style="card-based-ui"] textarea{background:var(--surface-2)}
 #stage[data-style="card-based-ui"] input[type=checkbox],#stage[data-style="card-based-ui"] input[type=range]{accent-color:#3b5bdb}
 #stage[data-style="card-based-ui"] .toast{background:#1c2230;color:#fff;box-shadow:var(--shadow)}
 #stage[data-style="card-based-ui"] .toast .btn-ghost{color:#1c2230;background:#f3f5f9}

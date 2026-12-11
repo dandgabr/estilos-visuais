@@ -19,8 +19,10 @@ def main():
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=chromium_executable(), headless=True)
         page = browser.new_page(viewport={"width": 1280, "height": 900})
+        page.route("https://**", lambda route: route.abort())
         page.add_init_script("localStorage.setItem('coacus-auto-tour','false');localStorage.setItem('coacus-welcome-tour','true')")
         page.goto("http://127.0.0.1:8000/#nordic")
+        page.locator('#stage[data-style="nordic"]').wait_for()
         for slug in slugs:
             page.evaluate("slug => { location.hash = '#' + slug; }", slug)
             page.locator(f'#stage[data-style="{slug}"]').wait_for()

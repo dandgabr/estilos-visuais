@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Gochi+Hand&display=swap');
 #stage[data-style="hand-drawn-sketch"] {
   --bg:#fbf7ec; --surface:#fffdf6; --surface-2:#fff3a6; --fg:#222; --muted:#4a4a4a; --accent:#ffe066; --accent-fg:#222; --border:#222;
   --ok:#1b6b34; --warn:#7a4a00; --danger:#b3261e; --radius:255px 15px 225px 15px/15px 225px 15px 255px; --radius-sm:15px 225px 15px 255px/255px 15px 225px 15px; --shadow:3px 4px 0 rgba(34,34,34,.18);
@@ -11,9 +10,9 @@
 #stage[data-style="hand-drawn-sketch"] .topbar{ border:2.5px solid #222; border-radius:255px 15px 225px 15px/15px 225px 15px 255px; margin-top:18px; padding:8px 22px; background:#fffdf6; box-shadow:3px 4px 0 rgba(34,34,34,.18); }
 #stage[data-style="hand-drawn-sketch"] .brand{ font:700 1.9rem var(--font-display); }
 #stage[data-style="hand-drawn-sketch"] .brand-mark{ background:#ffe066; border:2.5px solid #222; border-radius:50% 45% 55% 50%; transform:rotate(-6deg); }
-#stage[data-style="hand-drawn-sketch"] .nav a{ font:500 1.25rem var(--font-body); border-radius:15px 225px 15px 255px/255px 15px 225px 15px; border:2px solid transparent; }
-#stage[data-style="hand-drawn-sketch"] .nav a:hover{ border-color:#222; transform:rotate(-2deg); }
-#stage[data-style="hand-drawn-sketch"] .nav a.is-active{ background:#ffe066; color:#222; border-color:#222; }
+#stage[data-style="hand-drawn-sketch"] .nav :is(a, button.nav-tab){ font:500 1.25rem var(--font-body); border-radius:15px 225px 15px 255px/255px 15px 225px 15px; border:2px solid transparent; }
+#stage[data-style="hand-drawn-sketch"] .nav :is(a, button.nav-tab):hover{ border-color:#222; transform:rotate(-2deg); }
+#stage[data-style="hand-drawn-sketch"] .nav :is(a, button.nav-tab).is-active{ background:#ffe066; color:#222; border-color:#222; }
 #stage[data-style="hand-drawn-sketch"] .hero{ padding:44px 0 28px 70px; position:relative; }
 #stage[data-style="hand-drawn-sketch"] .eyebrow{ font:500 1.3rem var(--font-display); text-transform:none; letter-spacing:0; color:#222; }
 #stage[data-style="hand-drawn-sketch"] .eyebrow::after{ content:" ↷"; font-size:1.5em; }
@@ -61,3 +60,12 @@
 #stage[data-style="hand-drawn-sketch"] .footer{ border-top:2.5px dashed #222; font-size:1.05rem; color:#4a4a4a; }
 @media (prefers-reduced-motion:reduce){ #stage[data-style="hand-drawn-sketch"] *{ transition:none!important; } }
 @media (max-width:900px){ #stage[data-style="hand-drawn-sketch"] .hero{ padding-left:24px; } #stage[data-style="hand-drawn-sketch"] .kpis,#stage[data-style="hand-drawn-sketch"] .grid,#stage[data-style="hand-drawn-sketch"] .split,#stage[data-style="hand-drawn-sketch"] .toast,#stage[data-style="hand-drawn-sketch"] .footer,#stage[data-style="hand-drawn-sketch"] .section-title,#stage[data-style="hand-drawn-sketch"] .view-header{ margin-left:24px; width:calc(100% - 24px); } #stage[data-style="hand-drawn-sketch"]{ background-image:repeating-linear-gradient(transparent 0 33px,rgba(70,130,200,.22) 33px 34px),linear-gradient(90deg,transparent 18px,rgba(220,70,70,.3) 18px 20px,transparent 20px); } }
+
+#stage[data-style="hand-drawn-sketch"][data-variant="alternate"]::after {
+  background-image: repeating-linear-gradient(42deg, transparent 0 15px, color-mix(in srgb, var(--border) 20%, transparent) 15px 16px), repeating-linear-gradient(138deg, transparent 0 18px, color-mix(in srgb, var(--border) 20%, transparent) 18px 19px);
+}
+
+#stage[data-style="hand-drawn-sketch"][data-variant="alternate"] #example-email {
+  background-color: var(--surface-2);
+  color: var(--fg);
+}

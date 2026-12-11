@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Quicksand:wght@500;700&display=swap');
-
 #stage[data-style="dreamcore"] {
   --bg: #EAE6FA;
   --surface: rgba(255, 255, 255, 0.85);
@@ -62,7 +60,7 @@
   box-shadow: 0 0 10px rgba(184, 169, 248, 0.6);
 }
 
-#stage[data-style="dreamcore"] .nav a,
+#stage[data-style="dreamcore"] .nav :is(a, button.nav-tab),
 #stage[data-style="dreamcore"] .nav-tab {
   font-family: var(--font-display);
   font-size: 0.875rem;
@@ -73,7 +71,7 @@
   transition: all 0.2s ease;
 }
 
-#stage[data-style="dreamcore"] .nav a.is-active,
+#stage[data-style="dreamcore"] .nav :is(a, button.nav-tab).is-active,
 #stage[data-style="dreamcore"] .nav-tab.is-active {
   color: #1F1938;
   background: #FFFFFF;
@@ -130,4 +128,8 @@
   font-family: var(--font-display);
   font-size: 2.2rem;
   color: #6C5CE7;
+}
+
+#stage[data-style="dreamcore"][data-variant="alternate"]::after {
+  background-image: radial-gradient(ellipse at 22% 70%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 42%), radial-gradient(ellipse at 82% 32%, color-mix(in srgb, var(--border) 35%, transparent), transparent 42%);
 }

@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 #stage[data-style="linear-saas"]{
   --bg:#08090a;--surface:#101113;--surface-2:#17181b;--fg:#f0f1f3;--muted:#9a9ea8;--accent:#7b7fff;--accent-fg:#0b0b14;--border:rgba(255,255,255,.09);
   --ok:#4cc38a;--warn:#e5b23c;--danger:#f2726b;--radius:8px;--radius-sm:6px;--shadow:0 0 0 1px rgba(255,255,255,.04) inset;
@@ -7,11 +6,16 @@
   background:radial-gradient(900px 420px at 50% -120px,rgba(123,127,255,.22),transparent 70%),#08090a;
 }
 #stage[data-style="linear-saas"] .topbar{border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(8,9,10,.8);backdrop-filter:blur(10px);z-index:5;padding:10px 0}
+@media (max-width: 900px) {
+  #stage[data-style="linear-saas"] .app:has(#view-exemplos.is-active) .topbar {
+    position: static;
+  }
+}
 #stage[data-style="linear-saas"] .brand{font-weight:600;font-size:1rem}
 #stage[data-style="linear-saas"] .brand-mark{background:conic-gradient(from 200deg,#7b7fff,#b69cff,#7b7fff);border-radius:6px}
-#stage[data-style="linear-saas"] .nav a{color:var(--muted);font-size:.9rem;font-weight:500;transition:background .12s,color .12s}
-#stage[data-style="linear-saas"] .nav a:hover{background:rgba(255,255,255,.05);color:var(--fg)}
-#stage[data-style="linear-saas"] .nav a.is-active{background:rgba(255,255,255,.08);color:var(--fg)}
+#stage[data-style="linear-saas"] .nav :is(a, button.nav-tab){color:var(--muted);font-size:.9rem;font-weight:500;transition:background .12s,color .12s}
+#stage[data-style="linear-saas"] .nav :is(a, button.nav-tab):hover{background:rgba(255,255,255,.05);color:var(--fg)}
+#stage[data-style="linear-saas"] .nav :is(a, button.nav-tab).is-active{background:rgba(255,255,255,.08);color:var(--fg)}
 #stage[data-style="linear-saas"] .hero{text-align:center;padding:88px 0 56px}
 #stage[data-style="linear-saas"] .eyebrow{display:inline-block;border:1px solid var(--border);border-radius:99px;padding:3px 12px;text-transform:none;letter-spacing:0;font-size:.82rem;background:rgba(255,255,255,.03)}
 #stage[data-style="linear-saas"] .display{margin-inline:auto;max-width:18ch;font-weight:600;letter-spacing:-.04em;line-height:1.02;background:linear-gradient(180deg,#fff,#a3a7b3);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -33,7 +37,7 @@
 #stage[data-style="linear-saas"] .feature a{color:#a9acff;text-decoration:none}
 #stage[data-style="linear-saas"] .badge{border-radius:4px;font-family:var(--font-mono);font-size:.7rem;background:rgba(255,255,255,.04)}
 #stage[data-style="linear-saas"] .bars i{background:linear-gradient(180deg,#7b7fff,rgba(123,127,255,.25));border-radius:3px 3px 0 0}
-#stage[data-style="linear-saas"] input[type=text],#stage[data-style="linear-saas"] input[type=email],#stage[data-style="linear-saas"] select,#stage[data-style="linear-saas"] textarea{background:#0c0d0f;border-color:rgba(255,255,255,.12);font-size:.9rem}
+#stage[data-style="linear-saas"] input[type=text],#stage[data-style="linear-saas"] input:is([type=email], [type=password]),#stage[data-style="linear-saas"] select,#stage[data-style="linear-saas"] textarea{background:#0c0d0f;border-color:rgba(255,255,255,.12);font-size:.9rem}
 #stage[data-style="linear-saas"] input:focus-visible,#stage[data-style="linear-saas"] select:focus-visible,#stage[data-style="linear-saas"] textarea:focus-visible{outline:0;border-color:#7b7fff;box-shadow:0 0 0 3px rgba(123,127,255,.3)}
 #stage[data-style="linear-saas"] input[type=checkbox],#stage[data-style="linear-saas"] input[type=range]{accent-color:#7b7fff}
 #stage[data-style="linear-saas"] .switch{background:#2a2c31}

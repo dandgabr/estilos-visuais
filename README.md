@@ -16,6 +16,7 @@ Abra [a galeria local](http://localhost:8000/). O comando `npm start` também se
 
 - O catálogo aceita busca por nome, slug e categoria traduzida. No celular, abra **Estilos** para pesquisar ou filtrar.
 - **Anterior** e **Próximo** percorrem os resultados. Dentro do palco, selecione **Painel**, **Projetos**, **Equipe** ou **Relatórios**. As setas do teclado navegam entre essas abas.
+- **Exemplos** reúne diálogos, login simulado, leitura editorial e estados da interface. Ao trocar de tema ou aparência, o palco conserva o exemplo e seus dados de demonstração. [Abra a leitura no estilo Editorial](http://localhost:8000/#editorial-archive-luxury/exemplos/documento).
 - Selecione uma aparência ou abra **Comparar** para ver as duas na mesma aba. Use **Abrir no palco** para interagir com uma delas em tamanho integral.
 - **Pausar efeitos** guarda sua preferência. Com movimento reduzido no sistema, o palco usa as versões estáticas. Os tours ficam em **Ajuda**.
 - Compartilhe um link como [Nordic · Projetos](http://localhost:8000/#nordic/projetos). O ícone ao lado do título abre a skill canônica do tema na revisão de referência.
@@ -38,7 +39,7 @@ python3 tools/audit_studio.py --report /tmp/estilos-estrutura.json --screenshots
 python3 tools/audit_studio_effects.py --report /tmp/estilos-efeitos.json
 ```
 
-Use `--shard INDEX COUNT` para dividir as auditorias ou `--slugs` para verificar temas específicos. A auditoria estrutural cobre as quatro abas em quatro viewports. A auditoria de efeitos registra quadros compostos e a estabilidade com movimento reduzido. As revisões visuais e os checks do release são vinculados à revisão descrita em [release.json](release.json).
+Use `--shard INDEX COUNT` para dividir as auditorias ou `--slugs` para verificar temas específicos. A auditoria estrutural cobre as quatro abas originais e os quatro exemplos em quatro larguras. A auditoria de efeitos registra quadros compostos e a estabilidade com movimento reduzido. As revisões visuais e os checks do release são vinculados à revisão descrita em [release.json](release.json).
 
 ## Licença
 

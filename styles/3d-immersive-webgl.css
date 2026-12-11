@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
 #stage[data-style="3d-immersive-webgl"] {
   --bg: #07070f; --surface: rgba(18,18,36,.55); --surface-2: rgba(40,36,80,.5); --fg: #f1f0ff; --muted: #b3b0d6;
   --accent: #7c5cff; --accent-fg: #0a0618; --border: rgba(160,150,255,.28); --ok: #5cf0a8; --warn: #ffc65c; --danger: #ff7a8c;
@@ -19,9 +18,9 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
 #stage[data-style="3d-immersive-webgl"] .topbar { position: sticky; top: 10px; z-index: 5; margin-top: 10px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 99px; background: rgba(12,10,28,.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 #stage[data-style="3d-immersive-webgl"] .brand-mark { border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, #7c5cff 40%, #2a0f9e); box-shadow: 0 0 18px rgba(124,92,255,.9); }
-#stage[data-style="3d-immersive-webgl"] .nav a { border-radius: 99px; color: var(--muted); transition: color .2s, background .2s; }
-#stage[data-style="3d-immersive-webgl"] .nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
-#stage[data-style="3d-immersive-webgl"] .nav a.is-active { background: linear-gradient(135deg,#a592ff,#6fe3ff); color: #0a0618; font-weight: 700; }
+#stage[data-style="3d-immersive-webgl"] .nav :is(a, .nav-tab) { border-radius: 99px; color: var(--muted); transition: color .2s, background .2s; }
+#stage[data-style="3d-immersive-webgl"] .nav :is(a, .nav-tab):hover { color: #fff; background: rgba(255,255,255,.08); }
+#stage[data-style="3d-immersive-webgl"] .nav :is(a, .nav-tab).is-active { background: linear-gradient(135deg,#a592ff,#6fe3ff); color: #0a0618; font-weight: 700; }
 #stage[data-style="3d-immersive-webgl"] .hero { padding: 110px 0 80px; }
 #stage[data-style="3d-immersive-webgl"] .eyebrow { font-family: var(--font-mono); color: #8ff0ff; letter-spacing: .2em; }
 #stage[data-style="3d-immersive-webgl"] .display { font-weight: 700; letter-spacing: -.04em; max-width: 13ch; color: #f4f1ff; text-shadow: 0 0 40px rgba(124,92,255,.55), 0 2px 0 rgba(124,92,255,.35); }

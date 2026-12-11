@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@600;800&family=Share+Tech+Mono&display=swap');
 #stage[data-style="cyberpunk"] {
   --bg:#07060f; --surface:#12101f; --surface-2:#1a1033; --fg:#e9e6ff; --muted:#b4aedb;
   --accent:#ff2a8a; --accent-fg:#07060f; --border:#3b2a6b; --ok:#3dffb0; --warn:#f5e642; --danger:#ff6b8b;
@@ -18,9 +17,9 @@
 #stage[data-style="cyberpunk"] .topbar{border-bottom:1px solid var(--cy);box-shadow:0 8px 20px -14px var(--cy)}
 #stage[data-style="cyberpunk"] .brand{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.12em;color:var(--cy);text-shadow:0 0 10px var(--cy)}
 #stage[data-style="cyberpunk"] .brand-mark{background:linear-gradient(135deg,var(--accent),var(--cy));clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);box-shadow:0 0 12px var(--accent)}
-#stage[data-style="cyberpunk"] .nav a{font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:.9rem;color:var(--fg);clip-path:var(--ch);border:0}
-#stage[data-style="cyberpunk"] .nav a:hover{color:var(--cy);text-shadow:0 0 8px var(--cy)}
-#stage[data-style="cyberpunk"] .nav a.is-active{background:var(--accent);color:var(--accent-fg);text-shadow:none}
+#stage[data-style="cyberpunk"] .nav :is(a, .nav-tab){font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:.9rem;color:var(--fg);clip-path:var(--ch);border:0}
+#stage[data-style="cyberpunk"] .nav :is(a, .nav-tab):hover{color:var(--cy);text-shadow:0 0 8px var(--cy)}
+#stage[data-style="cyberpunk"] .nav :is(a, .nav-tab).is-active{background:var(--accent);color:var(--accent-fg);text-shadow:none}
 #stage[data-style="cyberpunk"] .eyebrow{font-family:var(--font-mono);color:var(--cy);letter-spacing:.25em}
 #stage[data-style="cyberpunk"] .eyebrow::before{content:"// "}
 #stage[data-style="cyberpunk"] .display{font-weight:800;text-transform:uppercase;line-height:1.02;color:#fff;max-width:14ch;

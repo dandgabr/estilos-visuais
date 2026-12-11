@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
 #stage[data-style="ai-native-generative-ui"] {
   --bg: #fbfaff; --surface: #ffffff; --surface-2: #f1eefc; --fg: #17152b; --muted: #5d5a78;
   --accent: #6d4aff; --accent-fg: #fff; --border: #e0dcf3; --ok: #0f7a4a; --warn: #8f5600; --danger: #bd2630;
@@ -11,9 +10,9 @@
 #stage[data-style="ai-native-generative-ui"] .brand-mark { border-radius: 50%; background: var(--ai-grad); position: relative; }
 #stage[data-style="ai-native-generative-ui"] .brand-mark::after { content: "✦"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: .8em; line-height: 1; }
 #stage[data-style="ai-native-generative-ui"] .topbar { border-bottom: 1px solid var(--border); margin-bottom: 0; }
-#stage[data-style="ai-native-generative-ui"] .nav a { font-size: .92rem; border-radius: 99px; color: var(--muted); }
-#stage[data-style="ai-native-generative-ui"] .nav a:hover { background: var(--surface-2); color: var(--fg); }
-#stage[data-style="ai-native-generative-ui"] .nav a.is-active { background: var(--surface-2); color: var(--accent); font-weight: 600; box-shadow: inset 0 0 0 1px var(--border); }
+#stage[data-style="ai-native-generative-ui"] .nav :is(a, .nav-tab) { font-size: .92rem; border-radius: 99px; color: var(--muted); }
+#stage[data-style="ai-native-generative-ui"] .nav :is(a, .nav-tab):hover { background: var(--surface-2); color: var(--fg); }
+#stage[data-style="ai-native-generative-ui"] .nav :is(a, .nav-tab).is-active { background: var(--surface-2); color: var(--accent); font-weight: 600; box-shadow: inset 0 0 0 1px var(--border); }
 #stage[data-style="ai-native-generative-ui"] .hero { text-align: center; padding: 72px 0 40px; }
 #stage[data-style="ai-native-generative-ui"] .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .04em; text-transform: none; color: var(--accent); background: #fff; border: 1px solid var(--border); padding: 4px 12px; border-radius: 99px; }
 #stage[data-style="ai-native-generative-ui"] .eyebrow::before { content: "✦"; background: var(--ai-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -59,6 +58,10 @@
 #stage[data-style="ai-native-generative-ui"] .fx-gen-status.done span::before { animation: none; background: var(--ok); }
 @keyframes gen-pulse { 50% { transform: scale(1.7); opacity: .4; } }
 #stage[data-style="ai-native-generative-ui"] .fx-gen-caret::after { content: ""; display: inline-block; width: .1em; height: .9em; margin-left: 3px; vertical-align: -.08em; background: var(--accent); animation: gen-blink 1s steps(1) infinite; }
+#stage[data-style="ai-native-generative-ui"] .fx-gen-heading-flow { display: inline-grid; max-inline-size: 100%; }
+#stage[data-style="ai-native-generative-ui"] .fx-gen-heading-flow > span { grid-area: 1 / 1; min-inline-size: 0; }
+#stage[data-style="ai-native-generative-ui"] .fx-gen-heading-reservation { visibility: hidden; }
+#stage[data-style="ai-native-generative-ui"] .fx-gen-heading-output { overflow-wrap: anywhere; }
 @keyframes gen-blink { 50% { opacity: 0; } }
 #stage[data-style="ai-native-generative-ui"] .fx-gen-pending { position: relative; }
 #stage[data-style="ai-native-generative-ui"] .fx-gen-pending > * { visibility: hidden; }

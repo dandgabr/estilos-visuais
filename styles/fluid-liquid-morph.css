@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 #stage[data-style="fluid-liquid-morph"] {
   --bg: #0c0818; --surface: rgba(255, 255, 255, 0.08); --surface-2: rgba(255, 94, 126, 0.14); --fg: #f0e6ff; --muted: #a393bf;
   --accent: #ff5e7e; --accent-fg: #ffffff; --border: rgba(255, 94, 126, 0.35);

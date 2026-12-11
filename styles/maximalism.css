@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@400;500;600;700&family=Rubik+Mono+One&family=DM+Mono:wght@400;500&display=swap');
 #stage[data-style="maximalism"] {
   --bg:#2a0a6e; --surface:#fff7d6; --surface-2:#ffd6f0; --fg:#1a0538; --muted:#4a2a7a; --accent:#ff2e93; --accent-fg:#fff; --border:#1a0538;
   --ok:#006b3a; --warn:#7a4200; --danger:#b00020; --radius:22px; --radius-sm:12px; --shadow:6px 6px 0 #1a0538, 12px 12px 0 #00e0c6;
@@ -17,9 +16,32 @@
 #stage[data-style="maximalism"] .topbar{ background:#ffd400; border:4px solid #1a0538; border-radius:999px; padding:8px 20px; margin-top:16px; box-shadow:5px 5px 0 #1a0538; color:#1a0538; }
 #stage[data-style="maximalism"] .brand{ font-family:'Bagel Fat One',sans-serif; font-size:1.4rem; }
 #stage[data-style="maximalism"] .brand-mark{ background:conic-gradient(#ff2e93,#ffd400,#00e0c6,#6a1bd1,#ff2e93); border-radius:50%; border:3px solid #1a0538; animation:max-spin 8s linear infinite; }
-#stage[data-style="maximalism"] .nav a{ font-weight:600; border-radius:999px; transition:transform .25s cubic-bezier(.34,1.56,.64,1), background .2s; }
-#stage[data-style="maximalism"] .nav a:hover{ transform:rotate(-4deg) scale(1.1); background:#00e0c6; }
-#stage[data-style="maximalism"] .nav a.is-active{ background:#d6006f; color:#fff; border:2px solid #1a0538; }
+#stage[data-style="maximalism"] .nav :is(a, button.nav-tab){ font-weight:600; border-radius:999px; transition:transform .25s cubic-bezier(.34,1.56,.64,1), background .2s; }
+#stage[data-style="maximalism"] .nav :is(a, button.nav-tab):hover{ background:#00e0c6; color:#1a0538; }
+@media (hover: hover) and (pointer: fine) {
+  #stage[data-style="maximalism"][data-motion-active="true"] .nav :is(a, button.nav-tab):hover{ transform:rotate(-4deg) scale(1.06); }
+}
+#stage[data-style="maximalism"] .nav :is(a, button.nav-tab).is-active{ background:#d6006f; color:#fff; border:2px solid #1a0538; }
+#stage[data-style="maximalism"]:not([data-variant="alternate"]) .example-controls {
+  padding: .85rem 1rem;
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+#stage[data-style="maximalism"]:not([data-variant="alternate"]) .example-scene > h1 {
+  inline-size: fit-content;
+  padding: .25em .55em;
+  border: 3px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #ffd400;
+  color: var(--fg);
+}
+#stage[data-style="maximalism"]:not([data-variant="alternate"]) .example-scene > .example-status:not(:empty) {
+  inline-size: fit-content;
+  padding: .4em .75em;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
 #stage[data-style="maximalism"] .hero{ margin-top:28px; padding:44px 36px; background:#fff7d6; border:5px solid #1a0538; border-radius:36px; box-shadow:10px 10px 0 #00e0c6,20px 20px 0 #1a0538; position:relative; overflow:hidden; color:#1a0538;
   background-image:radial-gradient(#ff2e93 2px,transparent 2.5px); background-size:16px 16px; }
 #stage[data-style="maximalism"] .hero > *{ position:relative; z-index:1; }
@@ -57,7 +79,7 @@
 #stage[data-style="maximalism"] .bars i:nth-child(4n+2){ background:#00e0c6; } #stage[data-style="maximalism"] .bars i:nth-child(4n+3){ background:#6a1bd1; } #stage[data-style="maximalism"] .bars i:nth-child(4n){ background:#ff9a3d; }
 #stage[data-style="maximalism"] .panel{ background:#fff7d6; }
 #stage[data-style="maximalism"] .panel h2{ font-family:'Bagel Fat One',sans-serif; font-weight:400; font-size:1.8rem; color:#6a1bd1; }
-#stage[data-style="maximalism"] input[type=text],#stage[data-style="maximalism"] input[type=email],#stage[data-style="maximalism"] select,#stage[data-style="maximalism"] textarea{ border:3px solid #1a0538; border-radius:14px; background:#fff; color:#1a0538; box-shadow:3px 3px 0 #ff2e93; }
+#stage[data-style="maximalism"] input[type=text],#stage[data-style="maximalism"] input:is([type=email], [type=password]),#stage[data-style="maximalism"] select,#stage[data-style="maximalism"] textarea{ border:3px solid #1a0538; border-radius:14px; background:#fff; color:#1a0538; box-shadow:3px 3px 0 #ff2e93; }
 #stage[data-style="maximalism"] input[type=checkbox],#stage[data-style="maximalism"] input[type=range]{ accent-color:#ff2e93; }
 #stage[data-style="maximalism"] .switch{ background:#b9aed6; border:3px solid #1a0538; height:28px; width:52px; }
 #stage[data-style="maximalism"] .switch::after{ background:#fff; border:2px solid #1a0538; top:2px; left:2px; transition:transform .3s cubic-bezier(.34,1.56,.64,1); }

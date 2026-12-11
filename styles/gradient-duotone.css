@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap');
 #stage[data-style="gradient-duotone"]{
   --bg:#1a0b3d;--surface:rgba(255,255,255,.06);--surface-2:rgba(255,255,255,.1);--fg:#fff;--muted:#e6d8ff;--accent:#ff4d8d;--accent-fg:#1a0b3d;--border:rgba(255,255,255,.22);
   --ok:#8affc0;--warn:#ffd36e;--danger:#ffb0b0;--radius:12px;--radius-sm:8px;--shadow:none;
@@ -7,9 +6,9 @@
   background:linear-gradient(160deg,#2a0d63 0%,#1a0b3d 50%,#3a0a4a 100%);
 }
 #stage[data-style="gradient-duotone"] .brand-mark{background:var(--duo);border-radius:50% 0 50% 0}
-#stage[data-style="gradient-duotone"] .nav a{font-weight:500;transition:background .2s}
-#stage[data-style="gradient-duotone"] .nav a:hover{background:rgba(255,255,255,.12)}
-#stage[data-style="gradient-duotone"] .nav a.is-active{background:var(--duo);color:#fff}
+#stage[data-style="gradient-duotone"] .nav :is(a, button.nav-tab){font-weight:500;transition:background .2s}
+#stage[data-style="gradient-duotone"] .nav :is(a, button.nav-tab):hover{background:rgba(255,255,255,.12)}
+#stage[data-style="gradient-duotone"] .nav :is(a, button.nav-tab).is-active{background:var(--duo);color:#fff}
 #stage[data-style="gradient-duotone"] .hero{position:relative}
 #stage[data-style="gradient-duotone"] .hero::before{content:"";position:absolute;right:0;top:20px;width:min(42%,300px);aspect-ratio:1;border-radius:50%;background:var(--duo);opacity:.9;filter:saturate(1.2);z-index:-1}
 #stage[data-style="gradient-duotone"] .display{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:-.03em;text-transform:uppercase;line-height:.95}
@@ -36,7 +35,7 @@
 #stage[data-style="gradient-duotone"] .badge.ok{color:#8affc0}#stage[data-style="gradient-duotone"] .badge.warn{color:#ffd36e}#stage[data-style="gradient-duotone"] .badge.danger{color:#ffb0b0}
 #stage[data-style="gradient-duotone"] .feature a{color:#ffb3d1;font-weight:700}
 #stage[data-style="gradient-duotone"] .bars i{background:var(--duo);border-radius:4px 4px 0 0}
-#stage[data-style="gradient-duotone"] input[type=text],#stage[data-style="gradient-duotone"] input[type=email],#stage[data-style="gradient-duotone"] select,#stage[data-style="gradient-duotone"] textarea{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3);color:#fff}
+#stage[data-style="gradient-duotone"] input[type=text],#stage[data-style="gradient-duotone"] input:is([type=email], [type=password]),#stage[data-style="gradient-duotone"] select,#stage[data-style="gradient-duotone"] textarea{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3);color:#fff}
 #stage[data-style="gradient-duotone"] ::placeholder{color:#d2c2f0}
 #stage[data-style="gradient-duotone"] option{background:#2a0d63}
 #stage[data-style="gradient-duotone"] input[type=checkbox],#stage[data-style="gradient-duotone"] input[type=range]{accent-color:#ff4d8d}

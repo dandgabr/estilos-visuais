@@ -14,6 +14,8 @@ from test_studio import gallery_server, ROOT
 
 VIEWPORTS = ((320, 720), (375, 800), (768, 900), (1280, 900))
 VIEWS = ("painel", "projetos", "equipe", "relatorios")
+EXAMPLES = ("dialogos", "login", "documento", "estados")
+SCENES = (*VIEWS, *(f"exemplos/{example}" for example in EXAMPLES))
 APPEARANCES = ("default", "alternate")
 
 
@@ -36,7 +38,8 @@ PROBE = """() => {
   const contents = active.getBoundingClientRect();
   const selected = stage.querySelector('[aria-selected=true]');
   const primary = selected.getBoundingClientRect();
-  const heading = active.querySelector('h1, h2');
+  const example = active.querySelector('[data-example]:not([hidden])');
+  const heading = (example ?? active).querySelector('h1, h2');
   const text = document.createRange();
   if (heading) text.selectNodeContents(heading);
   const headingOwner = (heading?.closest('.hero, .view-header') ?? active).getBoundingClientRect();
@@ -47,7 +50,7 @@ PROBE = """() => {
   const y = (primary.top + primary.bottom) / 2;
   const target = document.elementFromPoint(x, y);
   return {
-    route: location.hash.slice(1), view: active.id.replace('view-', ''),
+    route: location.hash.slice(1), view: example ? `exemplos/${example.dataset.example}` : active.id.replace('view-', ''),
     appearance: stage.dataset.variant || 'default',
     slug: stage.dataset.style,
     overflows: document.documentElement.scrollWidth > innerWidth
@@ -57,6 +60,8 @@ PROBE = """() => {
     visibleTab: primary.width > 0 && primary.height > 0,
     hittableTab: selected.contains(target),
     clippedHeading,
+    exampleOverflow: !!example && example.scrollWidth > example.clientWidth + 2,
+    pickerVisible: !example || document.querySelector('#example-picker').getBoundingClientRect().height >= 44,
     background: getComputedStyle(stage).getPropertyValue('--bg').trim(),
   };
 }"""
@@ -76,14 +81,28 @@ def matrix(browser, origin, slugs, locale, output):
             page.evaluate("slug => { location.hash = slug; }", slug)
             page.locator(f'#stage[data-style="{slug}"]').wait_for()
             for appearance in APPEARANCES:
-                page.locator(f'#appearance-options [value="{appearance}"]').check()
+                page.locator(f'#appearance-options [value="{appearance}"]').evaluate("control => control.click()")
                 page.wait_for_function("a => (document.querySelector('#stage').dataset.variant || 'default') === a", arg=appearance)
-                for view in VIEWS:
-                    page.locator(f'#tab-{view}').evaluate("tab => tab.click()")
-                    page.locator(f'#view-{view}:not([hidden])').wait_for()
+                page.evaluate("document.fonts.ready")
+                screenshot_hash = None
+                if output and width in (320, 1280):
+                    page.locator("#tab-painel").evaluate("tab => tab.click()")
                     page.locator("#stage").evaluate("e => e.scrollTo({top:0, left:0, behavior:'instant'})")
-                    page.evaluate("document.fonts.ready")
-                    result = page.evaluate(PROBE)
+                    shot = output / f"{slug}-{appearance}-{width}.png"
+                    page.screenshot(path=shot, animations="disabled")
+                    screenshot_hash = sha256(shot.read_bytes()).hexdigest()
+                results = page.evaluate("""scenes => scenes.map(scene => {
+                  const [tab, example] = scene.split('/');
+                  document.getElementById('tab-' + tab).click();
+                  if (example) {
+                    const picker = document.getElementById('example-picker');
+                    picker.value = example;
+                    picker.dispatchEvent(new Event('change', { bubbles:true }));
+                  }
+                  document.getElementById('stage').scrollTo({top:0, left:0, behavior:'instant'});
+                  return (""" + PROBE + """)();
+                })""", SCENES)
+                for view, result in zip(SCENES, results, strict=True):
                     problems = []
                     if (result["slug"], result["appearance"], result["view"]) != (slug, appearance, view):
                         problems.append("committed state")
@@ -91,19 +110,19 @@ def matrix(browser, origin, slugs, locale, output):
                         problems.append("route")
                     if result["overflows"] or result["tabs"] != 1 or not result["hidden"] or not result["visibleTab"] or not result["hittableTab"] or result["clippedHeading"]:
                         problems.append("geometry or semantics")
+                    if result["exampleOverflow"] or not result["pickerVisible"]:
+                        problems.append("example geometry")
                     if not result["background"] or errors:
                         problems.append("stylesheet or runtime")
                     row = {"slug": slug, "appearance": appearance, "view": view, "viewport": [width, height], "problems": problems, "probe": result, "pageErrors": errors[:]}
                     rows.append(row)
                     errors.clear()
-                    if output and width in (320, 1280) and view == "painel":
-                        shot = output / f"{slug}-{appearance}-{width}.png"
-                        page.screenshot(path=shot, animations="disabled")
-                        row["screenshotSha256"] = sha256(shot.read_bytes()).hexdigest()
-            page.locator('#appearance-options [value="default"]').check()
+                    if screenshot_hash and view == "painel":
+                        row["screenshotSha256"] = screenshot_hash
+            page.locator('#appearance-options [value="default"]').evaluate("control => control.click()")
             page.wait_for_function("!document.querySelector('#stage').dataset.variant")
         context.close()
-    validate_cases(rows, {(slug, appearance, view, viewport) for slug in slugs for appearance in APPEARANCES for view in VIEWS for viewport in VIEWPORTS})
+    validate_cases(rows, {(slug, appearance, view, viewport) for slug in slugs for appearance in APPEARANCES for view in SCENES for viewport in VIEWPORTS})
     return rows
 
 

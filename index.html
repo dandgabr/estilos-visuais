@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estilos Visuais Coacus</title>
-<link rel="stylesheet" href="shell.css?v=studio-20261128">
-<link rel="stylesheet" href="styles/base.css?v=studio-20261128">
-<link rel="stylesheet" href="vendor/driver.css?v=studio-20261128">
+<link rel="stylesheet" href="shell.css?v=studio-examples">
+<link rel="stylesheet" href="styles/base.css?v=studio-examples">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232d5bff'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -79,6 +78,13 @@
       <span id="studio-message" role="status"></span>
       <button id="studio-retry" class="shell-btn" type="button" data-i18n="studio.retry" hidden>Tentar novamente</button>
     </div>
+    <aside id="style-tip" aria-labelledby="style-tip-title" hidden>
+      <div aria-live="polite">
+        <h2 id="style-tip-title"></h2>
+        <p id="style-tip-description"></p>
+      </div>
+      <button id="style-tip-close" class="dialog-close" type="button" data-i18n-attr="aria-label:studio.close">×</button>
+    </aside>
 
     <!-- Mockup único, reutilizado por todos os estilos. #stage é o contêiner de rolagem. -->
     <div id="stage" data-style="">
@@ -91,8 +97,9 @@
             <button class="nav-tab" role="tab" id="tab-projetos" aria-selected="false" aria-controls="view-projetos" data-view="projetos" tabindex="-1" data-i18n="mockup.projects" type="button">Projetos</button>
             <button class="nav-tab" role="tab" id="tab-equipe" aria-selected="false" aria-controls="view-equipe" data-view="equipe" tabindex="-1" data-i18n="mockup.team" type="button">Equipe</button>
             <button class="nav-tab" role="tab" id="tab-relatorios" aria-selected="false" aria-controls="view-relatorios" data-view="relatorios" tabindex="-1" data-i18n="mockup.reports" type="button">Relatórios</button>
+            <button class="nav-tab" role="tab" id="tab-exemplos" aria-selected="false" aria-controls="view-exemplos" data-view="exemplos" tabindex="-1" data-i18n="examples.tab" type="button">Exemplos</button>
           </nav>
-          <button class="btn btn-ghost" type="button">Entrar</button>
+          <button id="mock-login" class="btn btn-ghost" type="button">Entrar</button>
         </header>
 
         <main id="main-content">
@@ -465,6 +472,7 @@
               </div>
             </div>
           </div>
+          <div class="view-pane" id="view-exemplos" role="tabpanel" aria-labelledby="tab-exemplos" hidden></div>
         </main>
 
         <footer class="footer" data-label-mode="-- NORMAL --" data-label-footer="Melhor visualizado em qualquer navegador · 88×31" data-label-last-modified="Última alteração: 2026-10-05 · palavras-chave: brutalismo, html, cru">© 2026 Coacus Studio · Demonstração de estilos visuais, acessibilidade e física de materiais.</footer>
@@ -493,7 +501,7 @@
   </div>
   <p class="dialog-desc">Escolha uma ação ou personalize a exibição de dicas:</p>
   <div class="dialog-actions">
-    <button type="button" id="start-style-tour-btn" class="shell-btn shell-btn-primary">✨ Explicar Estilo Atual</button>
+    <button type="button" id="start-style-tour-btn" class="shell-btn shell-btn-primary" disabled>✨ Explicar Estilo Atual</button>
     <button type="button" id="start-welcome-tour-btn" class="shell-btn">🏛️ Tour Completo da Ferramenta</button>
   </div>
   <div class="dialog-opt">
@@ -508,7 +516,111 @@
   </div>
 </dialog>
 
-<script src="vendor/driver.js?v=studio-20261128"></script>
-<script type="module" src="app.js?v=studio-20261128"></script>
+<dialog id="guide-dialog" class="shell-dialog" aria-labelledby="guide-title" aria-describedby="guide-description">
+  <div class="dialog-head">
+    <h2 id="guide-title"></h2>
+    <button id="guide-close" class="dialog-close" type="button" data-i18n-attr="aria-label:studio.close">×</button>
+  </div>
+  <p id="guide-description" class="dialog-desc"></p>
+  <div class="dialog-foot">
+    <button id="guide-prev" class="shell-btn" type="button"></button>
+    <button id="guide-next" class="shell-btn shell-btn-primary" type="button"></button>
+  </div>
+</dialog>
+<template id="examples-template">
+  <div class="example-layout">
+    <div class="example-controls">
+      <label for="example-picker"><span data-i18n="examples.picker"></span>
+        <select id="example-picker">
+          <option value="dialogos" data-i18n="examples.dialogs"></option>
+          <option value="login" data-i18n="examples.login"></option>
+          <option value="documento" data-i18n="examples.document"></option>
+          <option value="estados" data-i18n="examples.states"></option>
+        </select>
+      </label>
+      <button id="example-reset" class="btn btn-ghost" type="button" data-i18n="examples.reset"></button>
+    </div>
+    <section class="example-scene" data-example="dialogos" aria-labelledby="example-dialog-heading" hidden>
+      <h1 id="example-dialog-heading" data-i18n="examples.dialogs"></h1>
+      <div class="example-actions">
+        <button id="example-open-publish" class="btn btn-primary" type="button" data-dialog-kind="publish" data-i18n="examples.publish"></button>
+        <button id="example-open-delete" class="btn btn-secondary" type="button" data-dialog-kind="delete" data-i18n="examples.delete"></button>
+        <button id="example-open-edit" class="btn btn-ghost" type="button" data-dialog-kind="edit" data-i18n="examples.edit"></button>
+      </div>
+      <article class="example-dialog-static example-window" aria-labelledby="example-preview-title">
+        <p class="example-kicker" data-i18n="examples.dialogPreview"></p>
+        <h2 id="example-preview-title" class="example-window-title"></h2>
+        <p class="example-dialog-copy"></p>
+        <label class="example-preview-field" hidden><span data-i18n="examples.projectName"></span><span class="example-preview-value"></span></label>
+        <div class="example-actions">
+          <span class="btn btn-ghost example-static-button" data-i18n="examples.cancel"></span>
+          <span class="btn btn-primary example-static-button example-confirm-label"></span>
+        </div>
+      </article>
+      <p id="example-dialog-status" class="example-status" role="status"></p>
+      <dialog id="example-dialog" class="example-window" aria-labelledby="example-live-title" aria-describedby="example-live-copy">
+        <h2 id="example-live-title" class="example-window-title"></h2>
+        <p id="example-live-copy" class="example-dialog-copy"></p>
+        <form id="example-dialog-form" method="dialog">
+          <label for="example-project-name" class="example-live-field" hidden><span data-i18n="examples.projectName"></span>
+            <input type="text" id="example-project-name" maxlength="80">
+          </label>
+          <div class="actions">
+            <button id="example-dialog-cancel" class="btn btn-ghost" type="button" autofocus data-i18n="examples.cancel"></button>
+            <button id="example-dialog-confirm" class="btn btn-primary example-confirm-label" type="submit"></button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+    <section class="example-scene" data-example="login" aria-labelledby="example-login-heading" hidden>
+      <div class="example-login example-window">
+        <h1 id="example-login-heading" class="example-window-title" data-i18n="examples.login"></h1>
+        <p data-i18n="examples.loginIntro"></p>
+        <form id="example-login-form" autocomplete="off" novalidate>
+          <label for="example-email"><span data-i18n="examples.email"></span><input id="example-email" type="email" autocomplete="off" value="visitante@example.com" required></label>
+          <label for="example-password"><span data-i18n="examples.password"></span><input id="example-password" type="password" autocomplete="off" value="coacus-demo" minlength="6" required></label>
+          <label class="example-check"><input type="checkbox" id="example-reveal"><span data-i18n="examples.showPassword"></span></label>
+          <p id="example-login-status" class="example-status" role="status"></p>
+          <button id="example-login-submit" class="btn btn-primary" type="submit" data-i18n="examples.simulate"></button>
+        </form>
+      </div>
+    </section>
+    <article class="example-scene example-reader" data-example="documento" aria-labelledby="example-reader-title" hidden>
+      <header data-reader-section>
+        <p class="example-kicker" data-i18n="examples.document"></p>
+        <h1 id="example-reader-title" data-i18n="examples.readerTitle"></h1>
+        <p class="example-reader-lead" data-i18n="examples.readerIntro"></p>
+      </header>
+      <section data-reader-section>
+        <h2 data-i18n="examples.readerSection"></h2>
+        <p data-i18n="examples.readerBody"></p>
+        <blockquote data-i18n="examples.readerQuote"></blockquote>
+        <ul><li data-i18n="examples.readerFirst"></li><li data-i18n="examples.readerSecond"></li></ul>
+      </section>
+      <section data-reader-section>
+        <h2 data-i18n="examples.readerTable"></h2>
+        <table>
+          <thead><tr><th scope="col" data-i18n="examples.readerSection"></th><th scope="col" data-i18n="examples.readerTableDate"></th></tr></thead>
+          <tbody><tr><th scope="row" data-i18n="examples.readerFirst"></th><td>2025</td></tr><tr><th scope="row" data-i18n="examples.readerSecond"></th><td>2026</td></tr></tbody>
+        </table>
+      </section>
+    </article>
+    <section class="example-scene" data-example="estados" aria-labelledby="example-state-heading" hidden>
+      <h1 id="example-state-heading" data-i18n="examples.states"></h1>
+      <div class="example-actions">
+        <button id="example-show-loading" class="btn btn-secondary" type="button" data-example-state="loading" data-i18n="examples.loading"></button>
+        <button id="example-show-empty" class="btn btn-secondary" type="button" data-example-state="empty" data-i18n="examples.empty"></button>
+        <button id="example-show-error" class="btn btn-secondary" type="button" data-example-state="error" data-i18n="examples.error"></button>
+        <button id="example-show-success" class="btn btn-secondary" type="button" data-example-state="success" data-i18n="examples.success"></button>
+      </div>
+      <div class="example-state example-window" data-state="empty">
+        <h2 class="example-window-title" data-i18n="examples.results"></h2>
+        <p id="example-state-status" class="example-status" role="status"></p>
+        <button id="example-recover" class="btn btn-primary" type="button" data-i18n="studio.retry"></button>
+      </div>
+    </section>
+  </div>
+</template>
+<script type="module" src="app.js?v=studio-examples"></script>
 </body>
 </html>
