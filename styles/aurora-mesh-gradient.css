@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap');
 #stage[data-style="aurora-mesh-gradient"]{
   --bg:#070b1c;--surface:rgba(255,255,255,.07);--surface-2:rgba(255,255,255,.1);--fg:#f4f6ff;--muted:#bcc3e6;--accent:#8ff0d0;--accent-fg:#06121a;--border:rgba(255,255,255,.16);
   --ok:#8ff0b8;--warn:#ffd88a;--danger:#ffa3a3;--radius:20px;--radius-sm:12px;--shadow:0 10px 40px rgba(0,0,0,.35);
@@ -17,9 +16,9 @@
 }
 #stage[data-style="aurora-mesh-gradient"] .topbar{padding:20px 0}
 #stage[data-style="aurora-mesh-gradient"] .brand-mark{background:conic-gradient(from 0deg,#8ff0d0,#8b7bff,#ff7ac8,#8ff0d0);border-radius:50%;filter:blur(.4px);box-shadow:0 0 18px rgba(143,240,208,.6)}
-#stage[data-style="aurora-mesh-gradient"] .nav a{border-radius:99px;color:var(--muted);transition:background .25s,color .25s}
-#stage[data-style="aurora-mesh-gradient"] .nav a:hover{background:rgba(255,255,255,.1);color:#fff}
-#stage[data-style="aurora-mesh-gradient"] .nav a.is-active{background:rgba(255,255,255,.16);color:#fff}
+#stage[data-style="aurora-mesh-gradient"] .nav :is(a, button.nav-tab){border-radius:99px;color:var(--muted);transition:background .25s,color .25s}
+#stage[data-style="aurora-mesh-gradient"] .nav :is(a, button.nav-tab):hover{background:rgba(255,255,255,.1);color:#fff}
+#stage[data-style="aurora-mesh-gradient"] .nav :is(a, button.nav-tab).is-active{background:rgba(255,255,255,.16);color:#fff}
 #stage[data-style="aurora-mesh-gradient"] .display{font-weight:700;letter-spacing:-.04em;background:linear-gradient(100deg,#fff 10%,#b9fbe6 45%,#c9b8ff 75%,#ffb8e3);-webkit-background-clip:text;background-clip:text;color:transparent}
 #stage[data-style="aurora-mesh-gradient"] .eyebrow{color:#8ff0d0}
 #stage[data-style="aurora-mesh-gradient"] .btn{border-radius:99px;font-weight:600;transition:transform .2s,box-shadow .2s,background .2s}
@@ -35,7 +34,7 @@
 #stage[data-style="aurora-mesh-gradient"] .badge{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
 #stage[data-style="aurora-mesh-gradient"] .feature a{color:#8ff0d0}
 #stage[data-style="aurora-mesh-gradient"] .bars i{background:linear-gradient(180deg,#8ff0d0,#8b7bff 60%,rgba(255,122,200,.5));border-radius:99px 99px 4px 4px}
-#stage[data-style="aurora-mesh-gradient"] input[type=text],#stage[data-style="aurora-mesh-gradient"] input[type=email],#stage[data-style="aurora-mesh-gradient"] select,#stage[data-style="aurora-mesh-gradient"] textarea{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.25);color:#fff}
+#stage[data-style="aurora-mesh-gradient"] input[type=text],#stage[data-style="aurora-mesh-gradient"] input:is([type=email], [type=password]),#stage[data-style="aurora-mesh-gradient"] select,#stage[data-style="aurora-mesh-gradient"] textarea{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.25);color:#fff}
 #stage[data-style="aurora-mesh-gradient"] ::placeholder{color:#a9b0d6}
 #stage[data-style="aurora-mesh-gradient"] option{background:#12163a}
 #stage[data-style="aurora-mesh-gradient"] input[type=checkbox],#stage[data-style="aurora-mesh-gradient"] input[type=range]{accent-color:#8ff0d0}

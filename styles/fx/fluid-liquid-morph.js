@@ -1,4 +1,6 @@
 // Efeito de metaballs interativo em canvas e física de fluidez orgânica
+import { mountStickyLayer } from './sticky-layer.js';
+
 export default function mount(stage) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -6,11 +8,11 @@ export default function mount(stage) {
   const canvas = document.createElement('canvas');
   canvas.className = 'fx-liquid-canvas';
   canvas.setAttribute('aria-hidden', 'true');
-  stage.prepend(canvas);
+  const removeLayer = mountStickyLayer(stage, canvas);
 
   let width = 0, height = 0;
   const ctx = canvas.getContext('2d');
-  if (!ctx) { canvas.remove(); return; }
+  if (!ctx) { removeLayer(); return; }
   let rafId = null;
 
   // Bolhas líquidas orgânicas
@@ -153,6 +155,6 @@ export default function mount(stage) {
     stage.removeEventListener('pointerleave', onPointerLeave);
     stage.removeEventListener('pointerdown', onPointerDown);
     resizeObserver.disconnect();
-    canvas.remove();
+    removeLayer();
   };
 }

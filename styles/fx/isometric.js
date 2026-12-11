@@ -1,14 +1,16 @@
 // Efeito interativo isométrico: cubos flutuantes, grid 3D dinâmico e resposta à inclinação do cursor
+import { mountStickyLayer } from './sticky-layer.js';
+
 export default function mount(stage) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   const canvas = document.createElement('canvas');
   canvas.className = 'fx-iso-canvas';
   canvas.setAttribute('aria-hidden', 'true');
-  stage.prepend(canvas);
+  const removeLayer = mountStickyLayer(stage, canvas);
 
   const ctx = canvas.getContext('2d');
-  if (!ctx) { canvas.remove(); return; }
+  if (!ctx) { removeLayer(); return; }
   let width = 0, height = 0;
   let rafId = null;
 
@@ -144,6 +146,6 @@ export default function mount(stage) {
     if (rafId) cancelAnimationFrame(rafId);
     stage.removeEventListener('pointermove', onPointerMove);
     ro.disconnect();
-    canvas.remove();
+    removeLayer();
   };
 }

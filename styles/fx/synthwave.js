@@ -24,7 +24,6 @@ export default function mount(stage) {
   grid.style.transformOrigin = 'bottom center';
   grid.style.transition = 'opacity 0.6s ease';
 
-  stage.style.position = 'relative';
   stage.insertBefore(grid, stage.firstChild);
 
   let pulse = 0;

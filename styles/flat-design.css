@@ -1,13 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&family=Montserrat:wght@700;800&display=swap');
 #stage[data-style="flat-design"]{
   --bg:#ecf0f1;--surface:#fff;--surface-2:#dfe6e9;--fg:#2c3e50;--muted:#4a5b6b;--accent:#1f78c1;--accent-fg:#fff;--border:transparent;
   --ok:#12643d;--warn:#8a4c00;--danger:#a93226;--radius:4px;--radius-sm:3px;--shadow:none;
   --font-body:'Nunito Sans',sans-serif;--font-display:'Montserrat',sans-serif;--font-mono:ui-monospace,monospace;--gap:16px;--pad:20px;
 }
 #stage[data-style="flat-design"] .brand-mark{background:#e67e22;border-radius:50%}
-#stage[data-style="flat-design"] .nav a{font-weight:700}
-#stage[data-style="flat-design"] .nav a:hover{background:#dfe6e9}
-#stage[data-style="flat-design"] .nav a.is-active{background:#2c3e50}
+#stage[data-style="flat-design"] .nav :is(a, button.nav-tab){font-weight:700}
+#stage[data-style="flat-design"] .nav :is(a, button.nav-tab):hover{background:#dfe6e9}
+#stage[data-style="flat-design"] .nav :is(a, button.nav-tab).is-active{background:#2c3e50}
 #stage[data-style="flat-design"] .display{font-weight:800}
 #stage[data-style="flat-design"] .btn{border:0;border-radius:4px;transition:background .15s}
 #stage[data-style="flat-design"] .btn-primary{background:#1f78c1}
@@ -31,7 +30,7 @@
 #stage[data-style="flat-design"] .bars i{border-radius:2px}
 #stage[data-style="flat-design"] .bars i:nth-child(odd){background:#1f78c1}
 #stage[data-style="flat-design"] .bars i:nth-child(even){background:#157a4a}
-#stage[data-style="flat-design"] input[type=text],#stage[data-style="flat-design"] input[type=email],#stage[data-style="flat-design"] select,#stage[data-style="flat-design"] textarea{border:0;background:#ecf0f1;border-radius:3px}
+#stage[data-style="flat-design"] input[type=text],#stage[data-style="flat-design"] input:is([type=email], [type=password]),#stage[data-style="flat-design"] select,#stage[data-style="flat-design"] textarea{border:0;background:#ecf0f1;border-radius:3px}
 #stage[data-style="flat-design"] input:focus-visible,#stage[data-style="flat-design"] select:focus-visible,#stage[data-style="flat-design"] textarea:focus-visible{outline:3px solid #1f78c1;outline-offset:0}
 #stage[data-style="flat-design"] .panel{background:#fff}
 #stage[data-style="flat-design"] th{background:#2c3e50;color:#fff}

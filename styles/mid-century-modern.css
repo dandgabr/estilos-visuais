@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
 #stage[data-style="mid-century-modern"] {
   --bg:#f4ede0; --surface:#fffaf0; --surface-2:#ebe0cb; --fg:#2b2118; --muted:#5e4b3a; --accent:#2a7f7f; --accent-fg:#fff; --border:#d6c7ab;
   --ok:#1f6b4a; --warn:#8a5200; --danger:#a5402b; --radius:28px 4px 28px 4px; --radius-sm:999px; --shadow:0 6px 0 rgba(107,68,35,.12);
@@ -11,9 +10,9 @@
 #stage[data-style="mid-century-modern"] .topbar { border-bottom:3px solid var(--walnut); }
 #stage[data-style="mid-century-modern"] .brand { color:var(--walnut); text-transform:uppercase; letter-spacing:.08em; }
 #stage[data-style="mid-century-modern"] .brand-mark { border-radius:50%; background:radial-gradient(circle, var(--mustard) 0 28%, transparent 29%), repeating-conic-gradient(var(--orange) 0 12deg, transparent 12deg 30deg); }
-#stage[data-style="mid-century-modern"] .nav a { font-family:var(--font-display); font-weight:600; border-radius:999px; }
-#stage[data-style="mid-century-modern"] .nav a:hover { background:var(--surface-2); }
-#stage[data-style="mid-century-modern"] .nav a.is-active { background:var(--teal); }
+#stage[data-style="mid-century-modern"] .nav :is(a, button.nav-tab) { font-family:var(--font-display); font-weight:600; border-radius:999px; }
+#stage[data-style="mid-century-modern"] .nav :is(a, button.nav-tab):hover { background:var(--surface-2); }
+#stage[data-style="mid-century-modern"] .nav :is(a, button.nav-tab).is-active { background:var(--teal); }
 #stage[data-style="mid-century-modern"] .hero { position:relative; padding-right:min(34%,300px); }
 #stage[data-style="mid-century-modern"] .hero::after { content:""; position:absolute; right:0; top:40px; width:min(30%,260px); aspect-ratio:1; z-index:-1;
   background:radial-gradient(circle at 50% 50%, var(--mustard) 0 30%, transparent 31%), radial-gradient(ellipse 50% 22% at 50% 50%, var(--orange) 0 98%, transparent 100%) , radial-gradient(ellipse 22% 50% at 50% 50%, var(--teal) 0 98%, transparent 100%); border-radius:50%; opacity:.95; }
@@ -51,3 +50,14 @@
 #stage[data-style="mid-century-modern"] dialog { border:0; border-radius:28px 4px 28px 4px; background:var(--surface); box-shadow:0 10px 0 var(--mustard); }
 #stage[data-style="mid-century-modern"] dialog::backdrop { background:rgba(43,33,24,.55); }
 #stage[data-style="mid-century-modern"] .footer { border-top:3px solid var(--walnut); }
+
+#stage[data-style="mid-century-modern"][data-variant="alternate"]::after {
+  background-image: repeating-conic-gradient(from 33deg at 77% 22%, transparent 0deg 40deg, color-mix(in srgb, var(--accent) 20%, transparent) 40deg 42deg, transparent 42deg 60deg);
+}
+
+#stage[data-style="mid-century-modern"][data-variant="alternate"] #example-email {
+  background-color: var(--surface-2);
+  color: var(--fg);
+}
+
+#stage[data-style="mid-century-modern"][data-variant="alternate"] :is(#view-exemplos h1, #view-exemplos h2) { color: var(--fg); }

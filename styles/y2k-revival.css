@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600;800&family=VT323&display=swap');
 #stage[data-style="y2k-revival"] {
   --bg:#cfe0ff; --surface:#f4f8ff; --surface-2:#dde8fb; --fg:#10204a; --muted:#3b4d7e; --accent:#2a5bd7; --accent-fg:#fff; --border:#7d93c9;
   --ok:#0b7a43; --warn:#8a5600; --danger:#c4164f; --radius:14px; --radius-sm:999px; --shadow:0 4px 14px rgba(42,91,215,.28), inset 0 1px 0 #fff;
@@ -17,9 +16,9 @@
 #stage[data-style="y2k-revival"] .topbar { background:var(--chrome); border:2px solid #fff; border-radius:999px; padding:8px 18px; margin-top:14px; box-shadow:var(--shadow); }
 #stage[data-style="y2k-revival"] .brand { color:#10204a; }
 #stage[data-style="y2k-revival"] .brand-mark { border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff 0 12%, #ff6fc2 13% 45%, #2a5bd7 80%); border:2px solid #fff; box-shadow:0 0 8px #ff6fc2; }
-#stage[data-style="y2k-revival"] .nav a { border-radius:999px; font-weight:800; }
-#stage[data-style="y2k-revival"] .nav a:hover { background:rgba(255,255,255,.7); }
-#stage[data-style="y2k-revival"] .nav a.is-active { background:var(--jelly-b); border:1px solid #1b3fa6; box-shadow:inset 0 1px 1px rgba(255,255,255,.3); text-shadow:0 -1px 0 #1b3fa6; }
+#stage[data-style="y2k-revival"] .nav :is(a, button.nav-tab) { border-radius:999px; font-weight:800; }
+#stage[data-style="y2k-revival"] .nav :is(a, button.nav-tab):hover { background:rgba(255,255,255,.7); }
+#stage[data-style="y2k-revival"] .nav :is(a, button.nav-tab).is-active { background:var(--jelly-b); border:1px solid #1b3fa6; box-shadow:inset 0 1px 1px rgba(255,255,255,.3); text-shadow:0 -1px 0 #1b3fa6; }
 #stage[data-style="y2k-revival"] .hero { text-align:center; }
 #stage[data-style="y2k-revival"] .eyebrow { display:inline-block; background:var(--jelly-p); color:#fff; padding:2px 16px; border-radius:999px; text-shadow:0 -1px 0 #8f0f5e; letter-spacing:.14em; font-weight:800; border:1px solid #fff; }
 #stage[data-style="y2k-revival"] .display { margin-inline:auto; font-family:var(--font-display); font-weight:700; max-width:14ch; font-style:italic;
@@ -57,3 +56,33 @@
 #stage[data-style="y2k-revival"] dialog::before { content:attr(data-label-window); position:absolute; inset:0 0 auto 0; height:32px; padding:0 14px; display:flex; align-items:center; background:linear-gradient(180deg,#ffb4e1,#e0309c 55%,#b5167a); color:#fff; font:22px/1 var(--font-mono); border-radius:13px 13px 0 0; }
 #stage[data-style="y2k-revival"] dialog::backdrop { background:rgba(60,30,120,.5); }
 #stage[data-style="y2k-revival"] .footer { text-align:center; border-top:2px dashed #fff; }
+
+#stage[data-style="y2k-revival"][data-variant="alternate"]::after {
+  background-image: repeating-radial-gradient(ellipse at 92% 12%, transparent 0 34px, color-mix(in srgb, var(--accent) 32%, transparent) 35px 37px, transparent 39px 46px);
+}
+
+#stage[data-style="y2k-revival"] .hero .btn-primary {
+  position: relative;
+}
+
+#stage[data-style="y2k-revival"] .hero .btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 3px;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  background-image: radial-gradient(
+    ellipse 2.7rem 55% at var(--y2k-specular-x, -100%) var(--y2k-specular-y, 50%),
+    rgb(255 255 255 / .65), transparent
+  );
+}
+
+#stage[data-style="y2k-revival"] .example-window-title {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  padding: .45em .75em;
+}

@@ -30,6 +30,32 @@ def changed_pixels(first, second):
     return difference.width * difference.height - difference.histogram()[0]
 
 
+def example_motion(page, slug):
+    page.evaluate("slug => location.hash = slug + '/exemplos/estados'", slug)
+    loading = page.locator("#example-show-loading")
+    loading.click()
+    page.emulate_media(reduced_motion="no-preference")
+    stage = page.locator("#stage")
+    stage.evaluate("e => e.scrollTop = 0")
+    page.wait_for_function("document.querySelector('#stage').dataset.motionActive === 'true'")
+    state = page.locator(".example-state")
+    animation = state.evaluate("e => getComputedStyle(e, '::after').animationName")
+    first = state.evaluate("e => getComputedStyle(e, '::after').backgroundPosition")
+    page.wait_for_function(
+        "position => getComputedStyle(document.querySelector('.example-state'), '::after').backgroundPosition !== position",
+        arg=first, timeout=2000,
+    )
+    page.locator("#effects-toggle").click()
+    paused = state.evaluate("e => getComputedStyle(e, '::after').animationName")
+    page.locator("#effects-toggle").click()
+    page.emulate_media(reduced_motion="reduce")
+    page.wait_for_function("document.querySelector('#stage').dataset.motionActive === 'false'")
+    reduced = state.evaluate("e => getComputedStyle(e, '::after').animationName")
+    page.evaluate("slug => location.hash = slug", slug)
+    page.locator("#view-painel:not([hidden])").wait_for()
+    return {"animation": animation, "paused": paused, "reduced": reduced}
+
+
 def run(browser, base, selected, target):
     context = browser.new_context(locale="pt-BR", viewport={"width": 1280, "height": 900})
     context.route("https://**", lambda route: route.abort())
@@ -37,6 +63,7 @@ def run(browser, base, selected, target):
     page.set_default_timeout(12000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("console", lambda message: errors.append(message.text) if message.text.startswith("FX: ") else None)
     page.goto(f"{base}/#{selected[0]}")
     stage = page.locator("#stage")
     rows = []
@@ -72,8 +99,10 @@ def run(browser, base, selected, target):
             stable = stage.screenshot()
             page.wait_for_timeout(130)
             settled = stage.screenshot()
+            examples = example_motion(page, slug)
             row = {
                 "slug": slug, "appearance": appearance, "active": moving, "reduced": reduced,
+                "examplesMotion": examples,
                 "pointerAndScrollChangePixels": changed_pixels(first, active),
                 "sameScrollChangePixels": changed_pixels(active, sameScrollFrame),
                 "settledChangePixels": changed_pixels(stable, settled),
@@ -112,7 +141,9 @@ def main():
         version = browser.version
         browser.close()
     failures = sum(
-        bool(row["runtimeErrors"] or row["reduced"]["running"] or row["reduced"]["canvases"] or row["settledChangePixels"] or not row["reduced"]["heading"])
+        bool(row["runtimeErrors"] or row["reduced"]["running"] or row["reduced"]["canvases"]
+             or row["settledChangePixels"] or not row["reduced"]["heading"]
+             or row["examplesMotion"] != {"animation": "example-progress", "paused": "none", "reduced": "none"})
         for row in rows
     )
     args.report.parent.mkdir(parents=True, exist_ok=True)

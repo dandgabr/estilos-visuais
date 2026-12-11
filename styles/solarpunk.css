@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fraunces:wght@600;800&display=swap');
 #stage[data-style="solarpunk"] {
   --bg:#FBF6E9; --surface:#ffffff; --surface-2:#eaf3dc; --fg:#1B3A2A; --muted:#2F4636;
   --accent:#2F7D4F; --accent-fg:#fff; --border:#a9cfa0; --ok:#1f6e3f; --warn:#8f5a00; --danger:#b0391a;
@@ -17,9 +16,9 @@
 #stage[data-style="solarpunk"] .topbar{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:8px 14px 8px 20px;margin-top:14px;box-shadow:var(--shadow);border:2px solid var(--border)}
 #stage[data-style="solarpunk"] .brand{font-family:var(--font-display);font-weight:800;color:var(--accent)}
 #stage[data-style="solarpunk"] .brand-mark{background:linear-gradient(135deg,var(--leaf),var(--accent));border-radius:100% 0 100% 0;transform:rotate(-8deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4), 0 2px 8px rgba(47,125,79,.3)}
-#stage[data-style="solarpunk"] .nav a{font-weight:700;border-radius:999px;color:var(--fg)}
-#stage[data-style="solarpunk"] .nav a:hover{background:var(--surface-2)}
-#stage[data-style="solarpunk"] .nav a.is-active{background:var(--accent);color:#fff}
+#stage[data-style="solarpunk"] .nav :is(a, .nav-tab){font-weight:700;border-radius:999px;color:var(--fg)}
+#stage[data-style="solarpunk"] .nav :is(a, .nav-tab):hover{background:var(--surface-2)}
+#stage[data-style="solarpunk"] .nav :is(a, .nav-tab).is-active{background:var(--accent);color:#fff}
 #stage[data-style="solarpunk"] .eyebrow{color:#8f5a00;font-weight:800;letter-spacing:.18em}
 #stage[data-style="solarpunk"] .eyebrow::before{content:"☀ "}
 #stage[data-style="solarpunk"] .display{font-family:var(--font-display);font-weight:800;color:var(--fg);max-width:14ch}

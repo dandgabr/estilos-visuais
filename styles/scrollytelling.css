@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Inter:wght@400;500;600&display=swap');
 #stage[data-style="scrollytelling"] {
   --bg: #12161c; --surface: #1b212b; --surface-2: #232b37; --fg: #f3efe6; --muted: #c4bfb3;
   --accent: #ffb454; --accent-fg: #14100a; --border: #343d4b; --ok: #6fdc9c; --warn: #ffc873; --danger: #ff8b7b;
@@ -17,8 +16,8 @@
 #stage[data-style="scrollytelling"] .topbar { border-bottom: 1px solid var(--border); }
 #stage[data-style="scrollytelling"] .brand { font-family: var(--font-display); font-style: italic; }
 #stage[data-style="scrollytelling"] .brand-mark { border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(255,180,84,.2); }
-#stage[data-style="scrollytelling"] .nav a { border-radius: 0; font-size: .9rem; }
-#stage[data-style="scrollytelling"] .nav a.is-active { background: none; color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
+#stage[data-style="scrollytelling"] .nav :is(a, .nav-tab) { border-radius: 0; font-size: .9rem; }
+#stage[data-style="scrollytelling"] .nav :is(a, .nav-tab).is-active { background: none; color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
 #stage[data-style="scrollytelling"] #view-painel > section { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; padding: 8vh 0; position: relative; counter-increment: step; }
 #stage[data-style="scrollytelling"] #view-painel { counter-reset: step; }
 #stage[data-style="scrollytelling"] #view-painel > section::before { content: attr(data-label-scene) counter(step); font: 600 .75rem var(--font-body); letter-spacing: .3em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }

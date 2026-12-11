@@ -1,4 +1,6 @@
 // Cena Three.js: icosaedro wireframe + campo de partículas, câmera ligada ao scroll e ao ponteiro.
+import { mountStickyLayer } from './sticky-layer.js';
+
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js';
 
 export default function mount(stage) {
@@ -22,7 +24,7 @@ export default function mount(stage) {
     catch (e) { console.warn('3D: fallback estático', e.message); return; }
     const canvas = renderer.domElement;
     canvas.className = 'fx-3d-canvas'; canvas.setAttribute('aria-hidden', 'true');
-    stage.prepend(canvas);
+    const removeLayer = mountStickyLayer(stage, canvas);
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
     renderer.setClearColor(0x000000, 0);
 
@@ -101,7 +103,7 @@ export default function mount(stage) {
       canvas.removeEventListener('webglcontextlost', onLost); canvas.removeEventListener('webglcontextrestored', onRestored);
       geo.dispose(); pg.dispose(); pm.dispose(); ring.geometry.dispose();
       [solid, wire, ring].forEach((m) => m.material.dispose());
-      renderer.dispose(); renderer.forceContextLoss?.(); canvas.remove();
+      renderer.dispose(); renderer.forceContextLoss?.(); removeLayer();
     });
     resize(); start();
   })().catch((error) => { if (!disposed) console.warn('3D: fallback estático', error); });

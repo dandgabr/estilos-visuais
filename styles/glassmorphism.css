@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 #stage[data-style="glassmorphism"]{
   --bg:#2a1b6e;--surface:rgba(255,255,255,.16);--surface-2:rgba(255,255,255,.1);--fg:#fff;--muted:#e8e4ff;--accent:#ffffff;--accent-fg:#2a1b6e;--border:rgba(255,255,255,.38);
   --ok:#b5ffd2;--warn:#ffe2a0;--danger:#ffc2c2;--radius:22px;--radius-sm:14px;--shadow:0 8px 32px rgba(15,5,60,.35);
@@ -16,21 +15,26 @@
   border:1px solid rgba(255,255,255,.28);border-top:1px solid rgba(255,255,255,.65);
   box-shadow:0 16px 40px rgba(15,5,60,.4),inset 0 1px 0 rgba(255,255,255,.65);
 }
-#stage[data-style="glassmorphism"] .card:hover,#stage[data-style="glassmorphism"] .panel:hover{
+#stage[data-style="glassmorphism"][data-motion-active="true"] :is(.card,.panel):hover{
   transform:translateY(-3px) scale(1.008);
   box-shadow:0 22px 50px rgba(15,5,60,.5),inset 0 1px 0 rgba(255,255,255,.8);
   border-top-color:#ffffff;
 }
+#stage[data-style="glassmorphism"] .card{ position:relative; }
+#stage[data-style="glassmorphism"][data-motion-active="true"] .fx-glass-highlight::after{
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background:radial-gradient(circle at var(--glass-specular-x,50%) var(--glass-specular-y,50%),color-mix(in srgb,var(--accent) 14%,transparent),transparent 68%);
+}
 #stage[data-style="glassmorphism"] .topbar{border-radius:99px;padding:8px 12px 8px 20px;margin-top:16px}
 #stage[data-style="glassmorphism"] .brand-mark{background:linear-gradient(135deg,#fff,#a5f3fc);border-radius:50%}
-#stage[data-style="glassmorphism"] .nav a{border-radius:99px;transition:background .2s}
-#stage[data-style="glassmorphism"] .nav a:hover{background:rgba(255,255,255,.18)}
-#stage[data-style="glassmorphism"] .nav a.is-active{background:rgba(255,255,255,.9);color:#2a1b6e;font-weight:600}
+#stage[data-style="glassmorphism"] .nav :is(a, button.nav-tab){border-radius:99px;transition:background .2s}
+#stage[data-style="glassmorphism"] .nav :is(a, button.nav-tab):hover{background:rgba(255,255,255,.18)}
+#stage[data-style="glassmorphism"] .nav :is(a, button.nav-tab).is-active{background:rgba(255,255,255,.9);color:#2a1b6e;font-weight:600}
 #stage[data-style="glassmorphism"] .display{font-weight:700;letter-spacing:-.03em;text-shadow:0 4px 30px rgba(20,5,80,.4)}
 #stage[data-style="glassmorphism"] .lead{color:#ffffff;text-shadow:0 1px 3px #160d4b}
 #stage[data-style="glassmorphism"] .eyebrow{display:table;padding:4px 9px;border-radius:999px;background:#211451;color:#fff;text-shadow:none}
 #stage[data-style="glassmorphism"] .btn{border-radius:99px;font-weight:600;transition:transform .2s,background .2s}
-#stage[data-style="glassmorphism"] .btn:hover{transform:translateY(-2px)}
+#stage[data-style="glassmorphism"][data-motion-active="true"] button.btn:hover{transform:translateY(-2px)}
 #stage[data-style="glassmorphism"] .btn-primary{background:#fff;color:#2a1b6e;box-shadow:0 6px 20px rgba(15,5,60,.35)}
 #stage[data-style="glassmorphism"] .btn-secondary{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #stage[data-style="glassmorphism"] .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
@@ -44,7 +48,7 @@
 #stage[data-style="glassmorphism"] .badge.ok{color:#d6ffe5}#stage[data-style="glassmorphism"] .badge.warn{color:#fff0c8}#stage[data-style="glassmorphism"] .badge.danger{color:#ffe0e0}#stage[data-style="glassmorphism"] .badge.danger{background:#551b35}
 #stage[data-style="glassmorphism"] .feature a{font-weight:600}
 #stage[data-style="glassmorphism"] .bars i{background:linear-gradient(180deg,#fff,rgba(255,255,255,.35));border-radius:10px 10px 0 0}
-#stage[data-style="glassmorphism"] input[type=text],#stage[data-style="glassmorphism"] input[type=email],#stage[data-style="glassmorphism"] select,#stage[data-style="glassmorphism"] textarea{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff}
+#stage[data-style="glassmorphism"] input[type=text],#stage[data-style="glassmorphism"] input:is([type=email], [type=password]),#stage[data-style="glassmorphism"] select,#stage[data-style="glassmorphism"] textarea{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff}
 #stage[data-style="glassmorphism"] ::placeholder{color:#e2dcff}
 #stage[data-style="glassmorphism"] option{color:#111}
 #stage[data-style="glassmorphism"] input[type=checkbox],#stage[data-style="glassmorphism"] input[type=range]{accent-color:#fff}
@@ -57,6 +61,12 @@
 #stage[data-style="glassmorphism"] .toast .btn{color:#fff;background:#2a1b6e;border-color:#fff}
 #stage[data-style="glassmorphism"] dialog{background:linear-gradient(135deg,rgba(60,40,140,.85),rgba(40,70,160,.8));color:#fff}
 #stage[data-style="glassmorphism"] dialog::backdrop{background:rgba(20,10,60,.4);backdrop-filter:blur(6px)}
+#stage[data-style="glassmorphism"] #view-exemplos :is(.example-window, .example-reader){
+  background:color-mix(in srgb,var(--bg) 76%,var(--surface));
+  backdrop-filter:blur(24px) saturate(135%);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
 #stage[data-style="glassmorphism"] .footer{border-top-color:rgba(255,255,255,.3);color:#ece8ff}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   #stage[data-style="glassmorphism"] .card,#stage[data-style="glassmorphism"] .panel,#stage[data-style="glassmorphism"] .toast,#stage[data-style="glassmorphism"] .topbar{background:rgba(60,40,150,.8)}

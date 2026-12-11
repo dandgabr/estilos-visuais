@@ -1,4 +1,6 @@
 // Camadas fixas deslocadas pelo scroll e pelo ponteiro em velocidades diferentes (profundidade 2.5D).
+import { mountStickyLayer } from './sticky-layer.js';
+
 export default function mount(stage) {
   const root = document.createElement('div');
   root.className = 'fx-px'; root.setAttribute('aria-hidden', 'true');
@@ -15,7 +17,7 @@ export default function mount(stage) {
     return { el, speedY, speedX, top: cls.startsWith('cloud') ? (cls === 'cloud' ? 20 : 10) : null };
   });
   layers.forEach((l) => { if (l.top != null) l.el.style.top = l.top + '%'; });
-  stage.prepend(root);
+  const removeLayer = mountStickyLayer(stage, root);
 
   const hero = stage.querySelector('.hero');
   const cards = [...stage.querySelectorAll('.card, .panel')];
@@ -78,7 +80,7 @@ export default function mount(stage) {
     stage.removeEventListener('pointermove', onPointerMove);
     reduce.removeEventListener('change', onPreferenceChange);
     if (raf) cancelAnimationFrame(raf);
-    root.remove();
+    removeLayer();
     if (hero) { hero.style.transform = ''; hero.style.opacity = ''; }
     cards.forEach((c) => (c.style.transform = ''));
   };

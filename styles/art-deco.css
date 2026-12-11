@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Poiret+One&display=swap');
 #stage[data-style="art-deco"] {
   --bg:#0e0e12; --surface:#15151c; --surface-2:#1e1e28; --fg:#f5ecd7; --muted:#c2b79d; --accent:#d7b23d; --accent-fg:#0e0e12; --border:#d7b23d;
   --ok:#6fdcae; --warn:#f0cd6e; --danger:#ff8f86; --radius:0; --radius-sm:0; --shadow:none;
@@ -17,9 +16,9 @@
 #stage[data-style="art-deco"] .brand { font-family:var(--font-display); text-transform:uppercase; letter-spacing:.22em; color:var(--accent); font-weight:400; }
 #stage[data-style="art-deco"] .brand-mark { width:1.7em; height:1.7em; border-radius:0; background:
   repeating-conic-gradient(from -11deg at 50% 100%, var(--accent) 0 11deg, transparent 11deg 22deg); clip-path:polygon(0 100%,50% 0,100% 100%); }
-#stage[data-style="art-deco"] .nav a { text-transform:uppercase; letter-spacing:.14em; font-size:.85rem; border-bottom:1px solid transparent; border-radius:0; }
-#stage[data-style="art-deco"] .nav a:hover { border-color:var(--accent); color:var(--accent); }
-#stage[data-style="art-deco"] .nav a.is-active { background:none; color:var(--accent); border:1px solid var(--accent); outline:1px solid var(--accent); outline-offset:3px; }
+#stage[data-style="art-deco"] .nav :is(a, button.nav-tab) { text-transform:uppercase; letter-spacing:.14em; font-size:.85rem; border-bottom:1px solid transparent; border-radius:0; }
+#stage[data-style="art-deco"] .nav :is(a, button.nav-tab):hover { border-color:var(--accent); color:var(--accent); }
+#stage[data-style="art-deco"] .nav :is(a, button.nav-tab).is-active { background:none; color:var(--accent); border:1px solid var(--accent); outline:1px solid var(--accent); outline-offset:3px; }
 #stage[data-style="art-deco"] .hero { position:relative; text-align:center; padding:72px 0 56px; }
 #stage[data-style="art-deco"] .hero::before { content:""; position:absolute; left:50%; bottom:0; width:min(760px,100%); aspect-ratio:2/1; transform:translateX(-50%); z-index:-1;
   background:repeating-conic-gradient(from -90deg at 50% 100%, rgba(201,162,39,.22) 0 5deg, transparent 5deg 10deg);
@@ -65,3 +64,10 @@
 #stage[data-style="art-deco"] dialog::backdrop { background:rgba(8,8,12,.85); }
 #stage[data-style="art-deco"] .footer { text-align:center; border-top:1px solid var(--accent); color:var(--muted); letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
 @media (prefers-reduced-motion: reduce) { #stage[data-style="art-deco"] .hero::before { animation:none; } }
+@media (max-width: 380px) {
+  #stage[data-style="art-deco"] .hero .display { max-inline-size: 100%; overflow-wrap: anywhere; }
+}
+
+#stage[data-style="art-deco"][data-variant="alternate"]::after {
+  background-image: repeating-conic-gradient(from 1deg at 50% 100%, color-mix(in srgb, var(--accent) 28%, transparent) 0deg 1deg, transparent 1deg 9deg);
+}

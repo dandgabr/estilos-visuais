@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@500;700&display=swap');
-
 #stage[data-style="constructivism"] {
   --bg: #F4EBD9;
   --surface: #EDE4CF;
@@ -54,7 +52,7 @@
   border-radius: 0;
 }
 
-#stage[data-style="constructivism"] .nav a,
+#stage[data-style="constructivism"] .nav :is(a, button.nav-tab),
 #stage[data-style="constructivism"] .nav-tab {
   font-family: var(--font-display);
   font-size: 1.25rem;
@@ -65,7 +63,7 @@
   text-transform: uppercase;
 }
 
-#stage[data-style="constructivism"] .nav a.is-active,
+#stage[data-style="constructivism"] .nav :is(a, button.nav-tab).is-active,
 #stage[data-style="constructivism"] .nav-tab.is-active {
   color: #FFFFFF;
   background: var(--construct-red);
@@ -119,4 +117,8 @@
   font-family: var(--font-display);
   font-size: 2.8rem;
   color: var(--construct-red);
+}
+
+#stage[data-style="constructivism"][data-variant="alternate"]::after {
+  background-image: repeating-linear-gradient(-31deg, transparent 0 44px, color-mix(in srgb, var(--accent) 23%, transparent) 44px 49px, transparent 49px 59px);
 }

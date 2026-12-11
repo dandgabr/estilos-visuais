@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
 #stage[data-style="terminal-tui"] {
   --bg:#0c0c0c; --surface:#0c0c0c; --surface-2:#1a1a1a; --fg:#d8d8d0; --muted:#9a9a92; --accent:#5fd75f; --accent-fg:#0c0c0c; --border:#6e6e66;
   --ok:#5fd75f; --warn:#ffd75f; --danger:#ff5f5f; --radius:0; --radius-sm:0; --shadow:none;
@@ -15,9 +14,9 @@
 #stage[data-style="terminal-tui"] .brand-mark { width:auto; height:auto; background:none; }
 #stage[data-style="terminal-tui"] .brand-mark::before { content:"▌▐"; color:var(--accent); }
 #stage[data-style="terminal-tui"] .brand-name::before { content:"$ "; color:var(--muted); }
-#stage[data-style="terminal-tui"] .nav a { color:var(--fg); text-decoration:none; padding:0 1ch; border-radius:0; }
-#stage[data-style="terminal-tui"] .nav a:hover { background:var(--fg); color:var(--bg); }
-#stage[data-style="terminal-tui"] .nav a.is-active { background:var(--accent); color:var(--bg); font-weight:700; }
+#stage[data-style="terminal-tui"] .nav :is(a, .nav-tab) { color:var(--fg); text-decoration:none; padding:0 1ch; border-radius:0; }
+#stage[data-style="terminal-tui"] .nav :is(a, .nav-tab):hover { background:var(--fg); color:var(--bg); }
+#stage[data-style="terminal-tui"] .nav :is(a, .nav-tab).is-active { background:var(--accent); color:var(--bg); font-weight:700; }
 #stage[data-style="terminal-tui"] .hero { padding:36px 0 24px; }
 #stage[data-style="terminal-tui"] .eyebrow { color:var(--warn); text-transform:none; letter-spacing:0; }
 #stage[data-style="terminal-tui"] .eyebrow::before { content:"# "; color:var(--muted); }

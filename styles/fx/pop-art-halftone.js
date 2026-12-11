@@ -1,27 +1,23 @@
-// Pop Art Halftone FX — Interactive Ben-Day dot registration shift & dynamic screening
+// Shift the Ben-Day screen like a slightly misregistered print layer.
 export default function mount(stage) {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return () => {};
+  function move(event) {
+    const rect = stage.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width - .5) * 8;
+    const y = ((event.clientY - rect.top) / rect.height - .5) * 8;
+    stage.style.setProperty('--bended-shift-x', `${x.toFixed(1)}px`);
+    stage.style.setProperty('--bended-shift-y', `${y.toFixed(1)}px`);
+  }
 
-  const targets = stage.querySelectorAll('.card, .stat-card, .btn-primary, .hero');
+  function reset() {
+    stage.style.removeProperty('--bended-shift-x');
+    stage.style.removeProperty('--bended-shift-y');
+  }
 
-  const onPointerMove = (e) => {
-    const normX = (e.clientX / window.innerWidth - 0.5) * 8;
-    const normY = (e.clientY / window.innerHeight - 0.5) * 8;
-
-    targets.forEach((el) => {
-      el.style.setProperty('--bended-shift-x', `${normX.toFixed(1)}px`);
-      el.style.setProperty('--bended-shift-y', `${normY.toFixed(1)}px`);
-    });
-  };
-
-  window.addEventListener('pointermove', onPointerMove, { passive: true });
-
+  stage.addEventListener('pointermove', move, { passive: true });
+  stage.addEventListener('pointerleave', reset);
   return () => {
-    window.removeEventListener('pointermove', onPointerMove);
-    targets.forEach((el) => {
-      el.style.removeProperty('--bended-shift-x');
-      el.style.removeProperty('--bended-shift-y');
-    });
+    stage.removeEventListener('pointermove', move);
+    stage.removeEventListener('pointerleave', reset);
+    reset();
   };
 }

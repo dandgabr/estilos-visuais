@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
 #stage[data-style="nanopunk"] {
   --bg:#f4f7f9; --surface:#ffffff; --surface-2:#e6f1f5; --fg:#0a0f14; --muted:#334b58;
   --accent:#00647b; --accent-fg:#ffffff; --border:#bcd2dc; --ok:#00775a; --warn:#8a5a00; --danger:#b3261e;
@@ -17,9 +16,9 @@
 #stage[data-style="nanopunk"] .topbar{border-bottom:1px solid var(--border)}
 #stage[data-style="nanopunk"] .brand{font-weight:700;letter-spacing:.02em}
 #stage[data-style="nanopunk"] .brand-mark{clip-path:var(--hex);background:linear-gradient(135deg,#4de3ff,#007c99);border-radius:0}
-#stage[data-style="nanopunk"] .nav a{font-weight:500;color:var(--muted);border-radius:2px;font-size:.92rem}
-#stage[data-style="nanopunk"] .nav a:hover{color:var(--accent);background:rgba(77,227,255,.18)}
-#stage[data-style="nanopunk"] .nav a.is-active{background:var(--fg);color:#eafcff}
+#stage[data-style="nanopunk"] .nav :is(a, .nav-tab){font-weight:500;color:var(--muted);border-radius:2px;font-size:.92rem}
+#stage[data-style="nanopunk"] .nav :is(a, .nav-tab):hover{color:var(--accent);background:rgba(77,227,255,.18)}
+#stage[data-style="nanopunk"] .nav :is(a, .nav-tab).is-active{background:var(--fg);color:#eafcff}
 #stage[data-style="nanopunk"] .eyebrow{font-family:var(--font-mono);color:var(--accent);letter-spacing:.16em;font-size:.72rem}
 #stage[data-style="nanopunk"] .eyebrow::before{content:"10⁻⁹ m · "}
 #stage[data-style="nanopunk"] .display{font-weight:500;letter-spacing:-.03em;color:var(--fg);max-width:15ch;position:relative}

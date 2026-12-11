@@ -3,7 +3,7 @@ from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from threading import Thread
+from threading import Event, Thread
 import unittest
 
 from playwright.sync_api import sync_playwright
@@ -19,8 +19,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 @contextmanager
-def gallery_server(directory=ROOT):
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=directory)) as server:
+def gallery_server(directory=ROOT, handler=QuietHandler):
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(handler, directory=directory)) as server:
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
@@ -80,6 +80,135 @@ class StudioTests(unittest.TestCase):
         self.assertEqual(self.page.locator("#stage").get_attribute("data-style"), "nordic")
         self.assertEqual(self.page.evaluate("localStorage.getItem('estilo')"), "nordic")
 
+    def test_single_catalog_click_commits_while_font_service_is_pending(self):
+        self.visit()
+        pending = []
+        self.context.route("https://fonts.googleapis.com/**", lambda route: pending.append(route))
+        self.page.locator("#toggle").click()
+        self.page.locator("#search").fill("synthwave")
+        self.page.locator('#list a[data-slug="synthwave"]').click()
+        self.page.locator('#stage[data-style="synthwave"]').wait_for(timeout=2000)
+        self.assertTrue(pending)
+        self.assertEqual(self.page.locator("#stage").evaluate(
+            "e => getComputedStyle(e).getPropertyValue('--bg').trim()"
+        ), "#0D0221")
+        self.assertTrue(self.page.url.endswith("#synthwave/projetos"))
+        self.assertEqual(self.page.evaluate("document.activeElement.id"), "cur-name")
+        self.assertTrue(self.page.locator("#studio-feedback").is_hidden())
+        self.context.unroute("https://fonts.googleapis.com/**")
+        for route in pending:
+            route.abort()
+
+    def test_optional_font_sheet_is_applied_and_replaced(self):
+        self.context.route("https://fonts.googleapis.com/**", lambda route: route.fulfill(
+            content_type="text/css", body="@font-face { font-family: TestFont; src: local(Arial); }"
+        ))
+        self.visit()
+        self.page.wait_for_function("""() => [...document.styleSheets].some(
+            (sheet) => sheet.href?.includes('family=Plus+Jakarta+Sans'))""")
+        self.page.locator("#next").click()
+        self.page.wait_for_function("""() => [...document.styleSheets].some(
+            (sheet) => sheet.href?.includes('family=Nunito+Sans'))""")
+        links = self.page.locator('link[href^="https://fonts.googleapis.com/"]')
+        self.assertEqual(links.count(), 1)
+        self.assertEqual(links.get_attribute("rel"), "stylesheet")
+
+    def test_catalog_link_stays_clickable_during_another_style_commit(self):
+        self.page.set_viewport_size({"width": 1280, "height": 900})
+        self.visit()
+        pending = []
+        self.page.route("**/styles/flat-design.css?*", lambda route: pending.append(route))
+        self.page.locator("#next").click()
+        link = self.page.locator('#list a[data-slug="calm-quiet-ui"]')
+        link.hover()
+        self.page.mouse.down()
+        self.assertTrue(pending)
+        pending.pop().continue_()
+        self.page.locator('#stage[data-style="flat-design"]').wait_for()
+        self.page.mouse.up()
+        self.page.locator('#stage[data-style="calm-quiet-ui"]').wait_for(timeout=2000)
+
+    def test_automatic_style_tip_does_not_consume_the_next_click(self):
+        self.visit()
+        self.page.evaluate("localStorage.setItem('coacus-auto-tour', 'true')")
+        self.page.locator("#next").click()
+        self.page.locator("#style-tip").wait_for(timeout=2000)
+        self.page.locator("#next").click(timeout=2000)
+        self.page.locator('#stage[data-style="calm-quiet-ui"]').wait_for(timeout=2000)
+        self.assertIn("Calm / Quiet UI", self.page.locator("#style-tip-title").text_content())
+
+    def test_help_tours_fall_back_when_driver_assets_are_blocked(self):
+        for extension in ("js", "css"):
+            with self.subTest(extension=extension):
+                self.page = self.context.new_page()
+                self.addCleanup(self.page.close)
+                pattern = f"**/vendor/driver.{extension}?*"
+                self.page.route(pattern, lambda route: route.abort())
+                self.visit()
+                self.page.locator("#tour-btn").click()
+                self.page.locator("#start-style-tour-btn").click()
+                fallback = self.page.locator("#guide-dialog")
+                fallback.wait_for(timeout=2000)
+                self.assertIn("Nordic", fallback.locator("h2").text_content())
+                self.assertIn("ui-style-nordic", fallback.locator("a").get_attribute("href"))
+                self.page.keyboard.press("Escape")
+                self.page.locator("#tour-btn").click()
+                self.page.locator("#start-welcome-tour-btn").click()
+                fallback.wait_for(timeout=2000)
+                first_title = fallback.locator("h2").text_content()
+                self.assertEqual(fallback.locator("#guide-next").text_content(), "Next")
+                fallback.locator("#guide-next").click()
+                self.assertNotEqual(fallback.locator("h2").text_content(), first_title)
+                fallback.locator("#guide-prev").click()
+                self.assertEqual(fallback.locator("h2").text_content(), first_title)
+                fallback.locator("#guide-next").click()
+                fallback.locator("#guide-next").click()
+                self.assertIn("Examples", fallback.locator("#guide-description").text_content())
+                self.page.keyboard.press("Escape")
+                self.page.unroute(pattern)
+
+    def test_style_guide_requires_a_committed_style(self):
+        pattern = "**/styles/nordic.css?*"
+        self.page.route(pattern, lambda route: route.abort())
+        self.page.goto(f"{self.url}/#nordic")
+        self.page.locator("#studio-retry").wait_for()
+        self.page.locator("#tour-btn").click()
+        self.assertTrue(self.page.locator("#start-style-tour-btn").is_disabled())
+        self.assertTrue(self.page.locator("#start-welcome-tour-btn").is_enabled())
+        self.page.keyboard.press("Escape")
+        self.page.unroute(pattern)
+        self.page.locator("#studio-retry").click()
+        self.page.locator('#stage[data-style="nordic"]').wait_for()
+        self.page.locator("#tour-btn").click()
+        self.assertTrue(self.page.locator("#start-style-tour-btn").is_enabled())
+
+    def test_driver_loading_is_deferred_and_times_out_to_the_guide(self):
+        requested = Event()
+        release = Event()
+
+        class DelayedDriverHandler(QuietHandler):
+            def do_GET(self):
+                if self.path.startswith("/vendor/driver.js?"):
+                    requested.set()
+                    release.wait(timeout=8)
+                else:
+                    super().do_GET()
+
+        with gallery_server(handler=DelayedDriverHandler) as url:
+            try:
+                self.page.goto(f"{url}/#nordic")
+                self.page.locator('#stage[data-style="nordic"]').wait_for()
+                self.page.locator("#next").click()
+                self.page.locator('#stage[data-style="flat-design"]').wait_for()
+                self.assertFalse(requested.is_set())
+                self.page.locator("#tour-btn").click()
+                self.page.locator("#start-style-tour-btn").click()
+                self.page.locator("#guide-dialog").wait_for(timeout=4000)
+                self.assertIn("Flat Design", self.page.locator("#guide-title").text_content())
+                self.assertTrue(requested.is_set())
+            finally:
+                release.set()
+
     def test_refining_pending_navigation_keeps_history_entry(self):
         self.visit(view="painel")
         pending = []
@@ -108,6 +237,32 @@ class StudioTests(unittest.TestCase):
         self.assertNotEqual(german, english)
         self.page.locator("#effects-toggle").click()
         self.assertEqual(self.page.locator(".hero .display").text_content(), german)
+
+    def test_ai_native_types_and_restores_the_accessible_heading(self):
+        self.visit("ai-native-generative-ui", "painel")
+        heading = self.page.locator("#view-painel .hero .display")
+        output = heading.locator(".fx-gen-heading-output")
+        output.wait_for()
+        full_title = heading.get_attribute("aria-label")
+        self.assertTrue(full_title)
+        self.page.wait_for_function("""() => {
+          const output = document.querySelector('.fx-gen-heading-output');
+          return output && output.textContent.length > 2
+            && output.textContent.length < output.closest('h1').getAttribute('aria-label').length;
+        }""")
+        self.page.locator("#effects-toggle").click()
+        self.assertEqual(heading.text_content().strip(), full_title)
+        self.assertIsNone(heading.get_attribute("aria-label"))
+        self.page.locator('#appearance-options input[value="alternate"]').click()
+        self.page.locator('#stage[data-variant="alternate"]').wait_for()
+        self.page.locator("#effects-toggle").click()
+        output.wait_for()
+        self.page.locator("#view-painel .hero .btn-primary").click()
+        self.page.locator(".fx-gen-status").wait_for()
+        self.page.emulate_media(reduced_motion="reduce")
+        output.wait_for(state="detached")
+        self.assertEqual(heading.text_content().strip(), full_title)
+        self.assertEqual(self.page.locator(".fx-gen-status").count(), 0)
 
     def test_micro_interaction_keeps_translatable_control_label(self):
         self.visit("micro-interactions", "painel")

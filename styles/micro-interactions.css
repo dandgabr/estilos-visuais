@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&display=swap');
 #stage[data-style="micro-interactions"] {
   --bg: #f4f3fb; --surface: #fff; --surface-2: #ebe9fa; --fg: #1b1840; --muted: #5b5880;
   --accent: #5b4bdb; --accent-fg: #fff; --border: #d9d6f0; --ok: #0d6b3b; --warn: #864d00; --danger: #b01e27;
@@ -10,11 +9,11 @@
 }
 #stage[data-style="micro-interactions"] .brand-mark { border-radius: 30%; background: conic-gradient(from 0deg,#5b4bdb,#ff6b9d,#ffb84d,#5b4bdb); animation: mi-spin 8s linear infinite; }
 @keyframes mi-spin { to { transform: rotate(360deg); } }
-#stage[data-style="micro-interactions"] .nav a { position: relative; border-radius: 99px; transition: background .2s var(--ease), color .2s; }
-#stage[data-style="micro-interactions"] .nav a:hover { background: var(--surface-2); }
-#stage[data-style="micro-interactions"] .nav a:not(.is-active)::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 0; height: 2px; border-radius: 2px; background: var(--accent); transition: width .25s var(--ease), left .25s var(--ease); }
-#stage[data-style="micro-interactions"] .nav a:not(.is-active):hover::after { width: 40%; left: 30%; }
-#stage[data-style="micro-interactions"] .nav a.is-active { background: var(--accent); }
+#stage[data-style="micro-interactions"] .nav :is(a, .nav-tab) { position: relative; border-radius: 99px; transition: background .2s var(--ease), color .2s; }
+#stage[data-style="micro-interactions"] .nav :is(a, .nav-tab):hover { background: var(--surface-2); }
+#stage[data-style="micro-interactions"] .nav :is(a, .nav-tab):not(.is-active)::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 0; height: 2px; border-radius: 2px; background: var(--accent); transition: width .25s var(--ease), left .25s var(--ease); }
+#stage[data-style="micro-interactions"] .nav :is(a, .nav-tab):not(.is-active):hover::after { width: 40%; left: 30%; }
+#stage[data-style="micro-interactions"] .nav :is(a, .nav-tab).is-active { background: var(--accent); }
 #stage[data-style="micro-interactions"] .display { font-weight: 700; letter-spacing: -.035em; }
 #stage[data-style="micro-interactions"] .eyebrow { color: var(--accent); font-weight: 700; }
 #stage[data-style="micro-interactions"] .btn { position: relative; overflow: hidden; border-radius: 99px; font-weight: 700; transition: transform .2s var(--spring), box-shadow .2s var(--ease), background .2s; will-change: transform; user-select: none; }

@@ -1,14 +1,16 @@
 // Efeito orgânico-biofílico: folhas e esporos flutuantes, respiração natural e ondulação tátil
+import { mountStickyLayer } from './sticky-layer.js';
+
 export default function mount(stage) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   const canvas = document.createElement('canvas');
   canvas.className = 'fx-bio-canvas';
   canvas.setAttribute('aria-hidden', 'true');
-  stage.prepend(canvas);
+  const removeLayer = mountStickyLayer(stage, canvas);
 
   const ctx = canvas.getContext('2d');
-  if (!ctx) { canvas.remove(); return; }
+  if (!ctx) { removeLayer(); return; }
   let width = 0, height = 0;
   let rafId = null;
 
@@ -49,7 +51,7 @@ export default function mount(stage) {
   const onPointerMove = (e) => {
     const rect = stage.getBoundingClientRect();
     pointer.x = e.clientX - rect.left;
-    pointer.y = e.clientY - rect.top + stage.scrollTop;
+    pointer.y = e.clientY - rect.top;
     pointer.active = true;
   };
   const onPointerLeave = () => { pointer.active = false; };
@@ -127,6 +129,6 @@ export default function mount(stage) {
     stage.removeEventListener('pointermove', onPointerMove);
     stage.removeEventListener('pointerleave', onPointerLeave);
     ro.disconnect();
-    canvas.remove();
+    removeLayer();
   };
 }

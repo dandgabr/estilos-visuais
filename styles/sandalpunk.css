@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
 #stage[data-style="sandalpunk"] {
   --bg:#F4F1EA; --surface:#fbf9f3; --surface-2:#eadfc8; --fg:#16130F; --muted:#51483a;
   --accent:#8C5A2B; --accent-fg:#fff8ee; --border:#b8a37a; --ok:#2c6e60; --warn:#8a5200; --danger:#8e1f2c;
@@ -17,9 +16,9 @@
 #stage[data-style="sandalpunk"] .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:16px;background:var(--key) 0 0/32px 16px repeat-x;opacity:.9}
 #stage[data-style="sandalpunk"] .brand{font-family:var(--font-display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:1.15rem}
 #stage[data-style="sandalpunk"] .brand-mark{border-radius:0;background:linear-gradient(90deg,var(--accent) 0 18%,transparent 18% 41%,var(--accent) 41% 59%,transparent 59% 82%,var(--accent) 82%) 0 100%/100% 70% no-repeat,linear-gradient(var(--accent),var(--accent)) 0 0/100% 18% no-repeat;clip-path:none}
-#stage[data-style="sandalpunk"] .nav a{font-family:var(--font-display);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;color:var(--fg)}
-#stage[data-style="sandalpunk"] .nav a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
-#stage[data-style="sandalpunk"] .nav a.is-active{background:var(--fg);color:#f4f1ea;border-radius:0}
+#stage[data-style="sandalpunk"] .nav :is(a, .nav-tab){font-family:var(--font-display);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;color:var(--fg)}
+#stage[data-style="sandalpunk"] .nav :is(a, .nav-tab):hover{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+#stage[data-style="sandalpunk"] .nav :is(a, .nav-tab).is-active{background:var(--fg);color:#f4f1ea;border-radius:0}
 #stage[data-style="sandalpunk"] .hero{padding-top:72px;text-align:center}
 #stage[data-style="sandalpunk"] .eyebrow{font-family:var(--font-display);color:var(--teal);color:#1f6b5d;letter-spacing:.4em}
 #stage[data-style="sandalpunk"] .display{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-inline:auto;font-size:clamp(2rem,5.4vw,3.8rem);max-width:16ch}
