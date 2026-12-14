@@ -1,0 +1,47 @@
+name: Sugestão de melhoria
+description: Proponha um ajuste visual, melhoria de acessibilidade ou recurso para o estúdio.
+title: "[Melhoria]: "
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Pesquise nas issues existentes antes de abrir uma sugestão. Nota: o
+        catálogo acompanha as skills `ui-style-*` do repositório Coacus —
+        inclusões de novos estilos devem partir de lá.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Tipo de melhoria
+      options:
+        - Ajuste visual em estilo existente
+        - Acessibilidade / contraste / movimento reduzido
+        - Recurso do estúdio (navegação, comparação, exemplos)
+        - Tradução / documentação
+        - Ferramentas de auditoria
+        - Outro
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema ou necessidade
+      description: Qual limitação ou oportunidade motivou esta sugestão?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+      description: Descreva de forma objetiva o comportamento ou ajuste esperado.
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: Estilos, aparências ou telas impactados
+      placeholder: Ex.: nordic (alternate), modo Comparar, navegação mobile
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Critérios de aceitação
+      description: Como validar visualmente ou pelas auditorias que a melhoria está pronta?

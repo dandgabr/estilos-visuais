@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar vulnerabilidade de segurança (privado)
+    url: https://github.com/dandgabr/estilos-visuais/security/advisories/new
+    about: Não divulgue falhas de segurança em issues públicas. Use o canal privado do GitHub (veja SECURITY.md).
+  - name: Abrir a galeria publicada
+    url: https://estilos.dan.seg.br
+    about: Explore e compare os estilos visuais diretamente no navegador.
