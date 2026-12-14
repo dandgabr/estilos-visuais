@@ -584,7 +584,7 @@ function go(delta) {
 
 function handleHashChange() {
   const [slug, view, example] = location.hash.slice(1).split('/');
-  void openRoute(slug || store.getStyle(), view, { example: example ?? defaultExample });
+  return openRoute(slug || store.getStyle(), view, { example: example ?? defaultExample });
 }
 
 let driverAssets;
@@ -607,7 +607,8 @@ function loadTourDriver() {
   });
   const loadStylesheet = prepareStylesheet('vendor/driver.css' + appVersion, controller.signal)
     .then((sheet) => { stylesheet = sheet; });
-  const timeout = setTimeout(() => controller.abort(), 2000);
+  // Mobile networks can take several seconds; the plain guide dialog is the fallback.
+  const timeout = setTimeout(() => controller.abort(), 10000);
   driverAssets = Promise.all([loadScript, loadStylesheet]).then(([createDriver]) => {
     stylesheet.media = 'all';
     return createDriver;
@@ -761,12 +762,15 @@ $('#guide-close').onclick = () => guideDialog.close();
 guideDialog.addEventListener('close', () => $('#tour-btn').focus({ preventScroll: true }));
 
 let tourRequest = 0;
-async function startHelpTour(styleOnly) {
+async function startHelpTour(styleOnly, { fromHelp = true } = {}) {
   const request = ++tourRequest;
-  helpDialog.setAttribute('aria-busy', 'true');
+  if (fromHelp) helpDialog.setAttribute('aria-busy', 'true');
   const createDriver = await loadTourDriver();
-  if (!helpDialog.open || request !== tourRequest) return;
-  helpDialog.removeAttribute('aria-busy');
+  if (request !== tourRequest) return;
+  if (fromHelp) {
+    if (!helpDialog.open) return;
+    helpDialog.removeAttribute('aria-busy');
+  } else if (activeDriver || document.querySelector('dialog[open]')) return;
   const style = styleOnly && STYLES.find(({ slug }) => slug === currentStyle);
   const steps = style ? [styleTourStep(style)] : welcomeTourSteps();
   const labels = {
@@ -1008,7 +1012,13 @@ stage.addEventListener('click', (event) => {
 stage.querySelectorAll('.card').forEach((card) => { if (!card.hasAttribute('data-label-card')) card.dataset.labelCard = 'cartão'; });
 stage.querySelectorAll('.panel').forEach((panel) => { if (!panel.hasAttribute('data-label-panel')) panel.dataset.labelPanel = 'painel'; });
 await applyLocalePreference(store.getLocale(), false);
-handleHashChange();
+const initialRoute = handleHashChange();
+// First visit on this browser: walk the visitor through the studio once.
+if (!store.hasSeenWelcomeTour()) {
+  void initialRoute.finally(() => setTimeout(() => {
+    if (!store.hasSeenWelcomeTour()) void startHelpTour(false, { fromHelp: false });
+  }, 600));
+}
 addEventListener('hashchange', handleHashChange);
 addEventListener('languagechange', () => {
   if (store.getLocale() === 'auto') void applyLocalePreference('auto', false);
