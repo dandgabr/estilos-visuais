@@ -46,7 +46,7 @@
 #stage[data-style="terminal-tui"] .badge:not(.ok):not(.warn):not(.danger) { color:var(--muted); }
 #stage[data-style="terminal-tui"] .bars { gap:1ch; }
 #stage[data-style="terminal-tui"] .bars i { border-radius:0; background:repeating-linear-gradient(0deg, var(--accent) 0 12px, transparent 12px 15px); }
-#stage[data-style="terminal-tui"] input[type=text], #stage[data-style="terminal-tui"] input[type=email], #stage[data-style="terminal-tui"] select, #stage[data-style="terminal-tui"] textarea { background:#000; color:var(--fg); border:1px solid var(--border); border-radius:0; font:inherit; caret-color:var(--accent); }
+#stage[data-style="terminal-tui"] input:is([type=text],[type=search]), #stage[data-style="terminal-tui"] input:is([type=email],[type=password]), #stage[data-style="terminal-tui"] select, #stage[data-style="terminal-tui"] textarea { background:#000; color:var(--fg); border:1px solid var(--border); border-radius:0; font:inherit; caret-color:var(--accent); }
 #stage[data-style="terminal-tui"] input:focus, #stage[data-style="terminal-tui"] textarea:focus, #stage[data-style="terminal-tui"] select:focus { border-color:var(--accent); }
 #stage[data-style="terminal-tui"] ::placeholder { color:#8a8a84; opacity:1; }
 #stage[data-style="terminal-tui"] input[type=checkbox], #stage[data-style="terminal-tui"] input[type=range] { accent-color:var(--accent); }
@@ -67,3 +67,8 @@
 #stage[data-style="terminal-tui"] .footer { border-top:1px solid var(--border); color:var(--muted); background:none; }
 #stage[data-style="terminal-tui"] .footer::before { content:attr(data-label-mode); color:var(--accent); font-weight:700; }
 @media (prefers-reduced-motion: reduce) { #stage[data-style="terminal-tui"] .tui-cursor { animation:none; } }
+/* No circles in this interface language: avatars and presence markers are square blocks. */
+#stage[data-style="terminal-tui"] :is(.avatar-lg, .avatar-sm, .status-indicator) { border-radius: 0; }
+/* Segmented fill, like the block progress bars of this interface era, instead of a smooth modern bar. */
+#stage[data-style="terminal-tui"] .progress-bar { height: 10px; }
+#stage[data-style="terminal-tui"] .progress-bar i { background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 8px); }

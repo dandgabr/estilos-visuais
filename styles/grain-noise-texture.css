@@ -33,7 +33,7 @@
 #stage[data-style="grain-noise-texture"] .feature a{font-weight:700;color:#8a2c10}
 #stage[data-style="grain-noise-texture"] .bars i{background:#b4411f;border:2px solid #2a1f16;border-bottom:0;border-radius:2px 2px 0 0}
 #stage[data-style="grain-noise-texture"] .bars i:nth-child(even){background:#f0b84a}
-#stage[data-style="grain-noise-texture"] input[type=text],#stage[data-style="grain-noise-texture"] input:is([type=email], [type=password]),#stage[data-style="grain-noise-texture"] select,#stage[data-style="grain-noise-texture"] textarea{border:2px solid #2a1f16;background:#fbf4e6}
+#stage[data-style="grain-noise-texture"] input:is([type=text],[type=search]),#stage[data-style="grain-noise-texture"] input:is([type=email], [type=password]),#stage[data-style="grain-noise-texture"] select,#stage[data-style="grain-noise-texture"] textarea{border:2px solid #2a1f16;background:#fbf4e6}
 #stage[data-style="grain-noise-texture"] input[type=checkbox],#stage[data-style="grain-noise-texture"] input[type=range]{accent-color:#b4411f}
 #stage[data-style="grain-noise-texture"] .switch{background:#cdbb9b;border:2px solid #2a1f16}
 #stage[data-style="grain-noise-texture"] .switch::after{background:#2a1f16;top:1px;left:1px}

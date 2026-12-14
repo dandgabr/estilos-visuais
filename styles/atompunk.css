@@ -212,8 +212,8 @@
   color: var(--phosphor-amber);
 }
 
-#stage[data-style="atompunk"] input[type=text],
-#stage[data-style="atompunk"] input[type=email],
+#stage[data-style="atompunk"] input:is([type=text],[type=search]),
+#stage[data-style="atompunk"] input:is([type=email],[type=password]),
 #stage[data-style="atompunk"] select,
 #stage[data-style="atompunk"] textarea {
   background: #0E1216;

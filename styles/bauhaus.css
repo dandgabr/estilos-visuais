@@ -45,7 +45,7 @@
 #stage[data-style="bauhaus"] .feature a { font-weight:800; }
 #stage[data-style="bauhaus"] .bars i { border-radius:0; background:var(--blue); border:2px solid #111; }
 #stage[data-style="bauhaus"] .bars i:nth-child(3n+1) { background:var(--red); } #stage[data-style="bauhaus"] .bars i:nth-child(3n+2) { background:var(--yellow); }
-#stage[data-style="bauhaus"] input[type=text], #stage[data-style="bauhaus"] input[type=email], #stage[data-style="bauhaus"] select, #stage[data-style="bauhaus"] textarea { border:3px solid #111; border-radius:0; }
+#stage[data-style="bauhaus"] input:is([type=text],[type=search]), #stage[data-style="bauhaus"] input:is([type=email],[type=password]), #stage[data-style="bauhaus"] select, #stage[data-style="bauhaus"] textarea { border:3px solid #111; border-radius:0; }
 #stage[data-style="bauhaus"] input[type=checkbox], #stage[data-style="bauhaus"] input[type=range] { accent-color:var(--red); }
 #stage[data-style="bauhaus"] .switch { background:#fff; border:3px solid #111; border-radius:0; }
 #stage[data-style="bauhaus"] .switch::after { border-radius:0; background:#111; top:1px; left:1px; }

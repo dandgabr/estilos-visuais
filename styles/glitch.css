@@ -57,7 +57,7 @@
 #stage[data-style="glitch"] .bars{ background:repeating-linear-gradient(to top,transparent 0 27px,rgba(255,255,255,.07) 27px 28px); }
 #stage[data-style="glitch"] .bars i{ border-radius:0; background:linear-gradient(#00f0ff,#00f0ff) 0 0/100% 100% no-repeat; box-shadow:3px 0 0 #ff00aa; clip-path:polygon(0 0,100% 0,100% 45%,85% 45%,85% 52%,100% 52%,100% 100%,0 100%); }
 #stage[data-style="glitch"] .bars i:nth-child(even){ background:#e8f4ff; clip-path:none; box-shadow:-3px 0 0 #00f0ff; }
-#stage[data-style="glitch"] input[type=text],#stage[data-style="glitch"] input[type=email],#stage[data-style="glitch"] select,#stage[data-style="glitch"] textarea{ background:#000; border:1px solid #4a4a66; border-radius:0; color:#e8f4ff; font-family:var(--font-mono); }
+#stage[data-style="glitch"] input:is([type=text],[type=search]),#stage[data-style="glitch"] input:is([type=email],[type=password]),#stage[data-style="glitch"] select,#stage[data-style="glitch"] textarea{ background:#000; border:1px solid #4a4a66; border-radius:0; color:#e8f4ff; font-family:var(--font-mono); }
 #stage[data-style="glitch"] input::placeholder,#stage[data-style="glitch"] textarea::placeholder{ color:#8a90ad; }
 #stage[data-style="glitch"] input:focus-visible,#stage[data-style="glitch"] textarea:focus-visible,#stage[data-style="glitch"] select:focus-visible{ border-color:#00f0ff; box-shadow:2px 0 0 #ff00aa; }
 #stage[data-style="glitch"] input[type=checkbox],#stage[data-style="glitch"] input[type=range]{ accent-color:#00f0ff; }

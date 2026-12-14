@@ -122,3 +122,8 @@
 #stage[data-style="constructivism"][data-variant="alternate"]::after {
   background-image: repeating-linear-gradient(-31deg, transparent 0 44px, color-mix(in srgb, var(--accent) 23%, transparent) 44px 49px, transparent 49px 59px);
 }
+
+/* Square corners everywhere else in this style: badges follow suit instead of the generic pill. */
+#stage[data-style="constructivism"] .badge { border-radius: 0; }
+/* The toggle follows the square corners of every other control in this style. */
+#stage[data-style="constructivism"] .switch, #stage[data-style="constructivism"] .switch::after { border-radius: 0; }

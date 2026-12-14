@@ -43,7 +43,7 @@
 #stage[data-style="expressive-variable-typography"] .chart{ background:#f5f5f2; }
 #stage[data-style="expressive-variable-typography"] .panel h2{ font-size:2.6rem; font-weight:900; font-stretch:60%; text-transform:uppercase; }
 #stage[data-style="expressive-variable-typography"] label{ font-weight:600; font-stretch:80%; text-transform:uppercase; letter-spacing:.1em; font-size:.78rem; }
-#stage[data-style="expressive-variable-typography"] input[type=text],#stage[data-style="expressive-variable-typography"] input[type=email],#stage[data-style="expressive-variable-typography"] select,#stage[data-style="expressive-variable-typography"] textarea{ background:transparent; border:0; border-bottom:2px solid #0c0c0c; border-radius:0; font-weight:300; font-size:1.2rem; padding-left:0; text-transform:none; letter-spacing:0; }
+#stage[data-style="expressive-variable-typography"] input:is([type=text],[type=search]),#stage[data-style="expressive-variable-typography"] input:is([type=email],[type=password]),#stage[data-style="expressive-variable-typography"] select,#stage[data-style="expressive-variable-typography"] textarea{ background:transparent; border:0; border-bottom:2px solid #0c0c0c; border-radius:0; font-weight:300; font-size:1.2rem; padding-left:0; text-transform:none; letter-spacing:0; }
 #stage[data-style="expressive-variable-typography"] input:focus,#stage[data-style="expressive-variable-typography"] textarea:focus{ font-weight:800; }
 #stage[data-style="expressive-variable-typography"] input[type=checkbox],#stage[data-style="expressive-variable-typography"] input[type=range]{ accent-color:#0c0c0c; }
 #stage[data-style="expressive-variable-typography"] .inline{ text-transform:none; letter-spacing:0; font-size:1rem; font-stretch:100%; }
@@ -64,3 +64,5 @@
 #stage[data-style="expressive-variable-typography"][data-variant="alternate"]::after {
   background-image: repeating-linear-gradient(0deg, transparent 0 22px, color-mix(in srgb, var(--fg) 24%, transparent) 22px 23px, transparent 23px 28px);
 }
+/* The toggle follows the square corners of every other control in this style. */
+#stage[data-style="expressive-variable-typography"] .switch, #stage[data-style="expressive-variable-typography"] .switch::after { border-radius: 0; }

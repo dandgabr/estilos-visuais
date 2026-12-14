@@ -47,7 +47,7 @@
 #stage[data-style="kinetic-typography"] .bars i:last-child{ background:#c6ff00; }
 #stage[data-style="kinetic-typography"] .panel h2{ font:900 2.4rem var(--font-display); font-stretch:60%; text-transform:uppercase; }
 #stage[data-style="kinetic-typography"] label{ font:500 .72rem var(--font-mono); text-transform:uppercase; letter-spacing:.12em; }
-#stage[data-style="kinetic-typography"] input[type=text],#stage[data-style="kinetic-typography"] input[type=email],#stage[data-style="kinetic-typography"] select,#stage[data-style="kinetic-typography"] textarea{ background:#0a0a0a; color:#f2f2ee; border:1px solid #6a6a66; border-radius:0; }
+#stage[data-style="kinetic-typography"] input:is([type=text],[type=search]),#stage[data-style="kinetic-typography"] input:is([type=email],[type=password]),#stage[data-style="kinetic-typography"] select,#stage[data-style="kinetic-typography"] textarea{ background:#0a0a0a; color:#f2f2ee; border:1px solid #6a6a66; border-radius:0; }
 #stage[data-style="kinetic-typography"] input::placeholder,#stage[data-style="kinetic-typography"] textarea::placeholder{ color:#8e8e88; }
 #stage[data-style="kinetic-typography"] input:focus-visible,#stage[data-style="kinetic-typography"] textarea:focus-visible,#stage[data-style="kinetic-typography"] select:focus-visible{ border-color:#c6ff00; }
 #stage[data-style="kinetic-typography"] input[type=checkbox],#stage[data-style="kinetic-typography"] input[type=range]{ accent-color:#c6ff00; }

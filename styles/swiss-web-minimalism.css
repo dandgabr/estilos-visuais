@@ -41,11 +41,11 @@
 #stage[data-style="swiss-web-minimalism"] .feature a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)}
 #stage[data-style="swiss-web-minimalism"] .bars i{background:#000;border-radius:0}
 #stage[data-style="swiss-web-minimalism"] .bars i:last-child{background:var(--accent)}
-#stage[data-style="swiss-web-minimalism"] input[type=text],#stage[data-style="swiss-web-minimalism"] input:is([type=email], [type=password]),#stage[data-style="swiss-web-minimalism"] select,#stage[data-style="swiss-web-minimalism"] textarea{border:0;border-bottom:2px solid #000;background:transparent;padding-inline:0}
+#stage[data-style="swiss-web-minimalism"] input:is([type=text],[type=search]),#stage[data-style="swiss-web-minimalism"] input:is([type=email], [type=password]),#stage[data-style="swiss-web-minimalism"] select,#stage[data-style="swiss-web-minimalism"] textarea{border:0;border-bottom:2px solid #000;background:transparent;padding-inline:0}
 #stage[data-style="swiss-web-minimalism"] input:focus-visible,#stage[data-style="swiss-web-minimalism"] select:focus-visible,#stage[data-style="swiss-web-minimalism"] textarea:focus-visible{outline:0;border-bottom-color:var(--accent);box-shadow:0 2px 0 var(--accent)}
 #stage[data-style="swiss-web-minimalism"] label{text-transform:uppercase;font-size:.72rem;letter-spacing:.1em}
 #stage[data-style="swiss-web-minimalism"] label.inline{text-transform:none;font-size:.95rem;letter-spacing:0}
-#stage[data-style="swiss-web-minimalism"] input[type=checkbox]{accent-color:#000;width:18px;height:18px}
+#stage[data-style="swiss-web-minimalism"] input[type=checkbox]:not(.switch){accent-color:#000;width:18px;height:18px}
 #stage[data-style="swiss-web-minimalism"] input[type=range]{accent-color:var(--accent)}
 #stage[data-style="swiss-web-minimalism"] .switch{border-radius:0;background:#fff;border:2px solid #000;height:26px}
 #stage[data-style="swiss-web-minimalism"] .switch::after{border-radius:0;background:#000;top:2px;left:2px}

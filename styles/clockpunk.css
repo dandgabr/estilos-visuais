@@ -48,7 +48,7 @@
 #stage[data-style="clockpunk"] .bars{border-bottom:2px solid var(--fg);background:repeating-linear-gradient(0deg,rgba(42,33,24,.15) 0 1px,transparent 1px 28px)}
 #stage[data-style="clockpunk"] .bars i{border-radius:2px 2px 0 0;background:repeating-linear-gradient(135deg,var(--blue) 0 4px,#3a5a9a 4px 8px);border:1px solid #14244a}
 #stage[data-style="clockpunk"] .bars i:last-child{background:repeating-linear-gradient(135deg,var(--gilt) 0 4px,#d4b25e 4px 8px);border-color:#4a3608}
-#stage[data-style="clockpunk"] input[type=text],#stage[data-style="clockpunk"] input[type=email],#stage[data-style="clockpunk"] select,#stage[data-style="clockpunk"] textarea{background:#fffaf0;border:2px solid var(--border);border-radius:2px;font-family:var(--font-body);font-size:1rem;color:var(--fg)}
+#stage[data-style="clockpunk"] input:is([type=text],[type=search]),#stage[data-style="clockpunk"] input:is([type=email],[type=password]),#stage[data-style="clockpunk"] select,#stage[data-style="clockpunk"] textarea{background:#fffaf0;border:2px solid var(--border);border-radius:2px;font-family:var(--font-body);font-size:1rem;color:var(--fg)}
 #stage[data-style="clockpunk"] input::placeholder,#stage[data-style="clockpunk"] textarea::placeholder{color:#6f5f4a}
 #stage[data-style="clockpunk"] input[type=checkbox],#stage[data-style="clockpunk"] input[type=range]{accent-color:var(--blue)}
 #stage[data-style="clockpunk"] .switch{background:#cbb88f;border:2px solid var(--border);border-radius:99px}

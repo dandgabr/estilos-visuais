@@ -47,7 +47,7 @@
 #stage[data-style="editorial-archive-luxury"] .split{ gap:56px; }
 #stage[data-style="editorial-archive-luxury"] .panel h2{ font:400 2rem var(--font-display); font-style:italic; }
 #stage[data-style="editorial-archive-luxury"] label{ font:500 .68rem var(--font-mono); text-transform:uppercase; letter-spacing:.2em; }
-#stage[data-style="editorial-archive-luxury"] input[type=text],#stage[data-style="editorial-archive-luxury"] input[type=email],#stage[data-style="editorial-archive-luxury"] select,#stage[data-style="editorial-archive-luxury"] textarea{ background:transparent; border:0; border-bottom:1px solid #1b1814; border-radius:0; font:400 1.1rem var(--font-body); padding-left:0; text-transform:none; letter-spacing:0; }
+#stage[data-style="editorial-archive-luxury"] input:is([type=text],[type=search]),#stage[data-style="editorial-archive-luxury"] input:is([type=email],[type=password]),#stage[data-style="editorial-archive-luxury"] select,#stage[data-style="editorial-archive-luxury"] textarea{ background:transparent; border:0; border-bottom:1px solid #1b1814; border-radius:0; font:400 1.1rem var(--font-body); padding-left:0; text-transform:none; letter-spacing:0; }
 #stage[data-style="editorial-archive-luxury"] input[type=checkbox],#stage[data-style="editorial-archive-luxury"] input[type=range]{ accent-color:#7d3f1f; }
 #stage[data-style="editorial-archive-luxury"] .inline{ font-family:var(--font-body); font-size:1.05rem; text-transform:none; letter-spacing:0; }
 #stage[data-style="editorial-archive-luxury"] .switch{ background:#8c8474; border-radius:99px; } #stage[data-style="editorial-archive-luxury"] .switch:checked{ background:#7d3f1f; } #stage[data-style="editorial-archive-luxury"] .switch::after{ background:#f4efe5; }
@@ -69,3 +69,5 @@
 #stage[data-style="editorial-archive-luxury"][data-variant="alternate"]::after {
   background-image: linear-gradient(90deg, transparent 8%, color-mix(in srgb, var(--accent) 35%, transparent) 8% 8.15%, transparent 8.15% 91.85%, color-mix(in srgb, var(--accent) 35%, transparent) 91.85% 92%, transparent 92%);
 }
+/* The toggle follows the square corners of every other control in this style. */
+#stage[data-style="editorial-archive-luxury"] .switch, #stage[data-style="editorial-archive-luxury"] .switch::after { border-radius: 0; }

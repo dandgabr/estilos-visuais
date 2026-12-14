@@ -45,11 +45,11 @@
 #stage[data-style="neo-brutalism"] .bars i{ border:3px solid #000; border-bottom:0; border-radius:0; background:#FF6B6B; }
 #stage[data-style="neo-brutalism"] .bars i:nth-child(odd){ background:#74B9FF; }
 #stage[data-style="neo-brutalism"] .panel h2{ font-family:var(--font-display); text-transform:uppercase; }
-#stage[data-style="neo-brutalism"] input[type=text],#stage[data-style="neo-brutalism"] input:is([type=email], [type=password]),#stage[data-style="neo-brutalism"] select,#stage[data-style="neo-brutalism"] textarea{ border:3px solid #000; border-radius:0; box-shadow:3px 3px 0 #000; background:#fff; }
+#stage[data-style="neo-brutalism"] input:is([type=text],[type=search]),#stage[data-style="neo-brutalism"] input:is([type=email], [type=password]),#stage[data-style="neo-brutalism"] select,#stage[data-style="neo-brutalism"] textarea{ border:3px solid #000; border-radius:0; box-shadow:3px 3px 0 #000; background:#fff; }
 #stage[data-style="neo-brutalism"] input:focus-visible,#stage[data-style="neo-brutalism"] select:focus-visible,#stage[data-style="neo-brutalism"] textarea:focus-visible{ background:#FFF3BF; }
-#stage[data-style="neo-brutalism"] input[type=checkbox]{ appearance:none; width:24px; height:24px; border:3px solid #000; background:#fff; display:grid; place-content:center; flex:none; margin:0; }
-#stage[data-style="neo-brutalism"] input[type=checkbox]:checked{ background:#FFD23F; }
-#stage[data-style="neo-brutalism"] input[type=checkbox]:checked::after{ content:"✕"; font-weight:900; line-height:1; }
+#stage[data-style="neo-brutalism"] input[type=checkbox]:not(.switch){ appearance:none; width:24px; height:24px; border:3px solid #000; background:#fff; display:grid; place-content:center; flex:none; margin:0; }
+#stage[data-style="neo-brutalism"] input[type=checkbox]:not(.switch):checked{ background:#FFD23F; }
+#stage[data-style="neo-brutalism"] input[type=checkbox]:not(.switch):checked::after{ content:"✕"; font-weight:900; line-height:1; }
 #stage[data-style="neo-brutalism"] .switch{ border:3px solid #000; border-radius:0; background:#fff; width:56px; height:30px; }
 #stage[data-style="neo-brutalism"] .switch::after{ border-radius:0; background:#000; width:18px; height:18px; top:3px; left:3px; }
 #stage[data-style="neo-brutalism"] .switch:checked{ background:#7bd88f; } #stage[data-style="neo-brutalism"] .switch:checked::after{ transform:translateX(26px); }

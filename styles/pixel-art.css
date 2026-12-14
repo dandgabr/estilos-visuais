@@ -121,3 +121,13 @@
   background-image: repeating-conic-gradient(color-mix(in srgb, var(--accent) 24%, transparent) 0deg 90deg, transparent 90deg 180deg);
   background-size: 24px 24px;
 }
+
+/* Square corners everywhere else in this style: badges follow suit instead of the generic pill. */
+#stage[data-style="pixel-art"] .badge { border-radius: 0; }
+/* The toggle follows the square corners of every other control in this style. */
+#stage[data-style="pixel-art"] .switch, #stage[data-style="pixel-art"] .switch::after { border-radius: 0; }
+/* No circles in this interface language: avatars and presence markers are square blocks. */
+#stage[data-style="pixel-art"] :is(.avatar-lg, .avatar-sm, .status-indicator) { border-radius: 0; }
+/* Segmented fill, like the block progress bars of this interface era, instead of a smooth modern bar. */
+#stage[data-style="pixel-art"] .progress-bar { height: 10px; }
+#stage[data-style="pixel-art"] .progress-bar i { background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 8px); }

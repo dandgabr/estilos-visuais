@@ -27,7 +27,7 @@
 #stage[data-style="silkpunk"] .kpi-value { font-family: var(--font-display); font-size: 2.6rem; color: #c3272b; }
 #stage[data-style="silkpunk"] .badge { border: 1px solid #c9a050; border-radius: 4px; background: #ede3ce; font-family: var(--font-display); }
 #stage[data-style="silkpunk"] .bars i { border-radius: 4px 4px 0 0; background: linear-gradient(to top, #c3272b, #c9a050); }
-#stage[data-style="silkpunk"] input[type=text], #stage[data-style="silkpunk"] input[type=email], #stage[data-style="silkpunk"] select, #stage[data-style="silkpunk"] textarea { background: #ffffff; border: 1px solid #c9a050; border-radius: 4px; color: #1d2a44; font-family: inherit; }
+#stage[data-style="silkpunk"] input:is([type=text],[type=search]), #stage[data-style="silkpunk"] input:is([type=email],[type=password]), #stage[data-style="silkpunk"] select, #stage[data-style="silkpunk"] textarea { background: #ffffff; border: 1px solid #c9a050; border-radius: 4px; color: #1d2a44; font-family: inherit; }
 #stage[data-style="silkpunk"] input:focus, #stage[data-style="silkpunk"] textarea:focus, #stage[data-style="silkpunk"] select:focus { outline: 2px solid #c3272b; border-color: #c3272b; }
 #stage[data-style="silkpunk"] .switch { border-radius: 4px; background: #ede3ce; border: 1px solid #c9a050; }
 #stage[data-style="silkpunk"] .switch::after { border-radius: 2px; background: #c9a050; }

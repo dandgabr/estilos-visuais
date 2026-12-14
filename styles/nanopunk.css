@@ -50,8 +50,8 @@
 #stage[data-style="nanopunk"] .bars{border-bottom:1px solid var(--accent);gap:6px;align-items:flex-end}
 #stage[data-style="nanopunk"] .bars i{border-radius:0;background:radial-gradient(circle,var(--accent) 0 2px,transparent 2.5px) 0 0/6px 6px,linear-gradient(180deg,rgba(77,227,255,.35),rgba(0,124,153,.15))}
 #stage[data-style="nanopunk"] .bars i:last-child{background:radial-gradient(circle,#fff 0 1.5px,transparent 2px) 0 0/6px 6px,linear-gradient(180deg,#007c99,#005f77)}
-#stage[data-style="nanopunk"] input[type=text],#stage[data-style="nanopunk"] input[type=email],#stage[data-style="nanopunk"] select,#stage[data-style="nanopunk"] textarea{background:#fff;border:1px solid var(--border);border-radius:2px;color:var(--fg);font-family:var(--font-body)}
-#stage[data-style="nanopunk"] input[type=text]:focus,#stage[data-style="nanopunk"] input[type=email]:focus,#stage[data-style="nanopunk"] textarea:focus,#stage[data-style="nanopunk"] select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(77,227,255,.4)}
+#stage[data-style="nanopunk"] input:is([type=text],[type=search]),#stage[data-style="nanopunk"] input:is([type=email],[type=password]),#stage[data-style="nanopunk"] select,#stage[data-style="nanopunk"] textarea{background:#fff;border:1px solid var(--border);border-radius:2px;color:var(--fg);font-family:var(--font-body)}
+#stage[data-style="nanopunk"] input:is([type=text],[type=search]):focus,#stage[data-style="nanopunk"] input:is([type=email],[type=password]):focus,#stage[data-style="nanopunk"] textarea:focus,#stage[data-style="nanopunk"] select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(77,227,255,.4)}
 #stage[data-style="nanopunk"] input::placeholder,#stage[data-style="nanopunk"] textarea::placeholder{color:#5e7683}
 #stage[data-style="nanopunk"] input[type=checkbox],#stage[data-style="nanopunk"] input[type=range]{accent-color:var(--accent)}
 #stage[data-style="nanopunk"] .switch{background:#c9dbe3;border-radius:99px}

@@ -58,7 +58,7 @@
 }
 #stage form { display: grid; gap: 14px; }
 #stage label { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
-#stage input[type=text], #stage input[type=email], #stage select, #stage textarea {
+#stage input:is([type=text], [type=email], [type=password], [type=search]), #stage select, #stage textarea {
   font: inherit; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--fg); min-height: 44px; width: 100%;
 }
 /* Native controls inherit the active theme accent instead of Chromium's blue default. */
@@ -95,13 +95,18 @@ html[dir="rtl"] #stage th, html[dir="rtl"] #stage td { text-align: right; }
 #stage .kanban-col-head { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
 #stage .kanban-col-head h3 { font-size: 1.1rem; margin: 0; flex: 1; }
 #stage .kanban-dot { width: 10px; height: 10px; border-radius: 50%; }
+/* Column dots use each style's own status colours rather than a fixed palette. */
+#stage .kanban-col:nth-child(1) .kanban-dot { background: var(--muted); }
+#stage .kanban-col:nth-child(2) .kanban-dot { background: var(--accent); }
+#stage .kanban-col:nth-child(3) .kanban-dot { background: var(--ok); }
 #stage .kanban-cards { display: grid; gap: 12px; }
 #stage .kanban-card { padding: 14px; }
 #stage .kanban-card h4 { margin: 8px 0 4px; font-size: 1rem; }
 #stage .kanban-card p { font-size: .85rem; color: var(--muted); margin: 0 0 12px; }
 #stage .kanban-progress { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-#stage .progress-bar { flex: 1; height: 6px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; }
-#stage .progress-bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+/* Follow each style's corner token: square styles get square bars, rounded ones stay pill-like. */
+#stage .progress-bar { flex: 1; height: 6px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+#stage .progress-bar i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
 #stage .progress-val { font-size: .75rem; font-weight: 600; color: var(--muted); }
 #stage .kanban-card-foot { display: flex; justify-content: space-between; align-items: center; font-size: .75rem; color: var(--muted); }
 #stage .avatar-sm { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .7rem; }
@@ -126,7 +131,7 @@ html[dir="rtl"] #stage th, html[dir="rtl"] #stage td { text-align: right; }
 #stage .analytics-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: var(--gap); }
 #stage .table-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
 #stage .table-toolbar h3 { margin: 0; }
-#stage .search-sm { width: 220px; font-size: .85rem; padding: 6px 10px; min-height: 34px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: inherit; }
+#stage .table-toolbar .search-sm { width: min(220px, 100%); font-size: .85rem; padding: 6px 10px; min-height: 34px; }
 #stage .table-dense th, #stage .table-dense td { padding: 12px 14px; }
 #stage .sparkline-bar { display: flex; align-items: flex-end; gap: 3px; height: 20px; width: 60px; }
 #stage .sparkline-bar i { flex: 1; background: var(--accent); height: var(--h); border-radius: 1px; }

@@ -34,7 +34,7 @@
 #stage[data-style="material-you"] .bars i{background:#6750a4;border-radius:12px 12px 4px 4px}
 #stage[data-style="material-you"] .bars i:nth-child(odd){background:#b8a7e6}
 #stage[data-style="material-you"] .bars i:last-child{background:#6750a4}
-#stage[data-style="material-you"] input[type=text],#stage[data-style="material-you"] input:is([type=email], [type=password]),#stage[data-style="material-you"] select,#stage[data-style="material-you"] textarea{background:#fff;border:1px solid #79747e;border-radius:12px}
+#stage[data-style="material-you"] input:is([type=text],[type=search]),#stage[data-style="material-you"] input:is([type=email], [type=password]),#stage[data-style="material-you"] select,#stage[data-style="material-you"] textarea{background:#fff;border:1px solid #79747e;border-radius:12px}
 #stage[data-style="material-you"] input:focus-visible,#stage[data-style="material-you"] select:focus-visible,#stage[data-style="material-you"] textarea:focus-visible{outline:0;border-color:#6750a4;box-shadow:0 0 0 2px #6750a4}
 #stage[data-style="material-you"] input[type=checkbox],#stage[data-style="material-you"] input[type=range]{accent-color:#6750a4}
 #stage[data-style="material-you"] .switch{background:#e6e0e9;border:2px solid #79747e;height:28px;width:48px}

@@ -27,7 +27,7 @@
 #stage[data-style="analog-newspaper-broadsheet"] .badge { border: 1px solid #1c1b1a; border-radius: 0; background: #eae4d5; font-family: sans-serif; text-transform: uppercase; font-size: .72rem; }
 #stage[data-style="analog-newspaper-broadsheet"] .bars i { border-radius: 0; background: #1c1b1a; }
 #stage[data-style="analog-newspaper-broadsheet"] .bars i:nth-child(even) { background: #a82c2c; }
-#stage[data-style="analog-newspaper-broadsheet"] input[type=text], #stage[data-style="analog-newspaper-broadsheet"] input[type=email], #stage[data-style="analog-newspaper-broadsheet"] select, #stage[data-style="analog-newspaper-broadsheet"] textarea { background: #fff; border: 1px solid #1c1b1a; border-radius: 0; font-family: inherit; }
+#stage[data-style="analog-newspaper-broadsheet"] input:is([type=text],[type=search]), #stage[data-style="analog-newspaper-broadsheet"] input:is([type=email],[type=password]), #stage[data-style="analog-newspaper-broadsheet"] select, #stage[data-style="analog-newspaper-broadsheet"] textarea { background: #fff; border: 1px solid #1c1b1a; border-radius: 0; font-family: inherit; }
 #stage[data-style="analog-newspaper-broadsheet"] input:focus, #stage[data-style="analog-newspaper-broadsheet"] select:focus, #stage[data-style="analog-newspaper-broadsheet"] textarea:focus { outline: 2px solid #a82c2c; outline-offset: 1px; }
 #stage[data-style="analog-newspaper-broadsheet"] .switch { border-radius: 0; background: #eae4d5; border: 1px solid #1c1b1a; }
 #stage[data-style="analog-newspaper-broadsheet"] .switch::after { border-radius: 0; background: #1c1b1a; }

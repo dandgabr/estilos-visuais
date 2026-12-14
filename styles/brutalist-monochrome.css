@@ -31,7 +31,7 @@
 #stage[data-style="brutalist-monochrome"] .badge { border: 1px solid #ffffff; border-radius: 0; background: transparent; color: #ffffff; font-family: var(--font-mono); letter-spacing: 0.08em; }
 #stage[data-style="brutalist-monochrome"] .bars { border-bottom: 2px solid #ffffff; }
 #stage[data-style="brutalist-monochrome"] .bars i { border-radius: 0; background: #ffffff; border: 1px solid #000000; }
-#stage[data-style="brutalist-monochrome"] input[type=text], #stage[data-style="brutalist-monochrome"] input:is([type=email], [type=password]), #stage[data-style="brutalist-monochrome"] select, #stage[data-style="brutalist-monochrome"] textarea { background: #000000; border: 1px solid #ffffff; border-radius: 0; color: #ffffff; font-family: var(--font-mono); }
+#stage[data-style="brutalist-monochrome"] input:is([type=text],[type=search]), #stage[data-style="brutalist-monochrome"] input:is([type=email], [type=password]), #stage[data-style="brutalist-monochrome"] select, #stage[data-style="brutalist-monochrome"] textarea { background: #000000; border: 1px solid #ffffff; border-radius: 0; color: #ffffff; font-family: var(--font-mono); }
 #stage[data-style="brutalist-monochrome"] input:focus, #stage[data-style="brutalist-monochrome"] select:focus, #stage[data-style="brutalist-monochrome"] textarea:focus { outline: 2px solid #ffffff; outline-offset: 2px; }
 #stage[data-style="brutalist-monochrome"] .switch { border-radius: 0; background: #000; border: 1px solid #fff; }
 #stage[data-style="brutalist-monochrome"] .switch::after { border-radius: 0; background: #fff; }

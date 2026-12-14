@@ -62,7 +62,7 @@
 #stage[data-style="isometric"] .bars i:hover { transform: translateY(-6px); }
 #stage[data-style="isometric"] .bars i:nth-child(even) { background: #e9a02a; } #stage[data-style="isometric"] .bars i:nth-child(even)::before { background: #b87810; } #stage[data-style="isometric"] .bars i:nth-child(even)::after { background: #ffd37a; }
 #stage[data-style="isometric"] .panel h2 { font-weight: 700; text-transform: uppercase; font-size: 1.2rem; }
-#stage[data-style="isometric"] input[type=text], #stage[data-style="isometric"] input[type=email], #stage[data-style="isometric"] select, #stage[data-style="isometric"] textarea { border: 2px solid var(--fg); border-radius: 0; background: #f6faff; box-shadow: inset 3px 3px 0 rgba(31,111,208,.15); }
+#stage[data-style="isometric"] input:is([type=text],[type=search]), #stage[data-style="isometric"] input:is([type=email],[type=password]), #stage[data-style="isometric"] select, #stage[data-style="isometric"] textarea { border: 2px solid var(--fg); border-radius: 0; background: #f6faff; box-shadow: inset 3px 3px 0 rgba(31,111,208,.15); }
 #stage[data-style="isometric"] input:focus-visible, #stage[data-style="isometric"] select:focus-visible, #stage[data-style="isometric"] textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; background: #fff; }
 #stage[data-style="isometric"] .switch { border-radius: 0; background: #8aa3c4; width: 48px; height: 26px; transform: skewX(-12deg); }
 #stage[data-style="isometric"] .switch::after { border-radius: 0; background: #fff; top: 3px; width: 20px; height: 20px; box-shadow: 2px 2px 0 rgba(0,0,0,.25); }

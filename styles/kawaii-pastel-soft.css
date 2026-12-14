@@ -40,7 +40,7 @@
 #stage[data-style="kawaii-pastel-soft"] .badge { border-radius: 99px; background: #ffe5ec; border: 2px solid #ffccd5; font-weight: 800; }
 #stage[data-style="kawaii-pastel-soft"] .bars i { border-radius: 99px 99px 0 0; background: #ffb3c6; }
 #stage[data-style="kawaii-pastel-soft"] .bars i:nth-child(even) { background: #d8bbff; }
-#stage[data-style="kawaii-pastel-soft"] input[type=text], #stage[data-style="kawaii-pastel-soft"] input[type=email], #stage[data-style="kawaii-pastel-soft"] select, #stage[data-style="kawaii-pastel-soft"] textarea { background: #fffafc; border: 3px solid #ffccd5; border-radius: 20px; color: #5c3d46; font-family: inherit; }
+#stage[data-style="kawaii-pastel-soft"] input:is([type=text],[type=search]), #stage[data-style="kawaii-pastel-soft"] input:is([type=email],[type=password]), #stage[data-style="kawaii-pastel-soft"] select, #stage[data-style="kawaii-pastel-soft"] textarea { background: #fffafc; border: 3px solid #ffccd5; border-radius: 20px; color: #5c3d46; font-family: inherit; }
 #stage[data-style="kawaii-pastel-soft"] input:focus, #stage[data-style="kawaii-pastel-soft"] textarea:focus, #stage[data-style="kawaii-pastel-soft"] select:focus { outline: 2px solid #ff8fab; }
 #stage[data-style="kawaii-pastel-soft"] .switch { border-radius: 99px; background: #ffe5ec; border: 2px solid #ffccd5; }
 #stage[data-style="kawaii-pastel-soft"] .switch::after { border-radius: 50%; background: #ff8fab; box-shadow: 0 2px 4px rgba(255,143,171,.4); }

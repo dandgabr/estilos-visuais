@@ -50,7 +50,7 @@
 #stage[data-style="memphis"] .bars i{ border:3px solid #111; border-bottom:0; border-radius:99px 99px 0 0; background:#ff71ce; }
 #stage[data-style="memphis"] .bars i:nth-child(3n+2){ background:#01cdfe; border-radius:0; } #stage[data-style="memphis"] .bars i:nth-child(3n){ background:#ffd400; border-radius:0 99px 0 0; }
 #stage[data-style="memphis"] .panel h2{ font-family:'Lilita One',sans-serif; font-weight:400; font-size:1.8rem; }
-#stage[data-style="memphis"] input[type=text],#stage[data-style="memphis"] input[type=email],#stage[data-style="memphis"] select,#stage[data-style="memphis"] textarea{ border:3px solid #111; border-radius:0; background:#fff; box-shadow:4px 4px 0 #ffd400; }
+#stage[data-style="memphis"] input:is([type=text],[type=search]),#stage[data-style="memphis"] input:is([type=email],[type=password]),#stage[data-style="memphis"] select,#stage[data-style="memphis"] textarea{ border:3px solid #111; border-radius:0; background:#fff; box-shadow:4px 4px 0 #ffd400; }
 #stage[data-style="memphis"] input[type=checkbox],#stage[data-style="memphis"] input[type=range]{ accent-color:#ff71ce; }
 #stage[data-style="memphis"] .switch{ border:3px solid #111; background:#cfcfcf; width:52px; height:28px; } #stage[data-style="memphis"] .switch::after{ background:#111; width:16px; height:16px; top:3px; left:3px; } #stage[data-style="memphis"] .switch:checked{ background:#01cdfe; } #stage[data-style="memphis"] .switch:checked::after{ transform:translateX(24px); }
 #stage[data-style="memphis"] th{ background:#111; color:#ffd400; border:0; }

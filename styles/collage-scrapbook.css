@@ -55,7 +55,7 @@
 #stage[data-style="collage-scrapbook"] .bars i:nth-child(odd){ background:#2f6fb5; --r:-2deg; } #stage[data-style="collage-scrapbook"] .bars i:nth-child(3n){ background:#806400; --r:2deg; }
 #stage[data-style="collage-scrapbook"] .panel h2{ font:400 1.7rem var(--font-display); }
 #stage[data-style="collage-scrapbook"] label{ font-family:var(--font-mono); font-weight:400; }
-#stage[data-style="collage-scrapbook"] input[type=text],#stage[data-style="collage-scrapbook"] input[type=email],#stage[data-style="collage-scrapbook"] select,#stage[data-style="collage-scrapbook"] textarea{ background:#fffdf5; border:0; border-bottom:2px solid #241a10; border-radius:0; font-family:var(--font-body); box-shadow:inset 0 0 0 1px rgba(36,26,16,.2); }
+#stage[data-style="collage-scrapbook"] input:is([type=text],[type=search]),#stage[data-style="collage-scrapbook"] input:is([type=email],[type=password]),#stage[data-style="collage-scrapbook"] select,#stage[data-style="collage-scrapbook"] textarea{ background:#fffdf5; border:0; border-bottom:2px solid #241a10; border-radius:0; font-family:var(--font-body); box-shadow:inset 0 0 0 1px rgba(36,26,16,.2); }
 #stage[data-style="collage-scrapbook"] input[type=checkbox],#stage[data-style="collage-scrapbook"] input[type=range]{ accent-color:#d6362b; }
 #stage[data-style="collage-scrapbook"] .inline{ font-family:var(--font-body); }
 #stage[data-style="collage-scrapbook"] .switch{ background:#a89b84; border-radius:3px; } #stage[data-style="collage-scrapbook"] .switch::after{ border-radius:1px; background:#f7f1e3; } #stage[data-style="collage-scrapbook"] .switch:checked{ background:#1f6a35; }

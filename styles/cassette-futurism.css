@@ -33,7 +33,7 @@
 #stage[data-style="cassette-futurism"] .badge.danger { border-color: #ff3333; color: #ff3333; text-shadow: 0 0 4px #ff3333; }
 #stage[data-style="cassette-futurism"] .bars { border-bottom: 2px solid #33ff33; }
 #stage[data-style="cassette-futurism"] .bars i { border-radius: 0; background: #33ff33; box-shadow: 0 0 6px #33ff33; }
-#stage[data-style="cassette-futurism"] input[type=text], #stage[data-style="cassette-futurism"] input[type=email], #stage[data-style="cassette-futurism"] select, #stage[data-style="cassette-futurism"] textarea { background: #050806; border: 2px solid #33ff33; color: #33ff33; font-size: 1.3rem; font-family: inherit; }
+#stage[data-style="cassette-futurism"] input:is([type=text],[type=search]), #stage[data-style="cassette-futurism"] input:is([type=email],[type=password]), #stage[data-style="cassette-futurism"] select, #stage[data-style="cassette-futurism"] textarea { background: #050806; border: 2px solid #33ff33; color: #33ff33; font-size: 1.3rem; font-family: inherit; }
 #stage[data-style="cassette-futurism"] input:focus, #stage[data-style="cassette-futurism"] textarea:focus, #stage[data-style="cassette-futurism"] select:focus { outline: 2px solid #ffb000; box-shadow: 0 0 10px #ffb000; }
 @media (max-width: 380px) {
   #stage[data-style="cassette-futurism"] .hero .display { max-inline-size: 100%; overflow-wrap: anywhere; }
@@ -47,3 +47,5 @@
 #stage[data-style="cassette-futurism"] tbody tr:hover { background: rgba(51,255,51,.1); }
 #stage[data-style="cassette-futurism"] .toast { background: #080c09; border: 2px solid #ffb000; color: #ffb000; font-size: 1.3rem; text-shadow: 0 0 4px #ffb000; }
 #stage[data-style="cassette-futurism"] dialog { background: #0a0d0b; border: 4px solid #d8ceb9; color: #33ff33; box-shadow: inset 0 0 25px #000, 0 0 20px rgba(51,255,51,.3); font-size: 1.3rem; }
+/* No circles in this interface language: avatars and presence markers are square blocks. */
+#stage[data-style="cassette-futurism"] :is(.avatar-lg, .avatar-sm, .status-indicator) { border-radius: 0; }

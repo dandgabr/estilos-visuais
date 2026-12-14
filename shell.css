@@ -467,14 +467,12 @@ body { background: var(--s-bg); color: var(--s-fg); font: 14px/1.4 system-ui, sa
 .example-controls, .example-actions { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
 .example-controls { justify-content: space-between; border-block-end: 1px solid var(--border); padding-block-end: .85rem; }
 .example-controls label { min-inline-size: min(100%, 12rem); }
+/* Size only: fields in the examples keep each style's own field treatment. */
 #stage #view-exemplos :is(input:not([type=checkbox]), select) {
   inline-size: 100%;
   min-block-size: 44px;
   min-inline-size: 0;
-  background-color: var(--surface-2);
-  color: var(--fg);
 }
-#view-exemplos input[type=password] { padding: .55rem .75rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--fg); font: inherit; }
 .example-scene { min-inline-size: 0; overflow-wrap: anywhere; }
 #stage #view-exemplos .example-scene :is(h1, h2) { min-inline-size: 0; max-inline-size: 100%; white-space: normal; }
 .example-scene > .example-actions { margin-block: 1rem; }

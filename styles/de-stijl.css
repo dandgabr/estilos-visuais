@@ -62,7 +62,7 @@
 #stage[data-style="de-stijl"] .split { gap:0; border-bottom:var(--rule) solid #111; padding-inline:0; align-items:stretch; }
 #stage[data-style="de-stijl"] .split .panel:first-child { border-right:var(--rule) solid #111; }
 #stage[data-style="de-stijl"] .panel h2 { font-size:1.4rem; }
-#stage[data-style="de-stijl"] input[type=text], #stage[data-style="de-stijl"] input[type=email], #stage[data-style="de-stijl"] select, #stage[data-style="de-stijl"] textarea { border:4px solid #111; border-radius:0; background:#fff; }
+#stage[data-style="de-stijl"] input:is([type=text],[type=search]), #stage[data-style="de-stijl"] input:is([type=email],[type=password]), #stage[data-style="de-stijl"] select, #stage[data-style="de-stijl"] textarea { border:4px solid #111; border-radius:0; background:#fff; }
 #stage[data-style="de-stijl"] input[type=checkbox], #stage[data-style="de-stijl"] input[type=range] { accent-color:var(--red); }
 #stage[data-style="de-stijl"] .switch { background:#fff; border:4px solid #111; border-radius:0; }
 #stage[data-style="de-stijl"] .switch::after { background:#111; border-radius:0; top:0; left:0; }

@@ -41,7 +41,7 @@
 #stage[data-style="metro-modern-ui"] .feature a{font-weight:600}
 #stage[data-style="metro-modern-ui"] .chart{background:#2d2d2d}
 #stage[data-style="metro-modern-ui"] .bars i{border-radius:0;background:#e3a21a}
-#stage[data-style="metro-modern-ui"] input[type=text],#stage[data-style="metro-modern-ui"] input:is([type=email], [type=password]),#stage[data-style="metro-modern-ui"] select,#stage[data-style="metro-modern-ui"] textarea{background:#fff;color:#111;border:2px solid #9a9a9a;border-radius:0}
+#stage[data-style="metro-modern-ui"] input:is([type=text],[type=search]),#stage[data-style="metro-modern-ui"] input:is([type=email], [type=password]),#stage[data-style="metro-modern-ui"] select,#stage[data-style="metro-modern-ui"] textarea{background:#fff;color:#111;border:2px solid #9a9a9a;border-radius:0}
 #stage[data-style="metro-modern-ui"] input:focus-visible,#stage[data-style="metro-modern-ui"] select:focus-visible,#stage[data-style="metro-modern-ui"] textarea:focus-visible{outline:0;border-color:#0063b1}
 #stage[data-style="metro-modern-ui"] input[type=checkbox],#stage[data-style="metro-modern-ui"] input[type=range]{accent-color:#3b9af0}
 #stage[data-style="metro-modern-ui"] .switch{border-radius:0;background:#fff;height:22px;width:48px;border:2px solid #fff;background:transparent}
@@ -54,3 +54,5 @@
 #stage[data-style="metro-modern-ui"] .toast .btn-ghost{border-color:#111;color:#111}
 #stage[data-style="metro-modern-ui"] dialog{border:0;border-radius:0;background:#0063b1;color:#fff}
 #stage[data-style="metro-modern-ui"] .footer{border-top:0;color:#bdbdbd}
+/* No circles in this interface language: avatars and presence markers are square blocks. */
+#stage[data-style="metro-modern-ui"] :is(.avatar-lg, .avatar-sm, .status-indicator) { border-radius: 0; }

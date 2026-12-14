@@ -44,8 +44,8 @@
 #stage[data-style="gothicpunk"] .badge:not(.ok):not(.warn):not(.danger){color:var(--muted)}
 #stage[data-style="gothicpunk"] .bars{border-bottom:1px solid var(--gold)}
 #stage[data-style="gothicpunk"] .bars i{border-radius:50% 50% 0 0/22px 22px 0 0;background:linear-gradient(180deg,#d9232f,var(--blood));border:1px solid var(--gold)}
-#stage[data-style="gothicpunk"] input[type=text],#stage[data-style="gothicpunk"] input[type=email],#stage[data-style="gothicpunk"] select,#stage[data-style="gothicpunk"] textarea{background:#0B0A0C;border:1px solid var(--border);border-bottom:2px solid var(--gold);border-radius:0;color:var(--fg);font-size:1.05rem}
-#stage[data-style="gothicpunk"] input[type=text]:focus,#stage[data-style="gothicpunk"] input[type=email]:focus,#stage[data-style="gothicpunk"] textarea:focus,#stage[data-style="gothicpunk"] select:focus{border-color:var(--accent)}
+#stage[data-style="gothicpunk"] input:is([type=text],[type=search]),#stage[data-style="gothicpunk"] input:is([type=email],[type=password]),#stage[data-style="gothicpunk"] select,#stage[data-style="gothicpunk"] textarea{background:#0B0A0C;border:1px solid var(--border);border-bottom:2px solid var(--gold);border-radius:0;color:var(--fg);font-size:1.05rem}
+#stage[data-style="gothicpunk"] input:is([type=text],[type=search]):focus,#stage[data-style="gothicpunk"] input:is([type=email],[type=password]):focus,#stage[data-style="gothicpunk"] textarea:focus,#stage[data-style="gothicpunk"] select:focus{border-color:var(--accent)}
 #stage[data-style="gothicpunk"] input::placeholder,#stage[data-style="gothicpunk"] textarea::placeholder{color:#968d7c;font-style:italic}
 #stage[data-style="gothicpunk"] input[type=checkbox],#stage[data-style="gothicpunk"] input[type=range]{accent-color:var(--accent)}
 #stage[data-style="gothicpunk"] .switch{background:#1e1a20;border:1px solid var(--gold);border-radius:99px}
@@ -57,3 +57,5 @@
 #stage[data-style="gothicpunk"] dialog{background:#151317;color:var(--fg);border:1px solid var(--gold);border-radius:0;box-shadow:0 0 0 6px #0B0A0C,0 0 0 7px var(--blood),0 0 60px rgba(139,10,26,.5);clip-path:polygon(0 14px,14px 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
 #stage[data-style="gothicpunk"] dialog::backdrop{background:rgba(0,0,0,.85)}
 #stage[data-style="gothicpunk"] .footer{border-top:1px solid var(--gold);text-align:center;font-style:italic}
+/* The toggle follows the square corners of every other control in this style. */
+#stage[data-style="gothicpunk"] .switch, #stage[data-style="gothicpunk"] .switch::after { border-radius: 0; }

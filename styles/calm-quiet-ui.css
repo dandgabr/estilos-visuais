@@ -26,7 +26,7 @@
 #stage[data-style="calm-quiet-ui"] .badge{background:transparent;border-color:var(--border)}
 #stage[data-style="calm-quiet-ui"] .bars i{background:#a9bcae;border-radius:99px 99px 4px 4px}
 #stage[data-style="calm-quiet-ui"] .bars i:last-child{background:#4f6b5c}
-#stage[data-style="calm-quiet-ui"] input[type=text],#stage[data-style="calm-quiet-ui"] input:is([type=email], [type=password]),#stage[data-style="calm-quiet-ui"] select,#stage[data-style="calm-quiet-ui"] textarea{background:#fff;border-color:var(--border);transition:border-color .4s}
+#stage[data-style="calm-quiet-ui"] input:is([type=text],[type=search]),#stage[data-style="calm-quiet-ui"] input:is([type=email], [type=password]),#stage[data-style="calm-quiet-ui"] select,#stage[data-style="calm-quiet-ui"] textarea{background:#fff;border-color:var(--border);transition:border-color .4s}
 #stage[data-style="calm-quiet-ui"] input:hover,#stage[data-style="calm-quiet-ui"] textarea:hover{border-color:#b8b0a0}
 #stage[data-style="calm-quiet-ui"] th{letter-spacing:.04em;text-transform:none;font-size:.85rem}
 #stage[data-style="calm-quiet-ui"] .toast{background:#e7ece6;color:#2f3b33;border-radius:14px}

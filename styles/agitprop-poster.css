@@ -130,3 +130,8 @@
     overflow-wrap: break-word;
   }
 }
+
+/* Square corners everywhere else in this style: badges follow suit instead of the generic pill. */
+#stage[data-style="agitprop-poster"] .badge { border-radius: 0; }
+/* The toggle follows the square corners of every other control in this style. */
+#stage[data-style="agitprop-poster"] .switch, #stage[data-style="agitprop-poster"] .switch::after { border-radius: 0; }

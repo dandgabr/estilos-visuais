@@ -140,3 +140,8 @@
   background-image: radial-gradient(circle at 3px 3px, color-mix(in srgb, var(--accent) 45%, transparent) 0 1px, transparent 1.4px);
   background-size: 7px 7px;
 }
+
+/* Square corners everywhere else in this style: badges follow suit instead of the generic pill. */
+#stage[data-style="risograph"] .badge { border-radius: 0; }
+/* The toggle follows the square corners of every other control in this style. */
+#stage[data-style="risograph"] .switch, #stage[data-style="risograph"] .switch::after { border-radius: 0; }

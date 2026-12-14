@@ -42,7 +42,7 @@
 #stage[data-style="dieselpunk"] .bars{border-bottom:3px solid var(--accent)}
 #stage[data-style="dieselpunk"] .bars i{border-radius:0;background:repeating-linear-gradient(-45deg,var(--rust) 0 8px,#b85c33 8px 16px);border:2px solid #0a0b0d}
 #stage[data-style="dieselpunk"] .bars i:last-child{background:repeating-linear-gradient(-45deg,var(--accent) 0 8px,#14161A 8px 16px)}
-#stage[data-style="dieselpunk"] input[type=text],#stage[data-style="dieselpunk"] input[type=email],#stage[data-style="dieselpunk"] select,#stage[data-style="dieselpunk"] textarea{background:#14161A;border:2px solid var(--border);border-radius:0;color:var(--fg);font-family:var(--font-mono);box-shadow:inset 0 3px 0 rgba(0,0,0,.5)}
+#stage[data-style="dieselpunk"] input:is([type=text],[type=search]),#stage[data-style="dieselpunk"] input:is([type=email],[type=password]),#stage[data-style="dieselpunk"] select,#stage[data-style="dieselpunk"] textarea{background:#14161A;border:2px solid var(--border);border-radius:0;color:var(--fg);font-family:var(--font-mono);box-shadow:inset 0 3px 0 rgba(0,0,0,.5)}
 #stage[data-style="dieselpunk"] input::placeholder,#stage[data-style="dieselpunk"] textarea::placeholder{color:#968f7a}
 #stage[data-style="dieselpunk"] label{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-size:.82rem}
 #stage[data-style="dieselpunk"] .inline{text-transform:none;font-family:var(--font-body);letter-spacing:0;font-size:.95rem}

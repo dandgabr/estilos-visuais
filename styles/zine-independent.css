@@ -133,3 +133,8 @@
   background-image: repeating-conic-gradient(color-mix(in srgb, var(--fg) 15%, transparent) 0deg 25deg, transparent 25deg 80deg);
   background-size: 5px 5px;
 }
+
+/* Square corners everywhere else in this style: badges follow suit instead of the generic pill. */
+#stage[data-style="zine-independent"] .badge { border-radius: 0; }
+/* The toggle follows the square corners of every other control in this style. */
+#stage[data-style="zine-independent"] .switch, #stage[data-style="zine-independent"] .switch::after { border-radius: 0; }

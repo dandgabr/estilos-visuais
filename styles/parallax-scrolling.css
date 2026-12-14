@@ -43,7 +43,7 @@
 #stage[data-style="parallax-scrolling"] .feature a, #stage[data-style="parallax-scrolling"] .footer a { color: #ffc27a; }
 #stage[data-style="parallax-scrolling"] .badge { border-radius: 0; background: rgba(255,255,255,.08); font-family: var(--font-display); letter-spacing: .08em; }
 #stage[data-style="parallax-scrolling"] .bars i { background: linear-gradient(180deg,#ffd166,#ff6a3d); border-radius: 0; clip-path: polygon(0 12%,50% 0,100% 12%,100% 100%,0 100%); }
-#stage[data-style="parallax-scrolling"] input[type=text], #stage[data-style="parallax-scrolling"] input[type=email], #stage[data-style="parallax-scrolling"] select, #stage[data-style="parallax-scrolling"] textarea { background: rgba(10,8,30,.7); border-color: var(--border); color: var(--fg); border-radius: 0; }
+#stage[data-style="parallax-scrolling"] input:is([type=text],[type=search]), #stage[data-style="parallax-scrolling"] input:is([type=email],[type=password]), #stage[data-style="parallax-scrolling"] select, #stage[data-style="parallax-scrolling"] textarea { background: rgba(10,8,30,.7); border-color: var(--border); color: var(--fg); border-radius: 0; }
 #stage[data-style="parallax-scrolling"] .switch:checked { background: var(--accent); } #stage[data-style="parallax-scrolling"] .switch { background: #5a4a7a; }
 #stage[data-style="parallax-scrolling"] input[type=range], #stage[data-style="parallax-scrolling"] input[type=checkbox] { accent-color: var(--accent); }
 #stage[data-style="parallax-scrolling"] th { font-family: var(--font-display); letter-spacing: .12em; color: #ffd9a8; }

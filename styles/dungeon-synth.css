@@ -110,3 +110,8 @@
   font-size: 2.4rem;
   color: var(--torch-amber);
 }
+
+/* Square corners everywhere else in this style: badges follow suit instead of the generic pill. */
+#stage[data-style="dungeon-synth"] .badge { border-radius: 0; }
+/* The toggle follows the square corners of every other control in this style. */
+#stage[data-style="dungeon-synth"] .switch, #stage[data-style="dungeon-synth"] .switch::after { border-radius: 0; }

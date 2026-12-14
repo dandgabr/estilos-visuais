@@ -251,7 +251,7 @@
   box-shadow: inset 2px 0 3px rgba(255, 255, 255, 0.75), 0 2px 5px rgba(0, 60, 20, 0.3);
 }
 
-#stage[data-style="frutiger-aero"] input[type=text],
+#stage[data-style="frutiger-aero"] input:is([type=text],[type=search]),
 #stage[data-style="frutiger-aero"] input:is([type=email], [type=password]),
 #stage[data-style="frutiger-aero"] select,
 #stage[data-style="frutiger-aero"] textarea {

@@ -18,17 +18,17 @@
 #stage[data-style="split-screen-dualism"] .btn-primary { background: #ffffff; color: #121316; border: 2px solid #ffffff; }
 #stage[data-style="split-screen-dualism"] .btn-primary:hover { background: transparent; color: #ffffff; }
 #stage[data-style="split-screen-dualism"] .btn-secondary { background: transparent; color: #ffffff; border: 1px solid #282c37; }
-#stage[data-style="split-screen-dualism"] .panel .btn-secondary { background: #ffffff; color: #121316; }
+#stage[data-style="split-screen-dualism"] :is(.panel, .card) .btn-secondary { background: #ffffff; color: #121316; }
 #stage[data-style="split-screen-dualism"] .btn-secondary:hover { background: #282c37; }
-#stage[data-style="split-screen-dualism"] .panel .btn-secondary:hover { color: #ffffff; }
-#stage[data-style="split-screen-dualism"] .panel .btn-secondary:focus-visible { outline-color: #121316; }
+#stage[data-style="split-screen-dualism"] :is(.panel, .card) .btn-secondary:hover { color: #ffffff; }
+#stage[data-style="split-screen-dualism"] :is(.panel, .card) .btn-secondary:focus-visible { outline-color: #121316; }
 #stage[data-style="split-screen-dualism"] .btn-ghost { color: #8c92a4; }
 #stage[data-style="split-screen-dualism"] .card, #stage[data-style="split-screen-dualism"] .panel { background: #ffffff; color: #111111; border: none; border-radius: 8px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); }
 #stage[data-style="split-screen-dualism"] .card .kpi-label { color: #555555; }
 #stage[data-style="split-screen-dualism"] .kpi-value { font-size: 2.8rem; font-weight: 700; color: #111111; }
 #stage[data-style="split-screen-dualism"] .badge { border-radius: 4px; font-weight: 700; background: #e5e7eb; color: #111111; }
 #stage[data-style="split-screen-dualism"] .bars i { border-radius: 4px 4px 0 0; background: #111111; }
-#stage[data-style="split-screen-dualism"] input[type=text], #stage[data-style="split-screen-dualism"] input:is([type=email], [type=password]), #stage[data-style="split-screen-dualism"] select, #stage[data-style="split-screen-dualism"] textarea { background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 4px; color: #111111; font-family: inherit; }
+#stage[data-style="split-screen-dualism"] input:is([type=text],[type=search]), #stage[data-style="split-screen-dualism"] input:is([type=email], [type=password]), #stage[data-style="split-screen-dualism"] select, #stage[data-style="split-screen-dualism"] textarea { background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 4px; color: #111111; font-family: inherit; }
 #stage[data-style="split-screen-dualism"] input:focus, #stage[data-style="split-screen-dualism"] textarea:focus, #stage[data-style="split-screen-dualism"] select:focus { outline: 2px solid #111111; border-color: #111111; }
 #stage[data-style="split-screen-dualism"] .switch { border-radius: 99px; background: #d1d5db; }
 #stage[data-style="split-screen-dualism"] .switch::after { border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
@@ -142,3 +142,6 @@
   #stage[data-style="split-screen-dualism"] .kanban-col:nth-child(2),
   #stage[data-style="split-screen-dualism"] .kanban-col:nth-child(3) { grid-column: 1; grid-row: auto; }
 }
+
+/* Cards are the white half of the duality: their avatars flip to ink so they stay visible. */
+#stage[data-style="split-screen-dualism"] .card :is(.avatar-lg, .avatar-sm) { background: #121316; color: #ffffff; }

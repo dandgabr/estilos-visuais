@@ -35,7 +35,7 @@
 #stage[data-style="gradient-duotone"] .badge.ok{color:#8affc0}#stage[data-style="gradient-duotone"] .badge.warn{color:#ffd36e}#stage[data-style="gradient-duotone"] .badge.danger{color:#ffb0b0}
 #stage[data-style="gradient-duotone"] .feature a{color:#ffb3d1;font-weight:700}
 #stage[data-style="gradient-duotone"] .bars i{background:var(--duo);border-radius:4px 4px 0 0}
-#stage[data-style="gradient-duotone"] input[type=text],#stage[data-style="gradient-duotone"] input:is([type=email], [type=password]),#stage[data-style="gradient-duotone"] select,#stage[data-style="gradient-duotone"] textarea{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3);color:#fff}
+#stage[data-style="gradient-duotone"] input:is([type=text],[type=search]),#stage[data-style="gradient-duotone"] input:is([type=email], [type=password]),#stage[data-style="gradient-duotone"] select,#stage[data-style="gradient-duotone"] textarea{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3);color:#fff}
 #stage[data-style="gradient-duotone"] ::placeholder{color:#d2c2f0}
 #stage[data-style="gradient-duotone"] option{background:#2a0d63}
 #stage[data-style="gradient-duotone"] input[type=checkbox],#stage[data-style="gradient-duotone"] input[type=range]{accent-color:#ff4d8d}

@@ -45,8 +45,8 @@
 #stage[data-style="lunarpunk"] .badge:not(.ok):not(.warn):not(.danger){color:#c7b9ff}
 #stage[data-style="lunarpunk"] .bars i{border-radius:999px 999px 6px 6px;background:linear-gradient(180deg,#c3b6ff,var(--vio) 60%,#33257a);box-shadow:0 0 16px rgba(124,92,255,.5)}
 #stage[data-style="lunarpunk"] .bars i:last-child{background:linear-gradient(180deg,#fff3c4,var(--moon));box-shadow:0 0 22px rgba(242,211,107,.6)}
-#stage[data-style="lunarpunk"] input[type=text],#stage[data-style="lunarpunk"] input[type=email],#stage[data-style="lunarpunk"] select,#stage[data-style="lunarpunk"] textarea{background:rgba(10,14,32,.8);border:1px solid var(--border);border-radius:14px;color:var(--fg)}
-#stage[data-style="lunarpunk"] input[type=text]:focus,#stage[data-style="lunarpunk"] input[type=email]:focus,#stage[data-style="lunarpunk"] textarea:focus,#stage[data-style="lunarpunk"] select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(154,130,255,.3)}
+#stage[data-style="lunarpunk"] input:is([type=text],[type=search]),#stage[data-style="lunarpunk"] input:is([type=email],[type=password]),#stage[data-style="lunarpunk"] select,#stage[data-style="lunarpunk"] textarea{background:rgba(10,14,32,.8);border:1px solid var(--border);border-radius:14px;color:var(--fg)}
+#stage[data-style="lunarpunk"] input:is([type=text],[type=search]):focus,#stage[data-style="lunarpunk"] input:is([type=email],[type=password]):focus,#stage[data-style="lunarpunk"] textarea:focus,#stage[data-style="lunarpunk"] select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(154,130,255,.3)}
 #stage[data-style="lunarpunk"] input::placeholder,#stage[data-style="lunarpunk"] textarea::placeholder{color:#8e97c4}
 #stage[data-style="lunarpunk"] input[type=checkbox],#stage[data-style="lunarpunk"] input[type=range]{accent-color:var(--accent)}
 #stage[data-style="lunarpunk"] .switch{background:#252d57}
