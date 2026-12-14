@@ -191,6 +191,45 @@ class ExamplesTest(unittest.TestCase):
             finally:
                 release.set()
 
+    def test_loading_state_uses_the_theme_progress_vocabulary(self):
+        self.page.emulate_media(reduced_motion="reduce")
+        self.open_example(theme="terminal-tui", example="estados")
+        self.page.locator("#example-show-loading").click()
+        loader = self.page.locator(".example-loader")
+        expect(loader).to_be_visible()
+        expect(loader).to_have_attribute("role", "progressbar")
+        expect(loader).to_have_attribute("data-kind", "ascii")
+        # Reduced motion holds a static value instead of a running bar.
+        expect(loader).to_have_attribute("aria-valuenow", "60")
+        expect(loader.locator(".loader-ascii")).to_contain_text("█")
+        expect(loader.locator(".loader-ascii")).to_contain_text("░")
+        for theme, kind, cells in (("windows-xp", "cells", 22), ("web-brutalism", "cells", 20), ("steampunk", "dial", 0)):
+            self.page.evaluate("theme => location.hash = `#${theme}/exemplos/estados`", theme)
+            self.wait_for_example(theme, "estados")
+            with self.subTest(theme=theme):
+                expect(loader).to_have_attribute("data-kind", kind)
+                expect(loader.locator(".loader-cells i")).to_have_count(cells)
+                if cells:
+                    expect(loader.locator(".loader-cells i[data-on]")).to_have_count(int(cells * 0.6))
+        self.page.locator("#example-show-empty").click()
+        expect(loader).to_be_hidden()
+
+    def test_loading_bar_advances_in_steps_when_motion_is_allowed(self):
+        self.page.emulate_media(reduced_motion="no-preference")
+        self.open_example(theme="web-brutalism", example="estados")
+        self.page.locator("#example-show-error").click()
+        self.page.locator("#example-recover").click()
+        loader = self.page.locator(".example-loader")
+        expect(loader).to_be_visible()
+        self.page.wait_for_function("document.querySelector('.example-loader').dataset.ticking === 'true'")
+        first = int(loader.get_attribute("aria-valuenow"))
+        self.page.wait_for_function(
+            "value => Number(document.querySelector('.example-loader').getAttribute('aria-valuenow')) > value",
+            arg=first,
+        )
+        # The retry finishes once the transfer reaches 100%.
+        expect(self.page.locator(".example-state")).to_have_attribute("data-state", "success", timeout=9000)
+
     def test_rtl_and_reduced_motion_keep_controls_available(self):
         self.page.emulate_media(reduced_motion="reduce")
         self.open_example(example="estados")

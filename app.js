@@ -818,7 +818,7 @@ $('#compare-trigger').onclick = async () => {
       loaded = await prepareStylesheet(stylesheetUrl(slug, 'alternate'), request.signal);
     }
     if (comparisonRequest !== request) return;
-    const files = ['shell.css' + appVersion, 'styles/base.css' + appVersion, stylesheetUrl(slug)];
+    const files = ['shell.css' + appVersion, 'styles/base.css' + appVersion, 'studio-loaders.css' + appVersion, stylesheetUrl(slug)];
     const fonts = fontStylesheet(slug);
     if (fonts) files.push(fonts);
     const cards = ['default', 'alternate'].map((variant) => {
