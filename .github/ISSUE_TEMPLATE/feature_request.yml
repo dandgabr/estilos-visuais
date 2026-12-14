@@ -39,7 +39,7 @@ body:
     id: scope
     attributes:
       label: Estilos, aparências ou telas impactados
-      placeholder: Ex.: nordic (alternate), modo Comparar, navegação mobile
+      placeholder: "Ex.: nordic (alternate), modo Comparar, navegação mobile"
   - type: textarea
     id: criteria
     attributes:

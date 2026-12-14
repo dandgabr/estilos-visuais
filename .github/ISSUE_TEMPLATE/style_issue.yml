@@ -14,7 +14,7 @@ body:
     attributes:
       label: Estilo afetado (slug ou nome)
       description: Informe o slug ou nome do tema afetado.
-      placeholder: Ex.: nordic, editorial-archive-luxury, brutalist-monochrome
+      placeholder: "Ex.: nordic, editorial-archive-luxury, brutalist-monochrome"
     validations:
       required: true
   - type: dropdown
@@ -48,7 +48,7 @@ body:
     id: url
     attributes:
       label: URL direta com hash
-      placeholder: Ex.: https://estilos.dan.seg.br/#nordic/projetos
+      placeholder: "Ex.: https://estilos.dan.seg.br/#nordic/projetos"
   - type: textarea
     id: summary
     attributes:
@@ -60,7 +60,7 @@ body:
     id: environment
     attributes:
       label: Ambiente (navegador, SO e viewport)
-      placeholder: Ex.: Chromium 131 · Linux · 375x800
+      placeholder: "Ex.: Chromium 131 · Linux · 375x800"
     validations:
       required: true
   - type: dropdown
@@ -70,14 +70,14 @@ body:
       options:
         - Normal (efeitos ativos)
         - Pausar efeitos ativado no estúdio
-        - prefers-reduced-motion: reduce no sistema
+        - "prefers-reduced-motion: reduce no sistema"
     validations:
       required: true
   - type: input
     id: locale
     attributes:
       label: Idioma (locale)
-      placeholder: Ex.: pt-BR, en-US, ar-SA
+      placeholder: "Ex.: pt-BR, en-US, ar-SA"
   - type: textarea
     id: reproduction
     attributes:
