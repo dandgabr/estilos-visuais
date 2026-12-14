@@ -119,3 +119,8 @@
 #stage[data-style="weirdcore"]:not([data-variant]) :is(.example-kicker, .example-reader th) {
   color: color-mix(in srgb, var(--fg) 28%, var(--muted));
 }
+
+/* Square corners everywhere else in this style: badges follow suit instead of the generic pill. */
+#stage[data-style="weirdcore"] .badge { border-radius: 0; }
+/* The toggle follows the square corners of every other control in this style. */
+#stage[data-style="weirdcore"] .switch, #stage[data-style="weirdcore"] .switch::after { border-radius: 0; }

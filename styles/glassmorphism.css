@@ -48,7 +48,7 @@
 #stage[data-style="glassmorphism"] .badge.ok{color:#d6ffe5}#stage[data-style="glassmorphism"] .badge.warn{color:#fff0c8}#stage[data-style="glassmorphism"] .badge.danger{color:#ffe0e0}#stage[data-style="glassmorphism"] .badge.danger{background:#551b35}
 #stage[data-style="glassmorphism"] .feature a{font-weight:600}
 #stage[data-style="glassmorphism"] .bars i{background:linear-gradient(180deg,#fff,rgba(255,255,255,.35));border-radius:10px 10px 0 0}
-#stage[data-style="glassmorphism"] input[type=text],#stage[data-style="glassmorphism"] input:is([type=email], [type=password]),#stage[data-style="glassmorphism"] select,#stage[data-style="glassmorphism"] textarea{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff}
+#stage[data-style="glassmorphism"] input:is([type=text],[type=search]),#stage[data-style="glassmorphism"] input:is([type=email], [type=password]),#stage[data-style="glassmorphism"] select,#stage[data-style="glassmorphism"] textarea{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff}
 #stage[data-style="glassmorphism"] ::placeholder{color:#e2dcff}
 #stage[data-style="glassmorphism"] option{color:#111}
 #stage[data-style="glassmorphism"] input[type=checkbox],#stage[data-style="glassmorphism"] input[type=range]{accent-color:#fff}

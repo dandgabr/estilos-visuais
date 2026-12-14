@@ -45,9 +45,14 @@ def main():
                           const zone = button.closest(zones);
                           if (!zone) return [{button: button.textContent.trim(), reason: 'no zone'}];
                           const box = zone.getBoundingClientRect();
-                          const outside = Math.max(box.left - rect.left, rect.right - box.right,
-                                                   box.top - rect.top, rect.bottom - box.bottom,
-                                                   stage.left - rect.left, rect.right - stage.right);
+                          // Phone tab rows scroll sideways: a tab scrolled out of view is clipped, not misplaced.
+                          const row = button.closest('.nav');
+                          const scrolls = row && row.scrollWidth > row.clientWidth + 1;
+                          const outside = scrolls
+                            ? Math.max(box.top - rect.top, rect.bottom - box.bottom)
+                            : Math.max(box.left - rect.left, rect.right - box.right,
+                                       box.top - rect.top, rect.bottom - box.bottom,
+                                       stage.left - rect.left, rect.right - stage.right);
                           return outside > 1 ? [{button: button.textContent.trim(), outside: +outside.toFixed(1)}] : [];
                         })}""",
                         ZONES,

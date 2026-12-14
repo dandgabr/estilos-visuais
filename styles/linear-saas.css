@@ -37,7 +37,7 @@
 #stage[data-style="linear-saas"] .feature a{color:#a9acff;text-decoration:none}
 #stage[data-style="linear-saas"] .badge{border-radius:4px;font-family:var(--font-mono);font-size:.7rem;background:rgba(255,255,255,.04)}
 #stage[data-style="linear-saas"] .bars i{background:linear-gradient(180deg,#7b7fff,rgba(123,127,255,.25));border-radius:3px 3px 0 0}
-#stage[data-style="linear-saas"] input[type=text],#stage[data-style="linear-saas"] input:is([type=email], [type=password]),#stage[data-style="linear-saas"] select,#stage[data-style="linear-saas"] textarea{background:#0c0d0f;border-color:rgba(255,255,255,.12);font-size:.9rem}
+#stage[data-style="linear-saas"] input:is([type=text],[type=search]),#stage[data-style="linear-saas"] input:is([type=email], [type=password]),#stage[data-style="linear-saas"] select,#stage[data-style="linear-saas"] textarea{background:#0c0d0f;border-color:rgba(255,255,255,.12);font-size:.9rem}
 #stage[data-style="linear-saas"] input:focus-visible,#stage[data-style="linear-saas"] select:focus-visible,#stage[data-style="linear-saas"] textarea:focus-visible{outline:0;border-color:#7b7fff;box-shadow:0 0 0 3px rgba(123,127,255,.3)}
 #stage[data-style="linear-saas"] input[type=checkbox],#stage[data-style="linear-saas"] input[type=range]{accent-color:#7b7fff}
 #stage[data-style="linear-saas"] .switch{background:#2a2c31}

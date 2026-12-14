@@ -155,3 +155,6 @@
 #stage[data-style="windows-xp"] .toast .btn-ghost { color: #FFFFFF; }
 #stage[data-style="windows-xp"] .footer { color: #000000; opacity: 1; }
 #stage[data-style="windows-xp"] .footer { background:#002D96;color:#FFFFFF;padding:12px; }
+/* Segmented fill, like the block progress bars of this interface era, instead of a smooth modern bar. */
+#stage[data-style="windows-xp"] .progress-bar { height: 10px; }
+#stage[data-style="windows-xp"] .progress-bar i { background: repeating-linear-gradient(90deg, #2fb52f 0 6px, transparent 6px 8px); }

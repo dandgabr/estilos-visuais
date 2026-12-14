@@ -39,7 +39,7 @@
 #stage[data-style="scrollytelling"] .bars i { background: var(--accent); border-radius: 0; transform-origin: bottom; }
 #stage[data-style="scrollytelling"] .bars i:nth-child(odd) { background: #e8c48a; }
 #stage[data-style="scrollytelling"] .chart h3 { font-family: var(--font-display); font-size: 1.5rem; }
-#stage[data-style="scrollytelling"] input[type=text], #stage[data-style="scrollytelling"] input[type=email], #stage[data-style="scrollytelling"] select, #stage[data-style="scrollytelling"] textarea { background: transparent; border: 0; border-bottom: 2px solid var(--muted); border-radius: 0; color: var(--fg); }
+#stage[data-style="scrollytelling"] input:is([type=text],[type=search]), #stage[data-style="scrollytelling"] input:is([type=email],[type=password]), #stage[data-style="scrollytelling"] select, #stage[data-style="scrollytelling"] textarea { background: transparent; border: 0; border-bottom: 2px solid var(--muted); border-radius: 0; color: var(--fg); }
 #stage[data-style="scrollytelling"] input:focus-visible, #stage[data-style="scrollytelling"] select:focus-visible, #stage[data-style="scrollytelling"] textarea:focus-visible { border-bottom-color: var(--accent); }
 #stage[data-style="scrollytelling"] .switch { background: #4a5365; } #stage[data-style="scrollytelling"] .switch:checked { background: var(--accent); }
 #stage[data-style="scrollytelling"] .switch::after { background: #fff; }

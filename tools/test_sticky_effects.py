@@ -20,6 +20,7 @@ def test_sticky_effects():
         browser = playwright.chromium.launch(executable_path=chromium_executable())
         page = browser.new_page(viewport={"width": 375, "height": 740})
         page.context.route("https://**", lambda route: route.abort())
+        page.add_init_script("localStorage.setItem('coacus-welcome-tour', 'true')")
         page.set_default_timeout(8000)
         stage = page.locator("#stage")
 

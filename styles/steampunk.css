@@ -51,8 +51,8 @@
 #stage[data-style="steampunk"] .bars{border-bottom:3px solid var(--brass);background:repeating-linear-gradient(0deg,rgba(210,169,90,.18) 0 1px,transparent 1px 28px)}
 #stage[data-style="steampunk"] .bars i{border-radius:3px 3px 0 0;background:linear-gradient(90deg,#8a6420,#e2bf72 40%,#b5893a 60%,#6b4e1b);border:1px solid #1B1612}
 #stage[data-style="steampunk"] .bars i:nth-child(odd){background:linear-gradient(90deg,#84421f,#e08a58 40%,#B4633A 60%,#5a2c14)}
-#stage[data-style="steampunk"] input[type=text],#stage[data-style="steampunk"] input[type=email],#stage[data-style="steampunk"] select,#stage[data-style="steampunk"] textarea{background:#17110c;border:2px solid var(--brass);border-radius:3px;color:var(--fg);box-shadow:inset 0 3px 6px rgba(0,0,0,.6)}
-#stage[data-style="steampunk"] input[type=text]:focus,#stage[data-style="steampunk"] input[type=email]:focus,#stage[data-style="steampunk"] textarea:focus,#stage[data-style="steampunk"] select:focus{border-color:var(--accent);box-shadow:inset 0 3px 6px rgba(0,0,0,.6),0 0 0 3px rgba(210,169,90,.35)}
+#stage[data-style="steampunk"] input:is([type=text],[type=search]),#stage[data-style="steampunk"] input:is([type=email],[type=password]),#stage[data-style="steampunk"] select,#stage[data-style="steampunk"] textarea{background:#17110c;border:2px solid var(--brass);border-radius:3px;color:var(--fg);box-shadow:inset 0 3px 6px rgba(0,0,0,.6)}
+#stage[data-style="steampunk"] input:is([type=text],[type=search]):focus,#stage[data-style="steampunk"] input:is([type=email],[type=password]):focus,#stage[data-style="steampunk"] textarea:focus,#stage[data-style="steampunk"] select:focus{border-color:var(--accent);box-shadow:inset 0 3px 6px rgba(0,0,0,.6),0 0 0 3px rgba(210,169,90,.35)}
 #stage[data-style="steampunk"] input::placeholder,#stage[data-style="steampunk"] textarea::placeholder{color:#a8977a;font-style:italic}
 #stage[data-style="steampunk"] input[type=checkbox],#stage[data-style="steampunk"] input[type=range]{accent-color:var(--accent)}
 #stage[data-style="steampunk"] .switch{background:#17110c;border:2px solid var(--brass);box-shadow:inset 0 2px 4px #000}

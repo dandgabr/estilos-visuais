@@ -37,7 +37,7 @@
 #stage[data-style="skeuomorphism"] .feature a{color:#1d5a9a;font-weight:700}
 #stage[data-style="skeuomorphism"] .chart .bars{background:#1b2a1b;padding:10px 10px 0;border-radius:6px;box-shadow:inset 0 3px 8px #000}
 #stage[data-style="skeuomorphism"] .bars i{background:linear-gradient(90deg,#7dff8a,#2ec24a);border-radius:2px 2px 0 0;box-shadow:0 0 8px rgba(125,255,138,.5)}
-#stage[data-style="skeuomorphism"] input[type=text],#stage[data-style="skeuomorphism"] input:is([type=email], [type=password]),#stage[data-style="skeuomorphism"] select,#stage[data-style="skeuomorphism"] textarea{background:#fffdf6;border:1px solid #6b5230;box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
+#stage[data-style="skeuomorphism"] input:is([type=text],[type=search]),#stage[data-style="skeuomorphism"] input:is([type=email], [type=password]),#stage[data-style="skeuomorphism"] select,#stage[data-style="skeuomorphism"] textarea{background:#fffdf6;border:1px solid #6b5230;box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
 #stage[data-style="skeuomorphism"] input[type=checkbox],#stage[data-style="skeuomorphism"] input[type=range]{accent-color:#2f6fb5}
 #stage[data-style="skeuomorphism"] .switch{background:linear-gradient(#8b8b8b,#c4c4c4);box-shadow:inset 0 2px 5px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.4);border:1px solid #444;width:50px;height:26px}
 #stage[data-style="skeuomorphism"] .switch::after{background:linear-gradient(#fff,#bbb);box-shadow:0 2px 3px rgba(0,0,0,.6);top:3px;left:3px;width:18px;height:18px}

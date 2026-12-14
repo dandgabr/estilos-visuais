@@ -165,3 +165,8 @@
 #stage[data-style="synthwave"][data-variant="alternate"]::after {
   background-image: repeating-conic-gradient(from 110deg at 50% 34%, transparent 0deg 21deg, color-mix(in srgb, var(--accent) 24%, transparent) 21deg 22deg), repeating-linear-gradient(0deg, transparent 0 42px, color-mix(in srgb, var(--accent) 16%, transparent) 42px 43px);
 }
+
+/* Square corners everywhere else in this style: badges follow suit instead of the generic pill. */
+#stage[data-style="synthwave"] .badge { border-radius: 0; }
+/* The toggle follows the square corners of every other control in this style. */
+#stage[data-style="synthwave"] .switch, #stage[data-style="synthwave"] .switch::after { border-radius: 0; }

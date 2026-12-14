@@ -65,7 +65,7 @@
 @keyframes bio-grow { from { transform: scaleY(.05); } }
 #stage[data-style="organic-biophilic"] .panel { border-radius: 48px 28px 52px 28px / 34px 52px 28px 46px; }
 #stage[data-style="organic-biophilic"] .panel h2 { font-family: var(--font-display); }
-#stage[data-style="organic-biophilic"] input[type=text], #stage[data-style="organic-biophilic"] input[type=email], #stage[data-style="organic-biophilic"] select, #stage[data-style="organic-biophilic"] textarea { background: #fffdf6; border: 2px solid var(--border); border-radius: 22px; transition: border-color .3s, border-radius .4s, box-shadow .3s; }
+#stage[data-style="organic-biophilic"] input:is([type=text],[type=search]), #stage[data-style="organic-biophilic"] input:is([type=email],[type=password]), #stage[data-style="organic-biophilic"] select, #stage[data-style="organic-biophilic"] textarea { background: #fffdf6; border: 2px solid var(--border); border-radius: 22px; transition: border-color .3s, border-radius .4s, box-shadow .3s; }
 #stage[data-style="organic-biophilic"] input:focus, #stage[data-style="organic-biophilic"] select:focus, #stage[data-style="organic-biophilic"] textarea:focus { border-color: var(--accent); border-radius: 14px 26px 14px 26px; box-shadow: 0 0 0 4px rgba(121,152,87,.3); outline: none; }
 #stage[data-style="organic-biophilic"] input:focus-visible, #stage[data-style="organic-biophilic"] select:focus-visible, #stage[data-style="organic-biophilic"] textarea:focus-visible { outline: 3px solid #b5541f; outline-offset: 2px; }
 #stage[data-style="organic-biophilic"] .switch { background: #aab594; width: 50px; height: 28px; transition: background .4s; }

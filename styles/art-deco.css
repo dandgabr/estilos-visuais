@@ -48,7 +48,7 @@
 #stage[data-style="art-deco"] .badge { border-radius:0; background:transparent; border-color:currentColor; text-transform:uppercase; letter-spacing:.14em; font-size:.68rem; }
 #stage[data-style="art-deco"] .feature a { color:var(--accent); letter-spacing:.1em; }
 #stage[data-style="art-deco"] .bars i { border-radius:0; background:repeating-linear-gradient(90deg, var(--accent) 0 3px, #8a6d12 3px 5px); clip-path:polygon(0 100%,0 12px,50% 0,100% 12px,100% 100%); }
-#stage[data-style="art-deco"] input[type=text], #stage[data-style="art-deco"] input[type=email], #stage[data-style="art-deco"] select, #stage[data-style="art-deco"] textarea { background:var(--bg); border:0; border-bottom:1px solid var(--accent); border-radius:0; color:var(--fg); }
+#stage[data-style="art-deco"] input:is([type=text],[type=search]), #stage[data-style="art-deco"] input:is([type=email],[type=password]), #stage[data-style="art-deco"] select, #stage[data-style="art-deco"] textarea { background:var(--bg); border:0; border-bottom:1px solid var(--accent); border-radius:0; color:var(--fg); }
 #stage[data-style="art-deco"] input:focus, #stage[data-style="art-deco"] select:focus, #stage[data-style="art-deco"] textarea:focus { outline:2px solid var(--accent); }
 #stage[data-style="art-deco"] input[type=checkbox], #stage[data-style="art-deco"] input[type=range] { accent-color:var(--accent); }
 #stage[data-style="art-deco"] label { text-transform:uppercase; letter-spacing:.12em; font-size:.78rem; }

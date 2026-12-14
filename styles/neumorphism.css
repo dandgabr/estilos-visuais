@@ -25,7 +25,7 @@
 #stage[data-style="neumorphism"] .badge{border:0;background:var(--bg);box-shadow:inset 2px 2px 4px #a3b1c6,inset -2px -2px 4px #fff;font-weight:700}
 #stage[data-style="neumorphism"] .bars{padding:14px 14px 0;box-shadow:var(--nu-in);border-radius:16px}
 #stage[data-style="neumorphism"] .bars i{border-radius:99px 99px 0 0;background:linear-gradient(180deg,#6670e8,#4c51bf);box-shadow:3px 3px 6px #a3b1c6,-2px -2px 5px #fff}
-#stage[data-style="neumorphism"] input[type=text],#stage[data-style="neumorphism"] input:is([type=email], [type=password]),#stage[data-style="neumorphism"] select,#stage[data-style="neumorphism"] textarea{border:0;background:var(--bg);box-shadow:var(--nu-in);border-radius:14px}
+#stage[data-style="neumorphism"] input:is([type=text],[type=search]),#stage[data-style="neumorphism"] input:is([type=email], [type=password]),#stage[data-style="neumorphism"] select,#stage[data-style="neumorphism"] textarea{border:0;background:var(--bg);box-shadow:var(--nu-in);border-radius:14px}
 #stage[data-style="neumorphism"] input:focus-visible,#stage[data-style="neumorphism"] select:focus-visible,#stage[data-style="neumorphism"] textarea:focus-visible{outline:3px solid #4c51bf;outline-offset:2px}
 #stage[data-style="neumorphism"] input[type=checkbox],#stage[data-style="neumorphism"] input[type=range]{accent-color:#4c51bf}
 #stage[data-style="neumorphism"] .switch{background:var(--bg);box-shadow:inset 3px 3px 6px #a3b1c6,inset -3px -3px 6px #fff}

@@ -40,7 +40,7 @@
 #stage[data-style="mid-century-modern"] .feature a { color:var(--teal); font-weight:600; }
 #stage[data-style="mid-century-modern"] .bars i { border-radius:999px 999px 0 0; background:var(--teal); }
 #stage[data-style="mid-century-modern"] .bars i:nth-child(3n+2) { background:var(--mustard); } #stage[data-style="mid-century-modern"] .bars i:nth-child(3n) { background:var(--orange); }
-#stage[data-style="mid-century-modern"] input[type=text], #stage[data-style="mid-century-modern"] input[type=email], #stage[data-style="mid-century-modern"] select, #stage[data-style="mid-century-modern"] textarea { border:2px solid var(--border); border-radius:14px 4px 14px 4px; background:#fff; }
+#stage[data-style="mid-century-modern"] input:is([type=text],[type=search]), #stage[data-style="mid-century-modern"] input:is([type=email],[type=password]), #stage[data-style="mid-century-modern"] select, #stage[data-style="mid-century-modern"] textarea { border:2px solid var(--border); border-radius:14px 4px 14px 4px; background:#fff; }
 #stage[data-style="mid-century-modern"] input[type=checkbox], #stage[data-style="mid-century-modern"] input[type=range] { accent-color:var(--teal); }
 #stage[data-style="mid-century-modern"] .switch { background:#cbbd9f; } #stage[data-style="mid-century-modern"] .switch:checked { background:var(--teal); }
 #stage[data-style="mid-century-modern"] th { font-family:var(--font-display); color:var(--walnut); border-bottom:3px solid var(--walnut); }

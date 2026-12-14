@@ -122,3 +122,6 @@
   font-size: 2.2rem;
   color: var(--antique-gold);
 }
+
+/* Square corners everywhere else in this style: badges follow suit instead of the generic pill. */
+#stage[data-style="dark-fantasy"] .badge { border-radius: 0; }

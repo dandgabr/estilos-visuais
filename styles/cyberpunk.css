@@ -48,7 +48,7 @@
 #stage[data-style="cyberpunk"] .badge{font-family:var(--font-mono);text-transform:uppercase;border-radius:0;background:transparent;border:1px solid currentColor;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
 #stage[data-style="cyberpunk"] .badge:not(.ok):not(.warn):not(.danger){color:var(--cy)}
 #stage[data-style="cyberpunk"] .bars i{border-radius:0;background:linear-gradient(180deg,var(--cy),var(--accent));box-shadow:0 0 12px rgba(255,42,138,.55)}
-#stage[data-style="cyberpunk"] input[type=text],#stage[data-style="cyberpunk"] input[type=email],#stage[data-style="cyberpunk"] select,#stage[data-style="cyberpunk"] textarea{background:#0a0816;border:1px solid var(--border);border-bottom:2px solid var(--cy);border-radius:0;font-family:var(--font-mono);color:var(--fg)}
+#stage[data-style="cyberpunk"] input:is([type=text],[type=search]),#stage[data-style="cyberpunk"] input:is([type=email],[type=password]),#stage[data-style="cyberpunk"] select,#stage[data-style="cyberpunk"] textarea{background:#0a0816;border:1px solid var(--border);border-bottom:2px solid var(--cy);border-radius:0;font-family:var(--font-mono);color:var(--fg)}
 #stage[data-style="cyberpunk"] input::placeholder,#stage[data-style="cyberpunk"] textarea::placeholder{color:#9a93c8}
 #stage[data-style="cyberpunk"] input[type=checkbox],#stage[data-style="cyberpunk"] input[type=range]{accent-color:var(--accent)}
 #stage[data-style="cyberpunk"] .switch{border-radius:0;background:#2a2150;border:1px solid var(--cy);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}

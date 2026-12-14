@@ -31,6 +31,7 @@ class ExamplesTest(unittest.TestCase):
         context = self.browser.new_context(locale="pt-BR", viewport={"width": 320, "height": 740})
         self.addCleanup(context.close)
         context.route("https://**", lambda route: route.abort())
+        context.add_init_script("localStorage.setItem('coacus-welcome-tour', 'true')")
         self.page = context.new_page()
         self.page.set_default_timeout(6000)
 

@@ -115,3 +115,10 @@
 #stage[data-style="retro-computing"][data-variant="alternate"]::after {
   background-image: repeating-linear-gradient(0deg, transparent 0 4px, color-mix(in srgb, var(--fg) 22%, transparent) 4px 5px), repeating-linear-gradient(90deg, transparent 0 29px, color-mix(in srgb, var(--accent) 24%, transparent) 29px 30px);
 }
+
+/* Square corners everywhere else in this style: badges follow suit instead of the generic pill. */
+#stage[data-style="retro-computing"] .badge { border-radius: 0; }
+/* The toggle follows the square corners of every other control in this style. */
+#stage[data-style="retro-computing"] .switch, #stage[data-style="retro-computing"] .switch::after { border-radius: 0; }
+/* No circles in this interface language: avatars and presence markers are square blocks. */
+#stage[data-style="retro-computing"] :is(.avatar-lg, .avatar-sm, .status-indicator) { border-radius: 0; }

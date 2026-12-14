@@ -47,6 +47,8 @@ class StudioTests(unittest.TestCase):
     def setUp(self):
         self.context = self.browser.new_context(locale="en-US", viewport={"width": 375, "height": 740})
         self.context.route("https://**", lambda route: route.abort())
+        # The first-visit welcome tour has its own test; keep it out of unrelated flows.
+        self.context.add_init_script("try { localStorage.setItem('coacus-welcome-tour', 'true') } catch {}")
         self.addCleanup(self.context.close)
         self.page = self.context.new_page()
 
@@ -312,7 +314,9 @@ class StudioTests(unittest.TestCase):
     def test_storage_denial_does_not_enable_tours(self):
         self.context.add_init_script("Storage.prototype.getItem = () => { throw new Error('denied'); }")
         self.visit()
+        self.page.wait_for_timeout(1500)
         self.assertEqual(self.page.locator(".driver-popover").count(), 0)
+        self.assertFalse(self.page.locator("#guide-dialog").evaluate("dialog => dialog.open"))
         self.page.locator("#tour-btn").click()
         self.assertFalse(self.page.locator("#auto-tour-toggle").is_checked())
 

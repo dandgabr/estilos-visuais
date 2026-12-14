@@ -16,7 +16,7 @@
 #stage[data-style="pop-art-halftone"] .nav :is(a, button.nav-tab) { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 0.05em; border: 2px solid transparent; }
 #stage[data-style="pop-art-halftone"] .nav :is(a, button.nav-tab):hover { background: #00aeef; color: #fff; border-color: #000; }
 #stage[data-style="pop-art-halftone"] .nav :is(a, button.nav-tab).is-active { background: #ec008c; color: #fff; border: 3px solid #000; box-shadow: 3px 3px 0 #000; }
-#stage[data-style="pop-art-halftone"] .display { font-family: var(--font-display); font-size: clamp(3rem, 7vw, 5.2rem); text-transform: uppercase; color: #000; text-shadow: 4px 4px 0 #fff, 7px 7px 0 #ec008c; line-height: 0.95; letter-spacing: 0.04em; }
+#stage[data-style="pop-art-halftone"] .display { font-family: var(--font-display); font-size: clamp(3rem, 7vw, 5.2rem); text-transform: uppercase; color: #000; text-shadow: 4px 4px 0 #fff, 7px 7px 0 #ec008c; line-height: 1.08; letter-spacing: 0.04em; }
 #stage[data-style="pop-art-halftone"] .lead { font-size: 1.2rem; font-weight: 600; background: #fff; border: 3px solid #000; border-radius: 12px; padding: 12px 18px; box-shadow: 5px 5px 0 #000; }
 #stage[data-style="pop-art-halftone"] .btn { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 0.06em; border: 3px solid #000; border-radius: 14px; box-shadow: 5px 5px 0 #000; transition: transform 0.1s, box-shadow 0.1s; }
 #stage[data-style="pop-art-halftone"] .btn-primary { background: #ec008c; color: #000; text-shadow: none; }
@@ -28,7 +28,7 @@
 #stage[data-style="pop-art-halftone"] .badge { border: 2px solid #000; border-radius: 8px; font-family: var(--font-display); font-size: 1rem; color: #000; box-shadow: 2px 2px 0 #000; }
 #stage[data-style="pop-art-halftone"] .bars i { border-radius: 8px 8px 0 0; background: #ec008c; border: 3px solid #000; border-bottom: 0; }
 #stage[data-style="pop-art-halftone"] .bars i:nth-child(even) { background: #00aeef; }
-#stage[data-style="pop-art-halftone"] input[type=text], #stage[data-style="pop-art-halftone"] input[type=email], #stage[data-style="pop-art-halftone"] select, #stage[data-style="pop-art-halftone"] textarea { border: 3px solid #000; border-radius: 10px; font-family: inherit; font-size: 1.1rem; box-shadow: 4px 4px 0 #000; }
+#stage[data-style="pop-art-halftone"] input:is([type=text],[type=search]), #stage[data-style="pop-art-halftone"] input:is([type=email],[type=password]), #stage[data-style="pop-art-halftone"] select, #stage[data-style="pop-art-halftone"] textarea { border: 3px solid #000; border-radius: 10px; font-family: inherit; font-size: 1.1rem; box-shadow: 4px 4px 0 #000; }
 #stage[data-style="pop-art-halftone"] input:focus, #stage[data-style="pop-art-halftone"] textarea:focus, #stage[data-style="pop-art-halftone"] select:focus { outline: 3px solid #ec008c; box-shadow: 6px 6px 0 #ec008c; }
 #stage[data-style="pop-art-halftone"] input[type="checkbox"] { accent-color:#ec008c; }
 #stage[data-style="pop-art-halftone"] input[type="range"] { accent-color:#00aeef; }
@@ -55,6 +55,6 @@
 @media (max-width: 420px) {
   #stage[data-style="pop-art-halftone"]:not([data-variant]) .display {
     font-size: clamp(2rem, 9vw, 3rem);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 }

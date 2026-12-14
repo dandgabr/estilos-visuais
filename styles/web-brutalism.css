@@ -40,7 +40,7 @@
 #stage[data-style="web-brutalism"] .badge{ border:0; }
 #stage[data-style="web-brutalism"] .bars{ gap:0; border-bottom:1px solid #000; }
 #stage[data-style="web-brutalism"] .bars i{ background:#000; border-radius:0; margin-right:2px; }
-#stage[data-style="web-brutalism"] input[type=text],#stage[data-style="web-brutalism"] input:is([type=email], [type=password]),#stage[data-style="web-brutalism"] select,#stage[data-style="web-brutalism"] textarea{ border:2px inset #777; border-radius:0; background:#fff; font-family:var(--font-mono); }
+#stage[data-style="web-brutalism"] input:is([type=text],[type=search]),#stage[data-style="web-brutalism"] input:is([type=email], [type=password]),#stage[data-style="web-brutalism"] select,#stage[data-style="web-brutalism"] textarea{ border:2px inset #777; border-radius:0; background:#fff; font-family:var(--font-mono); }
 #stage[data-style="web-brutalism"] .switch{ appearance:auto; width:auto; height:auto; background:none; border-radius:0; }
 #stage[data-style="web-brutalism"] .switch::after{ display:none; }
 #stage[data-style="web-brutalism"] table{ border:1px solid #000; }

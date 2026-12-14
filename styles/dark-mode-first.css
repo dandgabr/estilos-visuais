@@ -26,7 +26,7 @@
 #stage[data-style="dark-mode-first"] .badge{background:#2f2f2f;border-color:#444}
 #stage[data-style="dark-mode-first"] .bars i{background:#7f9fe8;border-radius:4px 4px 0 0}
 #stage[data-style="dark-mode-first"] .bars i:last-child{background:#b9ccff}
-#stage[data-style="dark-mode-first"] input[type=text],#stage[data-style="dark-mode-first"] input:is([type=email], [type=password]),#stage[data-style="dark-mode-first"] select,#stage[data-style="dark-mode-first"] textarea{background:#171717;border-color:#444}
+#stage[data-style="dark-mode-first"] input:is([type=text],[type=search]),#stage[data-style="dark-mode-first"] input:is([type=email], [type=password]),#stage[data-style="dark-mode-first"] select,#stage[data-style="dark-mode-first"] textarea{background:#171717;border-color:#444}
 #stage[data-style="dark-mode-first"] input::placeholder,#stage[data-style="dark-mode-first"] textarea::placeholder{color:#8f8f8f}
 #stage[data-style="dark-mode-first"] input[type=checkbox],#stage[data-style="dark-mode-first"] input[type=range]{accent-color:#9db8ff}
 #stage[data-style="dark-mode-first"] .switch{background:#444}

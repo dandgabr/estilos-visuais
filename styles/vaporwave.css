@@ -163,3 +163,8 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Square corners everywhere else in this style: badges follow suit instead of the generic pill. */
+#stage[data-style="vaporwave"] .badge { border-radius: 0; }
+/* The toggle follows the square corners of every other control in this style. */
+#stage[data-style="vaporwave"] .switch, #stage[data-style="vaporwave"] .switch::after { border-radius: 0; }

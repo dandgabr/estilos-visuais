@@ -46,8 +46,8 @@
 #stage[data-style="hand-drawn-sketch"] .bars i:nth-child(even){ background:repeating-linear-gradient(45deg,#fffdf6 0 4px,#9cc8f5 4px 7px); border-radius:10px 6px 0 0; }
 #stage[data-style="hand-drawn-sketch"] .panel h2{ font:700 2.2rem var(--font-display); }
 #stage[data-style="hand-drawn-sketch"] label{ font:500 1.15rem var(--font-body); }
-#stage[data-style="hand-drawn-sketch"] input[type=text],#stage[data-style="hand-drawn-sketch"] input[type=email],#stage[data-style="hand-drawn-sketch"] select,#stage[data-style="hand-drawn-sketch"] textarea{ border:2.5px solid #222; border-radius:15px 225px 15px 255px/255px 15px 225px 15px; background:#fffdf6; font-family:var(--font-body); font-size:1.1rem; }
-#stage[data-style="hand-drawn-sketch"] input[type=text],#stage[data-style="hand-drawn-sketch"] input[type=email]{ border-radius:10px 14px 10px 16px/14px 10px 16px 10px; }
+#stage[data-style="hand-drawn-sketch"] input:is([type=text],[type=search]),#stage[data-style="hand-drawn-sketch"] input:is([type=email],[type=password]),#stage[data-style="hand-drawn-sketch"] select,#stage[data-style="hand-drawn-sketch"] textarea{ border:2.5px solid #222; border-radius:15px 225px 15px 255px/255px 15px 225px 15px; background:#fffdf6; font-family:var(--font-body); font-size:1.1rem; }
+#stage[data-style="hand-drawn-sketch"] input:is([type=text],[type=search]),#stage[data-style="hand-drawn-sketch"] input:is([type=email],[type=password]){ border-radius:10px 14px 10px 16px/14px 10px 16px 10px; }
 #stage[data-style="hand-drawn-sketch"] input[type=checkbox],#stage[data-style="hand-drawn-sketch"] input[type=range]{ accent-color:#222; }
 #stage[data-style="hand-drawn-sketch"] .inline{ font-size:1.15rem; }
 #stage[data-style="hand-drawn-sketch"] .switch{ border:2.5px solid #222; background:#e8e4d8; } #stage[data-style="hand-drawn-sketch"] .switch::after{ background:#222; } #stage[data-style="hand-drawn-sketch"] .switch:checked{ background:#ffe066; }

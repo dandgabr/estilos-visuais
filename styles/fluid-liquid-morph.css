@@ -135,8 +135,8 @@
   background: linear-gradient(to top, #845ec2, #ff5e7e, #00c9a7);
   box-shadow: 0 0 14px rgba(255, 94, 126, 0.4);
 }
-#stage[data-style="fluid-liquid-morph"] input[type=text],
-#stage[data-style="fluid-liquid-morph"] input[type=email],
+#stage[data-style="fluid-liquid-morph"] input:is([type=text],[type=search]),
+#stage[data-style="fluid-liquid-morph"] input:is([type=email],[type=password]),
 #stage[data-style="fluid-liquid-morph"] select,
 #stage[data-style="fluid-liquid-morph"] textarea {
   background: rgba(20, 12, 38, 0.65);

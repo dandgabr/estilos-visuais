@@ -31,7 +31,7 @@
 #stage[data-style="psychedelic-60s"] .kpi-value { font-family: var(--font-display); color: #ffd166; text-shadow: 0 0 10px #f72585; }
 #stage[data-style="psychedelic-60s"] .badge { border-radius: 999px; font-weight: 700; background: rgba(247, 37, 133, 0.2); border: 1px solid #f72585; color: #ffd166; }
 #stage[data-style="psychedelic-60s"] .bars i { border-radius: 99px 99px 0 0; background: linear-gradient(to top, #7209b7, #f72585, #ffd166); box-shadow: 0 0 10px #f72585; }
-#stage[data-style="psychedelic-60s"] input[type=text], #stage[data-style="psychedelic-60s"] input[type=email], #stage[data-style="psychedelic-60s"] select, #stage[data-style="psychedelic-60s"] textarea { background: rgba(30, 5, 50, 0.8); border: 2px solid #f72585; border-radius: 20px; color: #ffd166; font-family: inherit; }
+#stage[data-style="psychedelic-60s"] input:is([type=text],[type=search]), #stage[data-style="psychedelic-60s"] input:is([type=email],[type=password]), #stage[data-style="psychedelic-60s"] select, #stage[data-style="psychedelic-60s"] textarea { background: rgba(30, 5, 50, 0.8); border: 2px solid #f72585; border-radius: 20px; color: #ffd166; font-family: inherit; }
 #stage[data-style="psychedelic-60s"] input:focus, #stage[data-style="psychedelic-60s"] textarea:focus, #stage[data-style="psychedelic-60s"] select:focus { outline: 2px solid #06d6a0; box-shadow: 0 0 18px #06d6a0; }
 #stage[data-style="psychedelic-60s"] .switch { border-radius: 99px; background: rgba(114, 9, 183, 0.5); border: 2px solid #f72585; }
 #stage[data-style="psychedelic-60s"] .switch::after { border-radius: 50%; background: #ffd166; }

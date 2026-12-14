@@ -38,7 +38,7 @@
 #stage[data-style="bento-grid"] .bars i{background:#16161a;border-radius:10px}
 #stage[data-style="bento-grid"] .bars i:last-child{background:#5b3df5}
 #stage[data-style="bento-grid"] .badge{background:rgba(255,255,255,.7);border:0;font-weight:700}
-#stage[data-style="bento-grid"] input[type=text],#stage[data-style="bento-grid"] input:is([type=email], [type=password]),#stage[data-style="bento-grid"] select,#stage[data-style="bento-grid"] textarea{background:#f2f0ec;border:0;border-radius:14px}
+#stage[data-style="bento-grid"] input:is([type=text],[type=search]),#stage[data-style="bento-grid"] input:is([type=email], [type=password]),#stage[data-style="bento-grid"] select,#stage[data-style="bento-grid"] textarea{background:#f2f0ec;border:0;border-radius:14px}
 #stage[data-style="bento-grid"] input[type=checkbox],#stage[data-style="bento-grid"] input[type=range]{accent-color:#5b3df5}
 #stage[data-style="bento-grid"] .toast{background:#16161a;border-radius:99px;padding-inline:24px}
 #stage[data-style="bento-grid"] dialog{border:0;border-radius:28px}

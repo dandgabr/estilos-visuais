@@ -58,7 +58,7 @@
 #stage[data-style="broken-grid"] .split .panel:nth-child(2){ grid-column:6 / -1; margin-top:64px; background:#e5dfd0; position:relative; z-index:2; }
 #stage[data-style="broken-grid"] .panel{ border:2px solid #14120f; }
 #stage[data-style="broken-grid"] .panel h2{ font:900 2rem var(--font-display); letter-spacing:-.03em; }
-#stage[data-style="broken-grid"] input[type=text],#stage[data-style="broken-grid"] input:is([type=email], [type=password]),#stage[data-style="broken-grid"] select,#stage[data-style="broken-grid"] textarea{ border:0; border-bottom:2px solid #14120f; border-radius:0; background:rgba(255,255,255,.6); }
+#stage[data-style="broken-grid"] input:is([type=text],[type=search]),#stage[data-style="broken-grid"] input:is([type=email], [type=password]),#stage[data-style="broken-grid"] select,#stage[data-style="broken-grid"] textarea{ border:0; border-bottom:2px solid #14120f; border-radius:0; background:rgba(255,255,255,.6); }
 #stage[data-style="broken-grid"] input[type=checkbox],#stage[data-style="broken-grid"] input[type=range]{ accent-color:#c93a10; }
 #stage[data-style="broken-grid"] .switch{ border-radius:0; background:#8a8478; } #stage[data-style="broken-grid"] .switch::after{ border-radius:0; } #stage[data-style="broken-grid"] .switch:checked{ background:#14120f; }
 #stage[data-style="broken-grid"] th{ font:500 .72rem var(--font-mono); color:#14120f; border-bottom:2px solid #14120f; }

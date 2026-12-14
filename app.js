@@ -84,6 +84,8 @@ const store = {
   getStyle() { try { return localStorage.getItem('estilo'); } catch { return null; } },
   setStyle(v) { try { localStorage.setItem('estilo', v); } catch { /* ignore */ } },
   hasSeenWelcomeTour() { try { return localStorage.getItem('coacus-welcome-tour') === 'true'; } catch { return false; } },
+  // Without readable storage the tour could not be remembered and would reopen on every visit.
+  shouldOfferWelcomeTour() { try { return localStorage.getItem('coacus-welcome-tour') !== 'true'; } catch { return false; } },
   setSeenWelcomeTour() { try { localStorage.setItem('coacus-welcome-tour', 'true'); } catch { /* ignore */ } },
   hasSeenStyleTour(slug) { try { return localStorage.getItem(`coacus-style-tour-${slug}`) === 'true'; } catch { return false; } },
   setSeenStyleTour(slug) { try { localStorage.setItem(`coacus-style-tour-${slug}`, 'true'); } catch { /* ignore */ } },
@@ -439,6 +441,17 @@ function syncCatalogSelection() {
   }
 }
 
+// Keep the active mockup tab visible when the tab row scrolls sideways on phones.
+function revealTab(tab) {
+  const row = tab.parentElement;
+  if (row.scrollWidth <= row.clientWidth) return;
+  const tabBox = tab.getBoundingClientRect();
+  const rowBox = row.getBoundingClientRect();
+  if (tabBox.left < rowBox.left || tabBox.right > rowBox.right) {
+    row.scrollBy({ left: tabBox.left - rowBox.left - 8, behavior: 'instant' });
+  }
+}
+
 function commitView(view) {
   currentView = view;
   examples.show(view === 'exemplos' ? currentExample : null);
@@ -447,6 +460,7 @@ function commitView(view) {
     tab.tabIndex = selected ? 0 : -1;
     tab.classList.toggle('is-active', selected);
     tab.setAttribute('aria-selected', String(selected));
+    if (selected) revealTab(tab);
   });
   $$('.view-pane').forEach((pane) => {
     pane.hidden = pane.id !== `view-${view}`;
@@ -584,7 +598,7 @@ function go(delta) {
 
 function handleHashChange() {
   const [slug, view, example] = location.hash.slice(1).split('/');
-  void openRoute(slug || store.getStyle(), view, { example: example ?? defaultExample });
+  return openRoute(slug || store.getStyle(), view, { example: example ?? defaultExample });
 }
 
 let driverAssets;
@@ -761,12 +775,15 @@ $('#guide-close').onclick = () => guideDialog.close();
 guideDialog.addEventListener('close', () => $('#tour-btn').focus({ preventScroll: true }));
 
 let tourRequest = 0;
-async function startHelpTour(styleOnly) {
+async function startHelpTour(styleOnly, { fromHelp = true } = {}) {
   const request = ++tourRequest;
-  helpDialog.setAttribute('aria-busy', 'true');
+  if (fromHelp) helpDialog.setAttribute('aria-busy', 'true');
   const createDriver = await loadTourDriver();
-  if (!helpDialog.open || request !== tourRequest) return;
-  helpDialog.removeAttribute('aria-busy');
+  if (request !== tourRequest) return;
+  if (fromHelp) {
+    if (!helpDialog.open) return;
+    helpDialog.removeAttribute('aria-busy');
+  } else if (activeDriver || document.querySelector('dialog[open]')) return;
   const style = styleOnly && STYLES.find(({ slug }) => slug === currentStyle);
   const steps = style ? [styleTourStep(style)] : welcomeTourSteps();
   const labels = {
@@ -1008,7 +1025,13 @@ stage.addEventListener('click', (event) => {
 stage.querySelectorAll('.card').forEach((card) => { if (!card.hasAttribute('data-label-card')) card.dataset.labelCard = 'cartão'; });
 stage.querySelectorAll('.panel').forEach((panel) => { if (!panel.hasAttribute('data-label-panel')) panel.dataset.labelPanel = 'painel'; });
 await applyLocalePreference(store.getLocale(), false);
-handleHashChange();
+const initialRoute = handleHashChange();
+// First visit on this browser: walk the visitor through the studio once.
+if (store.shouldOfferWelcomeTour()) {
+  void initialRoute.finally(() => setTimeout(() => {
+    if (store.shouldOfferWelcomeTour()) void startHelpTour(false, { fromHelp: false });
+  }, 600));
+}
 addEventListener('hashchange', handleHashChange);
 addEventListener('languagechange', () => {
   if (store.getLocale() === 'auto') void applyLocalePreference('auto', false);

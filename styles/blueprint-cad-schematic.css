@@ -35,7 +35,7 @@
 #stage[data-style="blueprint-cad-schematic"] .badge.danger { border-color: #ff3344; color: #ff3344; }
 #stage[data-style="blueprint-cad-schematic"] .bars { border-bottom: 2px solid #00f0ff; }
 #stage[data-style="blueprint-cad-schematic"] .bars i { border-radius: 0; background: #00f0ff; box-shadow: 0 0 8px rgba(0,240,255,.4); }
-#stage[data-style="blueprint-cad-schematic"] input[type=text], #stage[data-style="blueprint-cad-schematic"] input:is([type=email], [type=password]), #stage[data-style="blueprint-cad-schematic"] select, #stage[data-style="blueprint-cad-schematic"] textarea { background: #071326; border: 1px solid #00f0ff; border-radius: 0; color: #00f0ff; font-family: inherit; }
+#stage[data-style="blueprint-cad-schematic"] input:is([type=text],[type=search]), #stage[data-style="blueprint-cad-schematic"] input:is([type=email], [type=password]), #stage[data-style="blueprint-cad-schematic"] select, #stage[data-style="blueprint-cad-schematic"] textarea { background: #071326; border: 1px solid #00f0ff; border-radius: 0; color: #00f0ff; font-family: inherit; }
 #stage[data-style="blueprint-cad-schematic"] input:focus, #stage[data-style="blueprint-cad-schematic"] textarea:focus, #stage[data-style="blueprint-cad-schematic"] select:focus { outline: 2px dashed #00f0ff; box-shadow: 0 0 10px rgba(0,240,255,.4); }
 #stage[data-style="blueprint-cad-schematic"] .switch { border-radius: 0; background: #071326; border: 1px solid #00f0ff; }
 #stage[data-style="blueprint-cad-schematic"] .switch::after { border-radius: 0; background: #00f0ff; }

@@ -40,7 +40,7 @@
 #stage[data-style="indie-web-revival"] .badge::before { content:"~ "; }
 #stage[data-style="indie-web-revival"] .feature h3::before { content:"♥ "; color:#d4380d; }
 #stage[data-style="indie-web-revival"] .bars i { border-radius:0; background:repeating-linear-gradient(45deg,#0645ad 0 6px,#ff6a00 6px 12px); border:2px solid #1a1a1a; }
-#stage[data-style="indie-web-revival"] input[type=text], #stage[data-style="indie-web-revival"] input[type=email], #stage[data-style="indie-web-revival"] select, #stage[data-style="indie-web-revival"] textarea { border:2px inset #999; border-radius:0; background:#fff; font-family:var(--font-mono); }
+#stage[data-style="indie-web-revival"] input:is([type=text],[type=search]), #stage[data-style="indie-web-revival"] input:is([type=email],[type=password]), #stage[data-style="indie-web-revival"] select, #stage[data-style="indie-web-revival"] textarea { border:2px inset #999; border-radius:0; background:#fff; font-family:var(--font-mono); }
 #stage[data-style="indie-web-revival"] .switch { border-radius:0; background:#aaa; border:2px inset #777; }
 #stage[data-style="indie-web-revival"] .switch::after { border-radius:0; background:#e6e6e6; border:2px outset #ddd; top:0; left:0; width:20px; height:20px; }
 #stage[data-style="indie-web-revival"] .switch:checked { background:#39b54a; } #stage[data-style="indie-web-revival"] .switch:checked::after { transform:translateX(18px); }

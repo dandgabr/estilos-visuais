@@ -49,7 +49,7 @@
 #stage[data-style="acid-anti-design"] .bars i{ border-radius:0; background:linear-gradient(180deg,#b6ff00,#8a2be2); clip-path:polygon(0 8%,100% 0,100% 100%,0 100%); }
 #stage[data-style="acid-anti-design"] .bars i:nth-child(3n){ background:linear-gradient(180deg,#ff5fa2,#8a2be2); }
 #stage[data-style="acid-anti-design"] .panel h2{ font-family:'Pirata One',serif; font-weight:400; font-size:2.2rem; color:#ff5fa2; }
-#stage[data-style="acid-anti-design"] input[type=text],#stage[data-style="acid-anti-design"] input:is([type=email], [type=password]),#stage[data-style="acid-anti-design"] select,#stage[data-style="acid-anti-design"] textarea{ background:#000; color:#e9ffd0; border:2px solid #8a2be2; border-radius:0; border-bottom:4px solid #b6ff00; }
+#stage[data-style="acid-anti-design"] input:is([type=text],[type=search]),#stage[data-style="acid-anti-design"] input:is([type=email], [type=password]),#stage[data-style="acid-anti-design"] select,#stage[data-style="acid-anti-design"] textarea{ background:#000; color:#e9ffd0; border:2px solid #8a2be2; border-radius:0; border-bottom:4px solid #b6ff00; }
 #stage[data-style="acid-anti-design"] input::placeholder,#stage[data-style="acid-anti-design"] textarea::placeholder{ color:#9a8cc0; }
 #stage[data-style="acid-anti-design"] input[type=checkbox],#stage[data-style="acid-anti-design"] input[type=range]{ accent-color:#b6ff00; }
 #stage[data-style="acid-anti-design"] .switch{ border-radius:0; background:#3a2a5a; border:2px solid #b6ff00; }
@@ -83,3 +83,5 @@
 @media (max-width:1199px){ #stage[data-style="acid-anti-design"] .kpis > .card{ transform:none!important; } }
 @media (min-width:641px) and (max-width:899px){ #stage[data-style="acid-anti-design"] .lead{ transform:none; } #stage[data-style="acid-anti-design"] .display{ max-width:100%; overflow-wrap:anywhere; } }
 @media (min-width:641px) and (max-width:899px){ #stage[data-style="acid-anti-design"] .display{ transform:none!important; animation:none!important; } }
+/* The tilted active tab needs room so it stays inside the top bar on narrow screens. */
+#stage[data-style="acid-anti-design"] .topbar .nav{ padding:4px; }

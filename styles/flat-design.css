@@ -30,7 +30,7 @@
 #stage[data-style="flat-design"] .bars i{border-radius:2px}
 #stage[data-style="flat-design"] .bars i:nth-child(odd){background:#1f78c1}
 #stage[data-style="flat-design"] .bars i:nth-child(even){background:#157a4a}
-#stage[data-style="flat-design"] input[type=text],#stage[data-style="flat-design"] input:is([type=email], [type=password]),#stage[data-style="flat-design"] select,#stage[data-style="flat-design"] textarea{border:0;background:#ecf0f1;border-radius:3px}
+#stage[data-style="flat-design"] input:is([type=text],[type=search]),#stage[data-style="flat-design"] input:is([type=email], [type=password]),#stage[data-style="flat-design"] select,#stage[data-style="flat-design"] textarea{border:0;background:#ecf0f1;border-radius:3px}
 #stage[data-style="flat-design"] input:focus-visible,#stage[data-style="flat-design"] select:focus-visible,#stage[data-style="flat-design"] textarea:focus-visible{outline:3px solid #1f78c1;outline-offset:0}
 #stage[data-style="flat-design"] .panel{background:#fff}
 #stage[data-style="flat-design"] th{background:#2c3e50;color:#fff}
