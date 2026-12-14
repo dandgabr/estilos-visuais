@@ -35,12 +35,12 @@ body:
     id: url
     attributes:
       label: URL, rota ou comando executado
-      placeholder: Ex.: https://estilos.dan.seg.br/ ou python3 tools/test_studio.py
+      placeholder: "Ex.: https://estilos.dan.seg.br/ ou python3 tools/test_studio.py"
   - type: input
     id: environment
     attributes:
       label: Ambiente (navegador/SO/viewport ou versão do Python)
-      placeholder: Ex.: Chromium 131 · Linux · 1280x900 ou Python 3.12 · Linux
+      placeholder: "Ex.: Chromium 131 · Linux · 1280x900 ou Python 3.12 · Linux"
     validations:
       required: true
   - type: textarea
