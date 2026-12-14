@@ -37,8 +37,8 @@
 #stage :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 #stage .section-title { margin: 40px 0 16px; font-size: 1.5rem; }
-#stage .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--gap); }
-#stage .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--gap); }
+#stage .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: var(--gap); }
+#stage .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--gap); }
 #stage .card, #stage .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--pad); }
 #stage .card h3 { font-size: 1.2rem; }
 #stage .kpi-label { color: var(--muted); font-size: .85rem; display: block; }
@@ -90,7 +90,7 @@ html[dir="rtl"] #stage th, html[dir="rtl"] #stage td { text-align: right; }
 #stage .view-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* Kanban */
-#stage .kanban-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--gap); align-items: start; }
+#stage .kanban-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--gap); align-items: start; }
 #stage .kanban-col { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
 #stage .kanban-col-head { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
 #stage .kanban-col-head h3 { font-size: 1.1rem; margin: 0; flex: 1; }
@@ -107,7 +107,7 @@ html[dir="rtl"] #stage th, html[dir="rtl"] #stage td { text-align: right; }
 #stage .avatar-sm { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .7rem; }
 
 /* Equipe */
-#stage .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--gap); }
+#stage .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--gap); }
 #stage .team-card { text-align: center; display: flex; flex-direction: column; align-items: center; }
 #stage .team-avatar-wrap { position: relative; margin-bottom: 12px; }
 #stage .avatar-lg { width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; }
@@ -118,11 +118,12 @@ html[dir="rtl"] #stage th, html[dir="rtl"] #stage td { text-align: right; }
 #stage .team-card h3 { margin: 0 0 4px; font-size: 1.15rem; }
 #stage .team-role { color: var(--muted); font-size: .85rem; margin-bottom: 12px; }
 #stage .team-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 16px; }
-#stage .team-card-actions { display: flex; gap: 8px; width: 100%; justify-content: center; margin-top: auto; }
+#stage .team-card-actions { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; justify-content: center; margin-top: auto; }
+#stage .team-card-actions > .btn { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 #stage .btn-sm { padding: 6px 12px; min-height: 32px; font-size: .85rem; }
 
 /* Relatórios & Telemetria */
-#stage .analytics-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--gap); }
+#stage .analytics-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: var(--gap); }
 #stage .table-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
 #stage .table-toolbar h3 { margin: 0; }
 #stage .search-sm { width: 220px; font-size: .85rem; padding: 6px 10px; min-height: 34px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: inherit; }

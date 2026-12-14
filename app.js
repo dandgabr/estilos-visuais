@@ -439,6 +439,17 @@ function syncCatalogSelection() {
   }
 }
 
+// Keep the active mockup tab visible when the tab row scrolls sideways on phones.
+function revealTab(tab) {
+  const row = tab.parentElement;
+  if (row.scrollWidth <= row.clientWidth) return;
+  const tabBox = tab.getBoundingClientRect();
+  const rowBox = row.getBoundingClientRect();
+  if (tabBox.left < rowBox.left || tabBox.right > rowBox.right) {
+    row.scrollBy({ left: tabBox.left - rowBox.left - 8, behavior: 'instant' });
+  }
+}
+
 function commitView(view) {
   currentView = view;
   examples.show(view === 'exemplos' ? currentExample : null);
@@ -447,6 +458,7 @@ function commitView(view) {
     tab.tabIndex = selected ? 0 : -1;
     tab.classList.toggle('is-active', selected);
     tab.setAttribute('aria-selected', String(selected));
+    if (selected) revealTab(tab);
   });
   $$('.view-pane').forEach((pane) => {
     pane.hidden = pane.id !== `view-${view}`;

@@ -77,3 +77,5 @@
 #stage[data-style="isometric"] .footer { border-top: 2px solid var(--fg); }
 @media (max-width: 640px) { #stage[data-style="isometric"] .hero::after { opacity: .35; right: 0; } #stage[data-style="isometric"] .card::after, #stage[data-style="isometric"] .panel::after { display: none; } #stage[data-style="isometric"] .card, #stage[data-style="isometric"] .panel { box-shadow: 5px 5px 0 var(--side-r); } }
 @media (prefers-reduced-motion: reduce) { #stage[data-style="isometric"] .hero::after { animation: none; } #stage[data-style="isometric"] .card:hover, #stage[data-style="isometric"] .btn:hover { transform: none; } }
+/* Skewed badges lean past their box; inset them so rows stay aligned with the card edge. */
+#stage[data-style="isometric"] .badge { margin-inline: 3px; }

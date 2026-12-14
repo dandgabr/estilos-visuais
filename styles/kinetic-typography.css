@@ -71,3 +71,7 @@
 #stage[data-style="kinetic-typography"][data-variant="alternate"]::after {
   background-image: repeating-linear-gradient(-18deg, color-mix(in srgb, var(--accent) 18%, transparent) 0 2px, transparent 2px 21px);
 }
+/* Scale the headline with the hero's own width (the catalog sidebar shrinks it
+   at tablet sizes) so the longest word stays on one line instead of splitting. */
+#stage[data-style="kinetic-typography"] .hero{ container-type:inline-size; }
+#stage[data-style="kinetic-typography"] .display{ font-size:clamp(1.6rem,15cqi,12.5rem); }

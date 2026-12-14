@@ -516,4 +516,14 @@ body { background: var(--s-bg); color: var(--s-fg); font: 14px/1.4 system-ui, sa
 #stage[data-preview-example] .app > :is(.topbar, .footer) { display: none !important; }
 @media (max-width: 760px) {
   #stage .nav .nav-tab { min-block-size: 44px; }
+  /* Phones: one swipeable row of mockup tabs instead of a ragged second line
+     whose alignment differs from style to style. */
+  #stage .app > .topbar > .nav[role="tablist"] {
+    flex: 1 1 100%; min-inline-size: 0; max-inline-size: 100%;
+    flex-wrap: nowrap !important; overflow-x: auto; overflow-y: hidden;
+    overscroll-behavior-inline: contain; scroll-snap-type: x proximity;
+    scrollbar-width: none; padding: 4px; margin-inline: -4px;
+  }
+  #stage .app > .topbar > .nav[role="tablist"]::-webkit-scrollbar { display: none; }
+  #stage .app > .topbar > .nav[role="tablist"] > .nav-tab { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; }
 }
