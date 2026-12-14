@@ -84,6 +84,8 @@ const store = {
   getStyle() { try { return localStorage.getItem('estilo'); } catch { return null; } },
   setStyle(v) { try { localStorage.setItem('estilo', v); } catch { /* ignore */ } },
   hasSeenWelcomeTour() { try { return localStorage.getItem('coacus-welcome-tour') === 'true'; } catch { return false; } },
+  // Without readable storage the tour could not be remembered and would reopen on every visit.
+  shouldOfferWelcomeTour() { try { return localStorage.getItem('coacus-welcome-tour') !== 'true'; } catch { return false; } },
   setSeenWelcomeTour() { try { localStorage.setItem('coacus-welcome-tour', 'true'); } catch { /* ignore */ } },
   hasSeenStyleTour(slug) { try { return localStorage.getItem(`coacus-style-tour-${slug}`) === 'true'; } catch { return false; } },
   setSeenStyleTour(slug) { try { localStorage.setItem(`coacus-style-tour-${slug}`, 'true'); } catch { /* ignore */ } },
@@ -619,8 +621,7 @@ function loadTourDriver() {
   });
   const loadStylesheet = prepareStylesheet('vendor/driver.css' + appVersion, controller.signal)
     .then((sheet) => { stylesheet = sheet; });
-  // Mobile networks can take several seconds; the plain guide dialog is the fallback.
-  const timeout = setTimeout(() => controller.abort(), 10000);
+  const timeout = setTimeout(() => controller.abort(), 2000);
   driverAssets = Promise.all([loadScript, loadStylesheet]).then(([createDriver]) => {
     stylesheet.media = 'all';
     return createDriver;
@@ -1026,9 +1027,9 @@ stage.querySelectorAll('.panel').forEach((panel) => { if (!panel.hasAttribute('d
 await applyLocalePreference(store.getLocale(), false);
 const initialRoute = handleHashChange();
 // First visit on this browser: walk the visitor through the studio once.
-if (!store.hasSeenWelcomeTour()) {
+if (store.shouldOfferWelcomeTour()) {
   void initialRoute.finally(() => setTimeout(() => {
-    if (!store.hasSeenWelcomeTour()) void startHelpTour(false, { fromHelp: false });
+    if (store.shouldOfferWelcomeTour()) void startHelpTour(false, { fromHelp: false });
   }, 600));
 }
 addEventListener('hashchange', handleHashChange);
