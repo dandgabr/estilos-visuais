@@ -1,26 +1,20 @@
-name: Relato de bug
-description: Relate um erro visual, funcional, de acessibilidade ou nas ferramentas de auditoria.
-title: "[Bug]: "
+name: Problema em um estilo específico
+description: Relate um erro visual, de contraste, tipografia, layout, efeitos ou acessibilidade em um tema específico.
+title: "[Estilo]: "
 body:
   - type: markdown
     attributes:
       value: >-
-        Pesquise nas issues existentes antes de abrir um novo relato. Não inclua
-        credenciais, tokens ou dados pessoais em logs e capturas. Para falhas de
-        segurança, utilize o canal privado descrito em SECURITY.md.
-  - type: textarea
-    id: summary
-    attributes:
-      label: Resumo do problema
-      description: Descreva o que falhou e qual foi o impacto visual ou funcional.
-    validations:
-      required: true
+        Use este formulário para problemas ligados a um estilo visual específico
+        do catálogo. Para problemas gerais do estúdio, utilize **Problema geral**.
+        Não inclua credenciais, tokens ou dados pessoais; para falhas de
+        segurança, use o canal privado em `SECURITY.md`.
   - type: input
     id: slug
     attributes:
-      label: Estilo afetado (slug)
-      description: Informe o slug do tema ou indique se afeta o estúdio como um todo.
-      placeholder: Ex.: nordic, editorial-archive-luxury ou geral / interface do estúdio
+      label: Estilo afetado (slug ou nome)
+      description: Informe o slug ou nome do tema afetado.
+      placeholder: Ex.: nordic, editorial-archive-luxury, brutalist-monochrome
     validations:
       required: true
   - type: dropdown
@@ -32,13 +26,12 @@ body:
         - alternate (alternativa)
         - Ambas
         - Modo Comparar
-        - Não se aplica
     validations:
       required: true
   - type: dropdown
     id: surface
     attributes:
-      label: Aba ou exemplo
+      label: Aba ou exemplo afetado
       options:
         - painel
         - projetos
@@ -48,14 +41,21 @@ body:
         - exemplos/login
         - exemplos/documento
         - exemplos/estados
-        - Catálogo / Ajuda / Geral
+        - Todas as abas do estilo
     validations:
       required: true
   - type: input
     id: url
     attributes:
-      label: URL ou rota com hash
+      label: URL direta com hash
       placeholder: Ex.: https://estilos.dan.seg.br/#nordic/projetos
+  - type: textarea
+    id: summary
+    attributes:
+      label: Descrição do problema visual ou funcional
+      description: Descreva o que está quebrado (contraste, overflow, recorte, animação, foco, tipografia, etc.).
+    validations:
+      required: true
   - type: input
     id: environment
     attributes:
@@ -83,8 +83,8 @@ body:
     attributes:
       label: Passos para reproduzir
       placeholder: |-
-        1. Abra a galeria na rota informada.
-        2. Selecione a aparência ou aba.
+        1. Abra o estilo na rota informada.
+        2. Selecione a aparência e a aba/exemplo.
         3. Observe o comportamento.
     validations:
       required: true
@@ -92,11 +92,11 @@ body:
     id: expected_actual
     attributes:
       label: Resultado esperado vs. observado
-      description: Explique o que deveria acontecer e o que aconteceu de fato.
+      description: Explique o visual ou comportamento esperado e o que ocorreu de fato.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: Capturas de tela ou logs do console
-      description: Anexe imagens ou trechos de erro do console, se houver.
+      description: Anexe imagens ou erros do console para facilitar a reprodução.

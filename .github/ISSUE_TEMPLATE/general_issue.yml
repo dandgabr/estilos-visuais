@@ -1,0 +1,67 @@
+name: Problema geral
+description: Relate um erro ou problema geral no estúdio, navegação, busca, traduções, ferramentas ou documentação.
+title: "[Geral]: "
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Use este formulário para problemas gerais do estúdio, busca, filtros,
+        modo Comparar, traduções, scripts em `tools/` ou documentação. Se o
+        problema ocorrer apenas em um tema específico, utilize o formulário
+        **Problema em um estilo específico**. Não inclua credenciais, tokens ou
+        dados pessoais; para falhas de segurança, use o canal privado em
+        `SECURITY.md`.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área afetada
+      options:
+        - Interface do estúdio (catálogo, busca, filtros, navegação)
+        - Modo Comparar ou exemplos compartilhados
+        - Traduções / idiomas (i18n)
+        - Ferramentas de geração ou auditoria (tools/)
+        - Documentação
+        - Outro
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Resumo do problema
+      description: Descreva o comportamento inesperado e o impacto observado.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL, rota ou comando executado
+      placeholder: Ex.: https://estilos.dan.seg.br/ ou python3 tools/test_studio.py
+  - type: input
+    id: environment
+    attributes:
+      label: Ambiente (navegador/SO/viewport ou versão do Python)
+      placeholder: Ex.: Chromium 131 · Linux · 1280x900 ou Python 3.12 · Linux
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |-
+        1. Abra a galeria ou execute o comando.
+        2. Execute a ação descrita.
+        3. Observe o resultado.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Resultado esperado vs. observado
+      description: Explique o que deveria acontecer e o que aconteceu de fato.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Capturas de tela ou logs
+      description: Anexe imagens ou trechos de erro relevantes (sem dados sensíveis).
