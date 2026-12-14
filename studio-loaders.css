@@ -1,0 +1,434 @@
+/* Themed loading indicators for the "Estados" example (studio-loader.js).
+   Each theme draws progress the way its era or medium did: ASCII bars in the
+   terminal, chunked blocks in old desktop systems, gauges in the punk genres.
+   Animated details only run while the stage reports active motion. */
+
+/* ---------- Shared scaffold ---------- */
+#stage .example-loader {
+  --p: 0;
+  --loader-on: var(--accent);
+  --loader-off: var(--surface-2);
+  display: grid;
+  gap: .5rem;
+  max-inline-size: 32rem;
+  margin-block-start: 1rem;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+#stage .example-loader[hidden] { display: none; }
+#stage .example-loader .loader-meta { display: flex; align-items: center; gap: .6rem; min-block-size: 1.2em; font: 600 .8rem/1.2 var(--font-mono); color: var(--muted); }
+#stage .example-loader .loader-value { color: var(--fg); }
+#stage .example-loader :is(.loader-spin, .loader-transfer):empty { display: none; }
+#stage .example-loader .loader-transfer { margin-inline-start: auto; white-space: pre; }
+#stage .example-loader .loader-track { position: relative; block-size: .6rem; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--loader-off); }
+#stage .example-loader .loader-fill { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(var(--p) * 100%); background: var(--loader-on); }
+#stage .example-loader :is(.loader-cells, .loader-wave, .loader-needle, .loader-ascii, .loader-skeleton) { display: none; }
+
+/* Cells: discrete blocks that light up one at a time. */
+#stage .example-loader:is([data-kind=cells], [data-kind=dots]) .loader-cells { display: grid; grid-template-columns: repeat(var(--cells), minmax(0, 1fr)); gap: 2px; }
+#stage .example-loader[data-kind=cells] .loader-track { block-size: auto; padding: 2px; overflow: visible; }
+#stage .example-loader[data-kind=cells] .loader-fill { display: none; }
+#stage .example-loader .loader-cells i { display: grid; place-items: center; min-block-size: .9rem; font-style: normal; line-height: 1; }
+#stage .example-loader[data-kind=cells] .loader-cells i[data-on] { background: var(--loader-on); }
+
+/* ASCII: real characters in a monospaced cell grid. */
+#stage .example-loader[data-kind=ascii] .loader-track { display: none; }
+#stage .example-loader[data-kind=ascii] .loader-ascii { display: block; margin: 0; padding: 0; overflow-x: auto; border: 0; background: none; color: var(--accent); font: 400 clamp(.72rem, 2.6vw, .95rem)/1.25 var(--font-mono); white-space: pre; }
+
+/* Dial: semicircular gauge with a needle driven by --p. */
+#stage .example-loader[data-kind=dial] .loader-track {
+  inline-size: 10rem; block-size: 5.4rem; border: 0; border-radius: 10rem 10rem 0 0;
+  background: conic-gradient(from -90deg at 50% 100%, var(--loader-on) calc(var(--p) * 180deg), var(--loader-off) 0 180deg, transparent 0);
+}
+#stage .example-loader[data-kind=dial] .loader-track::after { content: ""; position: absolute; inset: 1rem 1rem 0; border-radius: 10rem 10rem 0 0; background: var(--surface); }
+#stage .example-loader[data-kind=dial] .loader-fill { display: none; }
+#stage .example-loader[data-kind=dial] .loader-needle {
+  display: block; position: absolute; z-index: 1; inset-block-end: 0; inset-inline-start: calc(50% - 2px); inline-size: 4px; block-size: 4.6rem;
+  border-radius: 4px 4px 0 0; background: var(--fg); transform-origin: 50% 100%; transform: rotate(calc(-90deg + var(--p) * 180deg));
+}
+#stage .example-loader[data-kind=dial] .loader-meta { order: 2; }
+
+/* Ring: circular determinate indicator. */
+#stage .example-loader[data-kind=ring] .loader-track { inline-size: 5.5rem; block-size: 5.5rem; border: 0; border-radius: 50%; background: conic-gradient(var(--loader-on) calc(var(--p) * 1turn), var(--loader-off) 0); -webkit-mask: radial-gradient(circle, transparent 54%, #000 56%); mask: radial-gradient(circle, transparent 54%, #000 56%); }
+#stage .example-loader[data-kind=ring] .loader-fill { display: none; }
+
+/* Wavy: Material 3 expressive linear indicator. */
+#stage .example-loader[data-kind=wavy] .loader-track { block-size: 1rem; overflow: visible; border: 0; background: none; }
+#stage .example-loader[data-kind=wavy] .loader-fill { display: none; }
+#stage .example-loader[data-kind=wavy] .loader-wave { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+#stage .example-loader .loader-wave path { fill: none; stroke-linecap: round; stroke-width: 4; vector-effect: non-scaling-stroke; }
+#stage .example-loader .loader-wave-on { stroke: var(--accent); }
+#stage .example-loader .loader-wave-off { stroke: color-mix(in srgb, var(--accent) 24%, var(--surface-2)); }
+#stage .example-loader .loader-wave-stop { fill: var(--accent); }
+
+/* Skeleton: placeholder lines plus a thin determinate bar. */
+#stage .example-loader[data-kind=skeleton] .loader-skeleton { display: grid; gap: .5rem; order: -1; }
+#stage .example-loader .loader-skeleton i { display: block; block-size: .8rem; border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--surface-2) 0 35%, color-mix(in srgb, var(--surface-2) 55%, var(--surface)) 50%, var(--surface-2) 65% 100%) 0 0 / 300% 100%; }
+#stage .example-loader .loader-skeleton i:nth-child(1) { inline-size: 45%; block-size: 1.1rem; }
+#stage .example-loader .loader-skeleton i:nth-child(3) { inline-size: 88%; }
+#stage .example-loader .loader-skeleton i:nth-child(4) { inline-size: 62%; }
+#stage .example-loader[data-kind=skeleton] .loader-track { block-size: 3px; border: 0; }
+#stage[data-motion-active=true] .example-loader .loader-skeleton i { animation: loader-shimmer 1.6s linear infinite; }
+
+/* Type: the number itself is the indicator. */
+#stage .example-loader[data-kind=type] .loader-meta { font: 800 clamp(2.4rem, 9vw, 4.5rem)/1 var(--font-display); color: var(--fg); }
+#stage .example-loader[data-kind=type] .loader-track { block-size: 4px; border: 0; border-radius: 0; }
+
+@keyframes loader-shimmer { to { background-position: -150% 0; } }
+@keyframes loader-stripes { to { background-position: 2.4rem 0; } }
+@keyframes loader-sweep { from { transform: translateX(-120%); } to { transform: translateX(320%); } }
+@keyframes loader-blink { 50% { opacity: 0; } }
+@keyframes loader-spin { to { transform: rotate(1turn); } }
+@keyframes loader-bob { 50% { transform: translateY(-3px); } }
+@keyframes loader-flow { to { background-position: 200% 0; } }
+@keyframes loader-metro { 0% { transform: translateX(-2rem); opacity: 0; } 15%, 75% { opacity: 1; } 35%, 55% { transform: translateX(calc(var(--track-w, 20rem) * .45)); } 100% { transform: translateX(calc(var(--track-w, 20rem) + 2rem)); opacity: 0; } }
+
+/* ---------- Terminal family: text drawn with characters ---------- */
+/* Terminal / TUI: [████░░░░] 47% with a braille spinner, like apt, pip or curl. */
+#stage[data-style=terminal-tui] .example-loader .loader-meta { color: var(--muted); font-weight: 400; }
+#stage[data-style=terminal-tui] .example-loader .loader-spin { color: var(--accent); }
+#stage[data-style=terminal-tui] .example-loader .loader-value { display: none; }
+#stage[data-style=terminal-tui] .example-loader .loader-meta::before { content: "$ fetch --archive"; color: var(--fg); }
+#stage[data-style=terminal-tui] .example-loader .loader-ascii::after { content: "▋"; color: var(--accent); }
+#stage[data-motion-active=true][data-style=terminal-tui] .example-loader .loader-ascii::after { animation: loader-blink 1s steps(1) infinite; }
+/* Retro computing: DOS installer box with shaded blocks and a | / - \ spinner. */
+#stage[data-style=retro-computing] .example-loader .loader-meta { font-weight: 400; }
+#stage[data-style=retro-computing] .example-loader .loader-value { display: none; }
+#stage[data-style=retro-computing] .example-loader .loader-meta::after { content: "C:\\> COPY A:\\*.* C:\\"; color: var(--fg); }
+#stage[data-style=retro-computing] .example-loader .loader-ascii { color: var(--fg); font-size: clamp(.8rem, 3vw, 1.1rem); line-height: 1.05; }
+/* Dracula: Rich/tqdm style bar in the editor palette. */
+#stage[data-style=dracula] .example-loader .loader-value { display: none; }
+#stage[data-style=dracula] .example-loader .loader-spin { color: var(--ok); }
+#stage[data-style=dracula] .example-loader .loader-meta::after { content: "archive.tar.gz"; color: var(--fg); font-weight: 400; }
+#stage[data-style=dracula] .example-loader .loader-ascii { color: var(--muted); }
+#stage[data-style=dracula] .example-loader .ascii-on { color: var(--accent); }
+#stage[data-style=dracula] .example-loader .ascii-off { color: color-mix(in srgb, var(--muted) 45%, transparent); }
+
+/* ---------- Classic desktop: chunked blocks ---------- */
+/* Web brutalism: raw system bar of square chunks in a sunken frame. */
+#stage[data-style=web-brutalism] .example-loader { gap: .25rem; }
+#stage[data-style=web-brutalism] .example-loader .loader-meta { color: var(--fg); font-weight: 400; }
+#stage[data-style=web-brutalism] .example-loader .loader-track { padding: 3px; border: 2px inset var(--border); border-radius: 0; background: var(--surface); }
+#stage[data-style=web-brutalism] .example-loader .loader-cells { gap: 3px; }
+#stage[data-style=web-brutalism] .example-loader .loader-cells i { aspect-ratio: 1; min-block-size: 0; }
+/* Windows XP: green Luna chunks inside a rounded white trough. */
+#stage[data-style=windows-xp] .example-loader { --loader-on: linear-gradient(#e3f9e0 0, #6bd36b 18%, #2bb52b 50%, #39c339 80%, #c8f2c3 100%); }
+#stage[data-style=windows-xp] .example-loader .loader-track { padding: 2px 3px; border: 1px solid #686868; border-radius: 4px; background: linear-gradient(#e8e8e8, #fff 40%, #f2f2f2); box-shadow: inset 0 1px 2px rgba(0,0,0,.25); }
+#stage[data-style=windows-xp] .example-loader .loader-cells i { min-block-size: 1rem; }
+#stage[data-style=windows-xp] .example-loader .loader-meta { font-family: var(--font-body); font-weight: 400; color: var(--fg); }
+/* Vaporwave: the Windows 95 bar the aesthetic borrows, in neon tones. */
+#stage[data-style=vaporwave] .example-loader .loader-track { padding: 3px; border: 2px solid; border-color: #808080 #fff #fff #808080; border-radius: 0; background: #c0c0c0; }
+#stage[data-style=vaporwave] .example-loader .loader-cells { gap: 3px; }
+#stage[data-style=vaporwave] .example-loader .loader-cells i { min-block-size: 1.1rem; }
+#stage[data-style=vaporwave] .example-loader .loader-cells i[data-on] { background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 60%, #00e5ff)); }
+/* Weirdcore: an old installer bar that stalls, slightly out of register. */
+#stage[data-style=weirdcore] .example-loader .loader-track { padding: 2px; border: 2px solid; border-color: #7b7b7b #fff #fff #7b7b7b; border-radius: 0; background: #d4d0c8; filter: blur(.3px) contrast(1.1); }
+#stage[data-style=weirdcore] .example-loader .loader-cells i[data-on] { background: #0a246a; }
+#stage[data-style=weirdcore] .example-loader .loader-cells i[data-next] { background: color-mix(in srgb, #0a246a 30%, transparent); }
+#stage[data-style=weirdcore] .example-loader .loader-meta { font-family: "Times New Roman", serif; font-weight: 400; }
+/* Indie web: pixel blocks of a GeoCities-era download box. */
+#stage[data-style=indie-web-revival] .example-loader .loader-track { padding: 2px; border: 2px ridge var(--border); border-radius: 0; background: var(--surface); }
+#stage[data-style=indie-web-revival] .example-loader .loader-cells i[data-on] { background: repeating-linear-gradient(90deg, var(--accent) 0 6px, color-mix(in srgb, var(--accent) 70%, #fff) 6px 8px); image-rendering: pixelated; }
+/* Pixel art: chunky game HP bar with stepped pixel corners. */
+#stage[data-style=pixel-art] .example-loader .loader-track { padding: 4px; border: 0; border-radius: 0; background: var(--fg); clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)); }
+#stage[data-style=pixel-art] .example-loader .loader-cells { gap: 0; background: var(--surface-2); }
+#stage[data-style=pixel-art] .example-loader .loader-cells i { min-block-size: 1.2rem; }
+#stage[data-style=pixel-art] .example-loader .loader-cells i[data-on] { background: linear-gradient(color-mix(in srgb, var(--accent) 55%, #fff) 0 25%, var(--accent) 25% 75%, color-mix(in srgb, var(--accent) 70%, #000) 75%); }
+/* Cassette futurism: LED segment meter, amber then red at the top end. */
+#stage[data-style=cassette-futurism] .example-loader .loader-track { padding: 4px; border: 2px solid var(--border); border-radius: 3px; background: #121008; }
+#stage[data-style=cassette-futurism] .example-loader .loader-cells { gap: 3px; }
+#stage[data-style=cassette-futurism] .example-loader .loader-cells i { min-block-size: 1.1rem; background: #2c2412; }
+#stage[data-style=cassette-futurism] .example-loader .loader-cells i[data-on] { background: #ffb000; box-shadow: 0 0 6px #ffb000; }
+#stage[data-style=cassette-futurism] .example-loader .loader-cells i[data-on]:nth-child(n+19) { background: #ff4a2a; box-shadow: 0 0 6px #ff4a2a; }
+#stage[data-style=cassette-futurism] .example-loader .loader-meta { letter-spacing: .12em; text-transform: uppercase; }
+/* Cyberpunk: skewed neon segments with a hex readout. */
+#stage[data-style=cyberpunk] .example-loader .loader-track { padding: 3px 6px; border: 1px solid var(--accent); border-radius: 0; background: color-mix(in srgb, var(--bg) 80%, #000); clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+#stage[data-style=cyberpunk] .example-loader .loader-cells { gap: 4px; }
+#stage[data-style=cyberpunk] .example-loader .loader-cells i { min-block-size: 1rem; transform: skewX(-24deg); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+#stage[data-style=cyberpunk] .example-loader .loader-cells i[data-on] { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+#stage[data-style=cyberpunk] .example-loader .loader-cells i[data-next] { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+#stage[data-motion-active=true][data-style=cyberpunk] .example-loader .loader-cells i[data-next] { animation: loader-blink .3s steps(1) infinite; }
+#stage[data-style=cyberpunk] .example-loader .loader-meta::before { content: "// SYNC"; color: var(--accent); letter-spacing: .1em; }
+
+/* ---------- Modern product UI: smooth bars ---------- */
+#stage[data-style=swiss-web-minimalism] .example-loader { grid-template-columns: auto 1fr; align-items: end; column-gap: 1rem; }
+#stage[data-style=swiss-web-minimalism] .example-loader .loader-meta { font: 700 2.6rem/.85 var(--font-display); color: var(--fg); letter-spacing: -.04em; }
+#stage[data-style=swiss-web-minimalism] .example-loader .loader-track { block-size: .5rem; border: 0; border-radius: 0; border-block-end: 1px solid var(--fg); background: none; }
+#stage[data-style=swiss-web-minimalism] .example-loader { --loader-on: var(--fg); }
+#stage[data-style=nordic] .example-loader .loader-track { block-size: .4rem; border: 0; border-radius: 99px; }
+#stage[data-style=nordic] .example-loader .loader-fill { border-radius: 99px; }
+#stage[data-style=nordic] .example-loader .loader-meta { font-family: var(--font-body); font-weight: 500; }
+#stage[data-style=flat-design] .example-loader .loader-track { block-size: 1.1rem; border: 0; border-radius: 0; }
+#stage[data-style=flat-design] .example-loader .loader-meta { font-family: var(--font-display); font-size: 1rem; }
+#stage[data-style=calm-quiet-ui] .example-loader .loader-track { block-size: 2px; border: 0; border-radius: 0; }
+#stage[data-style=calm-quiet-ui] .example-loader { --loader-on: color-mix(in srgb, var(--accent) 70%, var(--muted)); }
+#stage[data-style=calm-quiet-ui] .example-loader .loader-meta { font-family: var(--font-body); font-weight: 400; }
+#stage[data-style=calm-quiet-ui] .example-loader .loader-fill { transition: inline-size .6s ease-out; }
+#stage[data-style=linear-saas] .example-loader .loader-track { block-size: 2px; border: 0; border-radius: 2px; }
+#stage[data-style=linear-saas] .example-loader .loader-fill { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 30%, transparent), var(--accent)); box-shadow: 0 0 8px var(--accent); }
+#stage[data-style=linear-saas] .example-loader .loader-meta::before { content: ""; inline-size: .85rem; block-size: .85rem; border: 1.5px solid var(--accent); border-radius: 50%; background: conic-gradient(var(--accent) calc(var(--p) * 1turn), transparent 0); box-shadow: inset 0 0 0 1.5px var(--surface); }
+#stage[data-style=dark-mode-first] .example-loader .loader-track { block-size: 4px; border: 0; border-radius: 4px; }
+#stage[data-style=dark-mode-first] .example-loader .loader-fill { border-radius: 4px; box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent); }
+/* Metro: the Windows Phone dots running across a flat line. */
+#stage[data-style=metro-modern-ui] .example-loader .loader-track { block-size: 4px; border: 0; border-radius: 0; }
+#stage[data-style=metro-modern-ui] .example-loader .loader-cells { display: flex; gap: 0; block-size: 6px; overflow: hidden; order: -1; }
+#stage[data-style=metro-modern-ui] .example-loader .loader-cells i { flex: 0 0 6px; min-block-size: 6px; margin-inline-end: 6px; background: var(--accent); --track-w: 28rem; }
+#stage[data-motion-active=true][data-style=metro-modern-ui] .example-loader .loader-cells i { animation: loader-metro 2.4s cubic-bezier(.2,.7,.8,.3) infinite; }
+#stage[data-motion-active=true][data-style=metro-modern-ui] .example-loader .loader-cells i:nth-child(2) { animation-delay: .12s; }
+#stage[data-motion-active=true][data-style=metro-modern-ui] .example-loader .loader-cells i:nth-child(3) { animation-delay: .24s; }
+#stage[data-motion-active=true][data-style=metro-modern-ui] .example-loader .loader-cells i:nth-child(4) { animation-delay: .36s; }
+#stage[data-motion-active=true][data-style=metro-modern-ui] .example-loader .loader-cells i:nth-child(5) { animation-delay: .48s; }
+#stage[data-style=metro-modern-ui] .example-loader .loader-meta { font: 300 1.6rem/1 var(--font-display); }
+/* Card-based / bento / micro-interactions / AI-native: skeleton placeholders. */
+#stage[data-style=card-based-ui] .example-loader .loader-skeleton { padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+#stage[data-style=bento-grid] .example-loader .loader-skeleton { grid-template-columns: 2fr 1fr; grid-auto-rows: 2.6rem; }
+#stage[data-style=bento-grid] .example-loader .loader-skeleton i { inline-size: auto !important; block-size: auto !important; border-radius: var(--radius); }
+#stage[data-style=bento-grid] .example-loader .loader-skeleton i:first-child { grid-row: span 2; }
+#stage[data-style=micro-interactions] .example-loader .loader-meta::before { content: ""; inline-size: .9rem; block-size: .9rem; border: 2px solid var(--surface-2); border-block-start-color: var(--accent); border-radius: 50%; }
+#stage[data-motion-active=true][data-style=micro-interactions] .example-loader .loader-meta::before { animation: loader-spin .7s linear infinite; }
+#stage[data-style=ai-native-generative-ui] .example-loader .loader-skeleton i { background-image: linear-gradient(90deg, var(--surface-2) 0 30%, color-mix(in srgb, var(--accent) 35%, var(--surface-2)) 42%, color-mix(in srgb, #ff7ad9 30%, var(--surface-2)) 55%, var(--surface-2) 70% 100%); }
+#stage[data-style=ai-native-generative-ui] .example-loader .loader-meta::before { content: "●●●"; letter-spacing: .15em; color: var(--accent); }
+#stage[data-motion-active=true][data-style=ai-native-generative-ui] .example-loader .loader-meta::before { animation: loader-blink 1.2s ease-in-out infinite; }
+#stage[data-style=ai-native-generative-ui] .example-loader .loader-fill { background: linear-gradient(90deg, var(--accent), #ff7ad9); }
+/* Material You: expressive wavy indicator with a stop dot. */
+#stage[data-style=material-you] .example-loader .loader-meta { font-family: var(--font-body); font-size: .9rem; }
+/* Split screen: two halves close in from both sides. */
+#stage[data-style=split-screen-dualism] .example-loader .loader-track { block-size: 1rem; border: 2px solid var(--fg); border-radius: 0; background: linear-gradient(90deg, var(--surface) 50%, var(--fg) 50%); }
+#stage[data-style=split-screen-dualism] .example-loader .loader-fill { inline-size: calc(var(--p) * 50%); background: var(--fg); }
+#stage[data-style=split-screen-dualism] .example-loader .loader-track::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: calc(var(--p) * 50%); background: var(--surface); }
+/* Blueprint: dimension line with ticks and hatched section fill. */
+#stage[data-style=blueprint-cad-schematic] .example-loader .loader-track { block-size: 1.1rem; border: 1px solid var(--accent); border-radius: 0; background: repeating-linear-gradient(90deg, var(--accent) 0 1px, transparent 1px 10%) 0 100% / 100% 30% no-repeat, transparent; }
+#stage[data-style=blueprint-cad-schematic] .example-loader .loader-fill { background: repeating-linear-gradient(45deg, var(--accent) 0 1px, transparent 1px 6px); border-inline-end: 1px solid var(--accent); }
+#stage[data-style=blueprint-cad-schematic] .example-loader .loader-meta::before { content: "◄ DIM"; color: var(--accent); }
+#stage[data-style=blueprint-cad-schematic] .example-loader .loader-meta::after { content: "TOL ±0.5 ►"; margin-inline-start: auto; color: var(--accent); }
+
+/* ---------- Materials and surfaces ---------- */
+#stage[data-style=glassmorphism] .example-loader .loader-track { block-size: .9rem; border: 1px solid rgba(255,255,255,.45); border-radius: 99px; background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+#stage[data-style=glassmorphism] .example-loader .loader-fill { border-radius: 99px; background: linear-gradient(rgba(255,255,255,.9), color-mix(in srgb, var(--accent) 70%, #fff)); }
+#stage[data-style=neumorphism] .example-loader .loader-track { block-size: 1.1rem; padding: 3px; border: 0; border-radius: 99px; background: var(--surface); box-shadow: inset 3px 3px 6px rgba(0,0,0,.18), inset -3px -3px 6px rgba(255,255,255,.7); }
+#stage[data-style=neumorphism] .example-loader .loader-fill { inset: 3px auto 3px 3px; inline-size: calc(var(--p) * (100% - 6px)); border-radius: 99px; box-shadow: 2px 2px 4px rgba(0,0,0,.2), -2px -2px 4px rgba(255,255,255,.6); }
+#stage[data-style=claymorphism] .example-loader .loader-track { block-size: 1.6rem; padding: 4px; border: 0; border-radius: 99px; box-shadow: inset 0 4px 8px rgba(0,0,0,.12), 0 6px 14px rgba(0,0,0,.12); }
+#stage[data-style=claymorphism] .example-loader .loader-fill { inset: 4px auto 4px 4px; inline-size: max(1.2rem, calc(var(--p) * (100% - 8px))); border-radius: 99px; box-shadow: inset 0 -5px 0 rgba(0,0,0,.15), inset 0 4px 4px rgba(255,255,255,.55); }
+#stage[data-motion-active=true][data-style=claymorphism] .example-loader .loader-fill { animation: loader-bob .9s ease-in-out infinite; }
+/* Skeuomorphism (Aqua): the blue candy-striped barber pole. */
+#stage[data-style=skeuomorphism] .example-loader .loader-track { block-size: 1rem; border: 1px solid #6b7a8c; border-radius: 99px; background: linear-gradient(#cfd6de, #f5f7fa 55%, #e3e8ee); box-shadow: inset 0 1px 2px rgba(0,0,0,.3); }
+#stage[data-style=skeuomorphism] .example-loader .loader-fill { border-radius: 99px; background: linear-gradient(rgba(255,255,255,.75), rgba(255,255,255,0) 50%, rgba(255,255,255,.25)), repeating-linear-gradient(-45deg, #2f79e0 0 .6rem, #7fb6ff .6rem 1.2rem) 0 0 / 2.4rem 100%; }
+#stage[data-motion-active=true][data-style=skeuomorphism] .example-loader .loader-fill { animation: loader-stripes .8s linear infinite; }
+/* Frutiger Aero: Vista-era glossy green with a moving glint. */
+#stage[data-style=frutiger-aero] .example-loader .loader-track { block-size: 1rem; border: 1px solid #8aa; border-radius: 3px; background: linear-gradient(#e9f1f3, #fff 50%, #dde8ec 51%, #f4f8f9); }
+#stage[data-style=frutiger-aero] .example-loader .loader-fill { overflow: hidden; background: linear-gradient(#b9f5a8 0, #4fd23a 48%, #22b10f 52%, #6ee35a 100%); }
+#stage[data-style=frutiger-aero] .example-loader .loader-fill::after { content: ""; position: absolute; inset: 0; inline-size: 35%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent); transform: translateX(-120%); }
+#stage[data-motion-active=true][data-style=frutiger-aero] .example-loader .loader-fill::after { animation: loader-sweep 2s ease-in-out infinite; }
+#stage[data-style=aurora-mesh-gradient] .example-loader .loader-track { block-size: .7rem; border: 0; border-radius: 99px; }
+#stage[data-style=aurora-mesh-gradient] .example-loader .loader-fill { border-radius: 99px; background: linear-gradient(90deg, #6ee7f9, #a78bfa, #f472b6, #6ee7f9) 0 0 / 200% 100%; filter: blur(.4px) saturate(1.2); box-shadow: 0 0 14px rgba(167,139,250,.6); }
+#stage[data-motion-active=true][data-style=aurora-mesh-gradient] .example-loader .loader-fill { animation: loader-flow 4s linear infinite; }
+#stage[data-style=gradient-duotone] .example-loader .loader-track { block-size: .9rem; border: 0; border-radius: 0; }
+#stage[data-style=gradient-duotone] .example-loader .loader-fill { background: linear-gradient(90deg, var(--accent), var(--fg)); }
+#stage[data-style=grain-noise-texture] .example-loader .loader-track { block-size: .9rem; border-radius: 2px; }
+#stage[data-style=grain-noise-texture] .example-loader .loader-fill { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='80' height='80' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"), var(--accent); }
+#stage[data-style=holographic-foil-iridescent] .example-loader .loader-track { block-size: .9rem; border-radius: 99px; }
+#stage[data-style=holographic-foil-iridescent] .example-loader .loader-fill { border-radius: 99px; background: linear-gradient(100deg, #ffd1f7, #c2f5ff, #e8ffd1, #ffe7c2, #e3c9ff, #ffd1f7) 0 0 / 200% 100%; box-shadow: inset 0 1px 0 #fff; }
+#stage[data-motion-active=true][data-style=holographic-foil-iridescent] .example-loader .loader-fill { animation: loader-flow 2.5s linear infinite; }
+
+/* ---------- Brutalist and rebel ---------- */
+#stage[data-style=neo-brutalism] .example-loader .loader-track { block-size: 1.6rem; border: 3px solid #000; border-radius: 0; background: #fff; box-shadow: 4px 4px 0 #000; }
+#stage[data-style=neo-brutalism] .example-loader .loader-fill { border-inline-end: 3px solid #000; background: repeating-linear-gradient(-45deg, var(--accent) 0 10px, color-mix(in srgb, var(--accent) 70%, #000) 10px 20px); }
+#stage[data-style=neo-brutalism] .example-loader .loader-meta { font: 900 1.2rem/1 var(--font-display); color: #000; }
+/* 1-bit Mac: black frame, dithered fill. */
+#stage[data-style=brutalist-monochrome] .example-loader .loader-track { block-size: 1.1rem; border: 2px solid var(--fg); border-radius: 0; background: var(--bg); }
+#stage[data-style=brutalist-monochrome] .example-loader .loader-fill { background: conic-gradient(var(--fg) 25%, transparent 0 50%, var(--fg) 0 75%, transparent 0) 0 0 / 4px 4px; border-inline-end: 2px solid var(--fg); }
+#stage[data-style=brutalist-monochrome] .example-loader .loader-meta { font: 900 1.6rem/1 var(--font-display); color: var(--fg); text-transform: uppercase; }
+#stage[data-style=acid-anti-design] .example-loader { transform: rotate(-2deg); }
+#stage[data-style=acid-anti-design] .example-loader .loader-track { block-size: 1.4rem; border: 2px solid var(--fg); border-radius: 0 99px 0 99px; }
+#stage[data-style=acid-anti-design] .example-loader .loader-fill { background: linear-gradient(90deg, #c6ff00, #ff00e6, #00f0ff, #c6ff00) 0 0 / 200% 100%; }
+#stage[data-motion-active=true][data-style=acid-anti-design] .example-loader .loader-fill { animation: loader-flow 1.4s linear infinite; }
+#stage[data-style=acid-anti-design] .example-loader .loader-meta { font: 900 clamp(2rem, 8vw, 3.6rem)/.8 var(--font-display); color: var(--accent); transform: skewX(-12deg); }
+#stage[data-style=maximalism] .example-loader .loader-track { block-size: 1.6rem; border: 3px double var(--fg); border-radius: 0; background: radial-gradient(var(--border) 1.5px, transparent 2px) 0 0 / 8px 8px, var(--surface-2); }
+#stage[data-style=maximalism] .example-loader .loader-fill { background: linear-gradient(transparent 33%, rgba(0,0,0,.18) 33% 66%, transparent 66%), repeating-linear-gradient(60deg, var(--accent) 0 8px, var(--warn) 8px 16px, var(--danger) 16px 24px); }
+#stage[data-style=broken-grid] .example-loader .loader-track { border: 0; background: none; }
+#stage[data-style=broken-grid] .example-loader .loader-cells { gap: 6px; align-items: start; }
+#stage[data-style=broken-grid] .example-loader .loader-cells i { min-block-size: 1.2rem; border: 1px solid var(--fg); }
+#stage[data-style=broken-grid] .example-loader .loader-cells i:nth-child(3n+1) { transform: translateY(6px); }
+#stage[data-style=broken-grid] .example-loader .loader-cells i:nth-child(3n) { transform: translateY(-4px) translateX(4px); }
+#stage[data-style=glitch] .example-loader .loader-track { block-size: .9rem; border-radius: 0; }
+#stage[data-style=glitch] .example-loader .loader-fill { box-shadow: -3px 0 0 rgba(255,0,80,.8), 3px 0 0 rgba(0,240,255,.8); }
+#stage[data-style=glitch] .example-loader .loader-value { text-shadow: -2px 0 rgba(255,0,80,.8), 2px 0 rgba(0,240,255,.8); }
+#stage[data-motion-active=true][data-style=glitch] .example-loader .loader-track { animation: loader-glitch 2.6s steps(1) infinite; }
+@keyframes loader-glitch { 0%, 90%, 100% { clip-path: none; transform: none; } 92% { clip-path: inset(0 0 55% 0); transform: translateX(4px); } 95% { clip-path: inset(45% 0 0 0); transform: translateX(-5px); } }
+#stage[data-style=memphis] .example-loader .loader-track { block-size: 1.4rem; border: 3px solid #000; border-radius: 0; background: radial-gradient(#000 1.5px, transparent 2px) 0 0 / 10px 10px, #fff; }
+#stage[data-style=memphis] .example-loader .loader-fill { border-inline-end: 3px solid #000; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 6 Q6 0 12 6 T24 6' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 0 50% / 24px 12px repeat-x, #ff6fb5; }
+#stage[data-style=dreamcore] .example-loader .loader-track { block-size: 1rem; border: 0; border-radius: 99px; background: rgba(255,255,255,.5); box-shadow: 0 0 18px rgba(255,255,255,.8); }
+#stage[data-style=dreamcore] .example-loader .loader-fill { border-radius: 99px; background: linear-gradient(90deg, #ffd6ec, #d8e8ff, #fff6c9); filter: blur(1px); box-shadow: 0 0 16px #ffd6ec; }
+
+/* ---------- Print and editorial ---------- */
+#stage[data-style=editorial-archive-luxury] .example-loader .loader-track { block-size: 1px; border: 0; border-radius: 0; background: var(--border); overflow: visible; }
+#stage[data-style=editorial-archive-luxury] .example-loader .loader-fill { inset-block: -1px; background: var(--fg); }
+#stage[data-style=editorial-archive-luxury] .example-loader .loader-meta { font: italic 400 1rem/1 var(--font-display); color: var(--muted); letter-spacing: .04em; }
+#stage[data-style=editorial-archive-luxury] .example-loader .loader-value::after { content: " / 100"; color: var(--muted); }
+#stage[data-style=analog-newspaper-broadsheet] .example-loader .loader-track { padding: 4px 0; border: 0; border-block: 3px double var(--fg); border-radius: 0; background: none; }
+#stage[data-style=analog-newspaper-broadsheet] .example-loader .loader-cells { gap: 3px; }
+#stage[data-style=analog-newspaper-broadsheet] .example-loader .loader-cells i { min-block-size: .7rem; border: 1px solid color-mix(in srgb, var(--fg) 35%, transparent); }
+#stage[data-style=analog-newspaper-broadsheet] .example-loader .loader-cells i[data-on] { background: var(--fg); }
+#stage[data-style=analog-newspaper-broadsheet] .example-loader .loader-meta { font: 700 .85rem/1 var(--font-display); color: var(--fg); letter-spacing: .12em; text-transform: uppercase; }
+#stage[data-style=expressive-variable-typography] .example-loader .loader-meta { font-weight: calc(100 + var(--p) * 800); font-stretch: calc(75% + var(--p) * 50%); letter-spacing: calc(.1em - var(--p) * .12em); }
+#stage[data-style=kinetic-typography] .example-loader .loader-meta { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; text-transform: uppercase; letter-spacing: -.04em; }
+#stage[data-style=kinetic-typography] .example-loader .loader-meta::after { content: "→ → → → → → → → → → → →"; flex: 1; min-inline-size: 0; overflow: hidden; font-size: .35em; letter-spacing: .3em; }
+#stage[data-motion-active=true][data-style=kinetic-typography] .example-loader .loader-meta::after { animation: loader-ticker 1s linear infinite; }
+@keyframes loader-ticker { to { transform: translateX(1.3em); } }
+#stage[data-style=risograph] .example-loader .loader-track { block-size: 1.1rem; border: 0; border-radius: 0; background: color-mix(in srgb, var(--surface-2) 80%, transparent); overflow: visible; }
+#stage[data-style=risograph] .example-loader .loader-fill { background: radial-gradient(#ff48b0 45%, transparent 50%) 0 0 / 5px 5px; mix-blend-mode: multiply; }
+#stage[data-style=risograph] .example-loader .loader-fill::after { content: ""; position: absolute; inset: 0; transform: translate(3px, 2px); background: rgba(0,120,191,.7); mix-blend-mode: multiply; }
+#stage[data-style=zine-independent] .example-loader .loader-track { block-size: 1.5rem; border: 2px solid #000; border-radius: 2px; background: #fff; transform: rotate(-1deg); overflow: visible; filter: contrast(1.3); }
+#stage[data-style=zine-independent] .example-loader .loader-fill { background: repeating-linear-gradient(-60deg, #000 0 3px, transparent 3px 6px); }
+#stage[data-style=zine-independent] .example-loader .loader-track::before { content: ""; position: absolute; z-index: 1; inset-block-start: -.5rem; inset-inline-start: -.6rem; inline-size: 2.6rem; block-size: .9rem; background: rgba(240,230,170,.85); transform: rotate(-20deg); }
+#stage[data-style=zine-independent] .example-loader .loader-meta { font: 900 1.1rem/1 var(--font-display); color: #000; text-transform: uppercase; }
+#stage[data-style=collage-scrapbook] .example-loader .loader-track { block-size: 1.4rem; border: 0; border-radius: 0; background: #f4ecd8; box-shadow: 2px 3px 0 rgba(0,0,0,.2); clip-path: polygon(0 8%, 6% 0, 14% 6%, 24% 0, 38% 5%, 52% 0, 66% 6%, 80% 1%, 92% 6%, 100% 0, 100% 92%, 90% 100%, 76% 94%, 60% 100%, 44% 94%, 30% 100%, 16% 94%, 4% 100%, 0 90%); }
+#stage[data-style=collage-scrapbook] .example-loader .loader-fill { background: repeating-linear-gradient(0deg, transparent 0 4px, rgba(0,0,0,.08) 4px 5px), var(--accent); }
+#stage[data-style=hand-drawn-sketch] .example-loader .loader-track { block-size: 1.3rem; border: 2px solid var(--fg); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; background: none; }
+#stage[data-style=hand-drawn-sketch] .example-loader .loader-fill { background: repeating-linear-gradient(-50deg, var(--accent) 0 2px, transparent 2px 6px); }
+#stage[data-style=hand-drawn-sketch] .example-loader .loader-meta { font-family: var(--font-display); font-size: 1rem; }
+
+/* ---------- Historical movements ---------- */
+#stage[data-style=art-deco] .example-loader .loader-track { padding: 4px; border: 3px double var(--accent); border-radius: 0; background: var(--bg); }
+#stage[data-style=art-deco] .example-loader .loader-cells { gap: 4px; align-items: end; }
+#stage[data-style=art-deco] .example-loader .loader-cells i { min-block-size: 1.4rem; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); clip-path: polygon(0 100%, 0 30%, 50% 0, 100% 30%, 100% 100%); }
+#stage[data-style=art-deco] .example-loader .loader-cells i[data-on] { background: linear-gradient(#f6e27a, var(--accent) 60%, #8a6d1d); }
+#stage[data-style=art-deco] .example-loader .loader-meta { justify-content: center; font: 400 .85rem/1 var(--font-display); letter-spacing: .3em; color: var(--accent); }
+#stage[data-style=art-nouveau] .example-loader .loader-track { block-size: 4px; border: 0; border-radius: 99px; overflow: visible; background: color-mix(in srgb, var(--accent) 25%, transparent); }
+#stage[data-style=art-nouveau] .example-loader .loader-fill { border-radius: 99px; background: linear-gradient(90deg, transparent, var(--accent) 20%); }
+#stage[data-style=art-nouveau] .example-loader .loader-fill::after { content: "❧"; position: absolute; inset-inline-end: -.9rem; inset-block-start: -.75rem; font-size: 1.4rem; line-height: 1; color: var(--accent); }
+#stage[data-style=art-nouveau] .example-loader .loader-meta { font: italic 400 1rem/1 var(--font-display); }
+#stage[data-style=arts-and-crafts] .example-loader .loader-track { padding: 4px; border: 2px solid var(--fg); border-radius: 0; background: var(--bg); }
+#stage[data-style=arts-and-crafts] .example-loader .loader-cells { gap: 3px; }
+#stage[data-style=arts-and-crafts] .example-loader .loader-cells i { min-block-size: 1.6rem; color: transparent; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); font-size: 1rem; }
+#stage[data-style=arts-and-crafts] .example-loader .loader-cells i[data-on] { color: var(--accent-fg); }
+#stage[data-style=bauhaus] .example-loader .loader-track { border: 0; background: none; }
+#stage[data-style=bauhaus] .example-loader .loader-cells { gap: 6px; }
+#stage[data-style=bauhaus] .example-loader .loader-cells i { aspect-ratio: 1; min-block-size: 0; border: 2px solid var(--fg); }
+#stage[data-style=bauhaus] .example-loader .loader-cells i:nth-child(3n+1) { border-radius: 50%; }
+#stage[data-style=bauhaus] .example-loader .loader-cells i:nth-child(3n) { border: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: var(--fg); }
+#stage[data-style=bauhaus] .example-loader .loader-cells i:nth-child(3n):not([data-on]) { opacity: .2; }
+#stage[data-style=bauhaus] .example-loader .loader-cells i[data-on]:nth-child(3n+1) { background: #d62b20; }
+#stage[data-style=bauhaus] .example-loader .loader-cells i[data-on]:nth-child(3n+2) { background: #1f4aa8; }
+#stage[data-style=bauhaus] .example-loader .loader-cells i[data-on]:nth-child(3n) { background: #f4c20d; opacity: 1; }
+#stage[data-style=de-stijl] .example-loader .loader-track { padding: 0; border: 5px solid #111; border-radius: 0; background: #111; }
+#stage[data-style=de-stijl] .example-loader .loader-cells { grid-template-columns: 2fr 1fr 3fr 1fr 2fr 1fr 2fr; gap: 5px; }
+#stage[data-style=de-stijl] .example-loader .loader-cells i { min-block-size: 1.8rem; background: #f5f2ea; }
+#stage[data-style=de-stijl] .example-loader .loader-cells i[data-on]:nth-child(3n+1) { background: #d2282e; }
+#stage[data-style=de-stijl] .example-loader .loader-cells i[data-on]:nth-child(3n+2) { background: #f6d22c; }
+#stage[data-style=de-stijl] .example-loader .loader-cells i[data-on]:nth-child(3n) { background: #1c4a9c; }
+#stage[data-style=constructivism] .example-loader .loader-track { block-size: 1.4rem; border: 0; border-radius: 0; background: color-mix(in srgb, var(--fg) 15%, transparent); transform: rotate(-6deg); transform-origin: 0 100%; }
+#stage[data-style=constructivism] .example-loader .loader-fill { background: #c8102e; clip-path: polygon(0 0, calc(100% - .7rem) 0, 100% 50%, calc(100% - .7rem) 100%, 0 100%); }
+#stage[data-style=constructivism] .example-loader .loader-meta { font: 900 1.8rem/1 var(--font-display); text-transform: uppercase; }
+#stage[data-style=agitprop-poster] .example-loader .loader-track { block-size: 1.8rem; border: 4px solid var(--fg); border-radius: 0; }
+#stage[data-style=agitprop-poster] .example-loader .loader-fill { background: var(--accent); }
+#stage[data-style=agitprop-poster] .example-loader .loader-meta { font: 900 2.2rem/1 var(--font-display); letter-spacing: -.02em; }
+#stage[data-style=agitprop-poster] .example-loader .loader-value::after { content: " ▶▶▶"; font-size: .6em; color: var(--accent); }
+#stage[data-style=pop-art-halftone] .example-loader .loader-track { block-size: 1.6rem; border: 3px solid #000; border-radius: 0; background: #fff; }
+#stage[data-style=pop-art-halftone] .example-loader .loader-fill { border-inline-end: 3px solid #000; background: radial-gradient(#d81e05 38%, transparent 42%) 0 0 / 8px 8px, #ffe14d; }
+#stage[data-style=pop-art-halftone] .example-loader .loader-meta { font: 900 1.4rem/1 var(--font-display); color: #000; }
+#stage[data-style=psychedelic-60s] .example-loader .loader-track { block-size: 1.4rem; border: 0; border-radius: 99px; }
+#stage[data-style=psychedelic-60s] .example-loader .loader-fill { border-radius: 99px; background: repeating-linear-gradient(110deg, #ff3c00 0 10px, #ffb300 10px 20px, #ff2fa0 20px 30px, #7b2ff7 30px 40px) 0 0 / 2.4rem 100%; }
+#stage[data-motion-active=true][data-style=psychedelic-60s] .example-loader .loader-fill { animation: loader-stripes 1.2s linear infinite; }
+#stage[data-style=mid-century-modern] .example-loader .loader-track { border: 0; background: none; }
+#stage[data-style=mid-century-modern] .example-loader .loader-cells { gap: 6px; }
+#stage[data-style=mid-century-modern] .example-loader .loader-cells i { min-block-size: 1.2rem; border-radius: 99px 99px 99px 0; background: color-mix(in srgb, var(--fg) 12%, transparent); }
+#stage[data-style=mid-century-modern] .example-loader .loader-cells i[data-on]:nth-child(3n+1) { background: #e3a72f; }
+#stage[data-style=mid-century-modern] .example-loader .loader-cells i[data-on]:nth-child(3n+2) { background: #2a7f7a; }
+#stage[data-style=mid-century-modern] .example-loader .loader-cells i[data-on]:nth-child(3n) { background: #d1572e; }
+
+/* ---------- Retro future and neon ---------- */
+#stage[data-style=y2k-revival] .example-loader .loader-track { block-size: 1.2rem; border: 1px solid #9aa7b8; border-radius: 99px; background: linear-gradient(#f4f7fb, #cfd8e3); box-shadow: inset 0 2px 3px rgba(0,0,0,.2); }
+#stage[data-style=y2k-revival] .example-loader .loader-fill { border-radius: 99px; background: linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,0) 55%), repeating-linear-gradient(-45deg, #7fd3ff 0 .6rem, #c99bff .6rem 1.2rem) 0 0 / 2.4rem 100%; }
+#stage[data-motion-active=true][data-style=y2k-revival] .example-loader .loader-fill { animation: loader-stripes 1s linear infinite; }
+#stage[data-style=synthwave] .example-loader .loader-track { block-size: .7rem; border: 1px solid #ff2bd6; border-radius: 0; background: #12002a; box-shadow: 0 0 10px #ff2bd6; }
+#stage[data-style=synthwave] .example-loader .loader-fill { background: linear-gradient(90deg, #ff2bd6, #ffb347 55%, #2de2e6); box-shadow: 0 0 14px #ff2bd6; }
+#stage[data-style=synthwave] .example-loader .loader-meta { color: #2de2e6; text-shadow: 0 0 6px #2de2e6; letter-spacing: .2em; }
+#stage[data-style=atompunk] .example-loader .loader-track { background: conic-gradient(from -90deg at 50% 100%, #3fbfb0 0 60deg, #f2c14e 0 120deg, #e4572e 0 180deg, transparent 0); }
+#stage[data-style=atompunk] .example-loader .loader-track::after { inset: .7rem .7rem 0; background: var(--surface); box-shadow: inset 0 0 0 2px var(--fg); }
+#stage[data-style=atompunk] .example-loader .loader-needle { background: var(--fg); }
+#stage[data-style=atompunk] .example-loader .loader-needle::after { content: ""; position: absolute; inset-block-end: -.5rem; inset-inline-start: -.4rem; inline-size: 1.1rem; block-size: 1.1rem; border-radius: 50%; background: var(--fg); }
+
+/* ---------- Punk genres and dark fantasy ---------- */
+/* Steampunk: brass pressure gauge, needle and gear ratchet in discrete steps. */
+#stage[data-style=steampunk] .example-loader .loader-track { background: repeating-conic-gradient(from -90deg at 50% 100%, #3b2a14 0 1deg, transparent 1deg 18deg), conic-gradient(from -90deg at 50% 100%, #b8862b calc(var(--p) * 180deg), #5a4320 0 180deg, transparent 0); box-shadow: 0 0 0 4px #8a6623; }
+#stage[data-style=steampunk] .example-loader .loader-track::after { background: radial-gradient(circle at 50% 100%, #f3e3bd, #d9c08a); }
+#stage[data-style=steampunk] .example-loader .loader-needle { background: #5b1a10; transition: transform .25s steps(3); }
+#stage[data-style=steampunk] .example-loader .loader-meta::before { content: "⚙"; font-size: 1.4rem; color: #b8862b; }
+#stage[data-motion-active=true][data-style=steampunk] .example-loader .loader-meta::before { animation: loader-spin 2.4s steps(8) infinite; }
+/* Clockpunk: escapement wheel ticking around a dial. */
+#stage[data-style=clockpunk] .example-loader .loader-track { inline-size: 6rem; block-size: 6rem; border-radius: 50%; background: repeating-conic-gradient(var(--fg) 0 6deg, transparent 6deg 30deg), conic-gradient(var(--accent) calc(var(--p) * 1turn), var(--loader-off) 0); }
+#stage[data-style=clockpunk] .example-loader .loader-track::after { inset: .9rem; border-radius: 50%; }
+#stage[data-style=clockpunk] .example-loader .loader-needle { inset-block-end: 50%; block-size: 2.3rem; inline-size: 3px; inset-inline-start: calc(50% - 1.5px); transform: rotate(calc(var(--p) * 1turn)); transition: transform .15s steps(1); }
+/* Dieselpunk: halftone bar with a physical needle marker. */
+#stage[data-style=dieselpunk] .example-loader .loader-track { block-size: 1.4rem; border: 2px solid var(--fg); border-radius: 0; overflow: visible; background: repeating-linear-gradient(90deg, var(--fg) 0 1px, transparent 1px 10%) 0 0 / 100% 35% no-repeat, var(--surface-2); }
+#stage[data-style=dieselpunk] .example-loader .loader-fill { background: radial-gradient(var(--fg) 30%, transparent 34%) 0 0 / 5px 5px, var(--accent); }
+#stage[data-style=dieselpunk] .example-loader .loader-needle { display: block; position: absolute; inset-block-start: -.7rem; inset-inline-start: calc(var(--p) * 100% - .4rem); inline-size: .8rem; block-size: .7rem; background: var(--danger); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+#stage[data-style=dieselpunk] .example-loader { row-gap: 1.1rem; }
+#stage[data-style=dieselpunk] .example-loader .loader-meta { text-transform: uppercase; letter-spacing: .15em; }
+/* Dungeon synth / dark fantasy: runes lighting one by one. */
+#stage[data-style=dungeon-synth] .example-loader .loader-track { padding: 4px; border: 2px solid var(--border); border-radius: 0; background: #0b0a10; }
+#stage[data-style=dungeon-synth] .example-loader .loader-cells i { min-block-size: 1.6rem; font-size: 1.1rem; color: color-mix(in srgb, var(--muted) 35%, transparent); }
+#stage[data-style=dungeon-synth] .example-loader .loader-cells i[data-on] { background: none; color: var(--accent); text-shadow: 0 0 6px var(--accent); }
+#stage[data-style=dark-fantasy] .example-loader .loader-track { padding: 6px; border: 1px solid var(--accent); border-radius: 0; background: radial-gradient(ellipse at 50% 120%, rgba(160,20,10,.35), transparent 70%), #0d0807; box-shadow: inset 0 0 0 3px #0d0807, inset 0 0 0 4px color-mix(in srgb, var(--accent) 50%, transparent); }
+#stage[data-style=dark-fantasy] .example-loader .loader-cells i { min-block-size: 1.8rem; font-size: 1.3rem; color: #3a2a22; }
+#stage[data-style=dark-fantasy] .example-loader .loader-cells i[data-on] { background: none; color: #ffb36b; text-shadow: 0 0 4px #ff7a1a, 0 0 12px #c0300a; }
+#stage[data-style=gothicpunk] .example-loader .loader-track { padding: 4px; border: 2px solid var(--border); border-radius: 0; background: #0a0608; }
+#stage[data-style=gothicpunk] .example-loader .loader-cells { gap: 4px; }
+#stage[data-style=gothicpunk] .example-loader .loader-cells i { min-block-size: 2rem; background: #22151b; clip-path: polygon(0 100%, 0 40%, 50% 0, 100% 40%, 100% 100%); }
+#stage[data-style=gothicpunk] .example-loader .loader-cells i[data-on] { background: linear-gradient(#ff5a7a, #8b0f2e 60%, #3a0614); }
+/* Lunarpunk: eight moon phases. */
+#stage[data-style=lunarpunk] .example-loader .loader-track { border: 0; background: none; }
+#stage[data-style=lunarpunk] .example-loader .loader-cells { gap: 8px; }
+#stage[data-style=lunarpunk] .example-loader .loader-cells i { aspect-ratio: 1; min-block-size: 0; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 50%; background: radial-gradient(circle at 130% 50%, var(--bg) 60%, transparent 61%), color-mix(in srgb, var(--accent) 15%, transparent); }
+#stage[data-style=lunarpunk] .example-loader .loader-cells i[data-on] { background: radial-gradient(circle at 35% 35%, #fff, var(--accent)); box-shadow: 0 0 10px var(--accent); }
+#stage[data-style=lunarpunk] .example-loader .loader-cells i[data-next] { background: radial-gradient(circle at 20% 50%, transparent 55%, var(--accent) 56%); }
+/* Nanopunk: hexagonal cells assembling. */
+#stage[data-style=nanopunk] .example-loader .loader-track { border: 0; background: none; }
+#stage[data-style=nanopunk] .example-loader .loader-cells { gap: 3px; }
+#stage[data-style=nanopunk] .example-loader .loader-cells i { aspect-ratio: 1 / 1.1; min-block-size: 0; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+#stage[data-style=nanopunk] .example-loader .loader-cells i:nth-child(even) { transform: translateY(40%); }
+#stage[data-style=nanopunk] .example-loader .loader-cells i[data-on] { background: var(--accent); }
+#stage[data-style=nanopunk] .example-loader .loader-cells { padding-block-end: .5rem; }
+/* Biopunk: gel electrophoresis bands migrating along the lanes. */
+#stage[data-style=biopunk] .example-loader .loader-track { block-size: 2.4rem; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 2px; background: repeating-linear-gradient(transparent 0 30%, rgba(0,0,0,.35) 30% 34%), #06140f; }
+#stage[data-style=biopunk] .example-loader .loader-fill { background: linear-gradient(90deg, transparent calc(100% - 10px), rgba(87,255,140,.9) calc(100% - 7px) calc(100% - 3px), transparent), linear-gradient(90deg, transparent calc(100% - 26px), rgba(87,255,140,.55) calc(100% - 23px) calc(100% - 19px), transparent calc(100% - 16px)), linear-gradient(90deg, rgba(87,255,140,.08), rgba(87,255,140,.18)); filter: blur(.6px) drop-shadow(0 0 4px #57ff8c); }
+#stage[data-style=sandalpunk] .example-loader .loader-track { block-size: 1.2rem; border: 3px solid #a8742d; border-radius: 0; background: #3a2a18; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #a8742d; }
+#stage[data-style=sandalpunk] .example-loader .loader-fill { background: radial-gradient(rgba(90,60,20,.45) 1px, transparent 1.4px) 0 0 / 4px 4px, linear-gradient(#f3d28c, #d7a650); }
+#stage[data-style=silkpunk] .example-loader .loader-track { border: 0; background: none; }
+#stage[data-style=silkpunk] .example-loader .loader-cells { gap: 2px; }
+#stage[data-style=silkpunk] .example-loader .loader-cells i { min-block-size: 1.1rem; border-radius: 3px; background: linear-gradient(90deg, transparent 0 calc(100% - 3px), rgba(0,0,0,.25) 0), color-mix(in srgb, #7a9a52 25%, transparent); }
+#stage[data-style=silkpunk] .example-loader .loader-cells i[data-on] { background: linear-gradient(90deg, transparent 0 calc(100% - 3px), rgba(0,0,0,.3) 0), linear-gradient(#a7c66b, #5f8a35); }
+#stage[data-style=silkpunk] .example-loader .loader-cells i[data-next] { background: #c8102e; }
+#stage[data-style=solarpunk] .example-loader .loader-track { block-size: .8rem; border: 0; border-radius: 99px; overflow: visible; }
+#stage[data-style=solarpunk] .example-loader .loader-fill { border-radius: 99px; background: linear-gradient(90deg, #7cc36b, #f6c945); }
+#stage[data-style=solarpunk] .example-loader .loader-fill::after { content: "🌱"; position: absolute; inset-inline-end: -.7rem; inset-block-start: -1rem; font-size: 1.1rem; }
+
+/* ---------- Motion and spatial ---------- */
+#stage[data-style=3d-immersive-webgl] .example-loader { --loader-off: color-mix(in srgb, var(--accent) 22%, transparent); }
+#stage[data-style=3d-immersive-webgl] .example-loader .loader-track { transform: perspective(300px) rotateX(55deg); box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 55%, transparent); }
+#stage[data-style=3d-immersive-webgl] .example-loader .loader-meta { font-size: 1.1rem; }
+#stage[data-style=parallax-scrolling] .example-loader .loader-track { block-size: 1rem; border-radius: 99px; }
+#stage[data-style=parallax-scrolling] .example-loader .loader-track::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(var(--p) * 100% + 1.4rem); background: color-mix(in srgb, var(--accent) 35%, transparent); transition: inline-size .45s ease-out; }
+#stage[data-style=parallax-scrolling] .example-loader .loader-fill { border-radius: 99px; transition: inline-size .12s linear; }
+#stage[data-style=scrollytelling] .example-loader .loader-track { border: 0; background: linear-gradient(var(--border), var(--border)) 0 50% / 100% 2px no-repeat; }
+#stage[data-style=scrollytelling] .example-loader .loader-cells { gap: 0; justify-items: center; }
+#stage[data-style=scrollytelling] .example-loader .loader-cells i { inline-size: 1rem; min-block-size: 1rem; border: 2px solid var(--border); border-radius: 50%; background: var(--surface); }
+#stage[data-style=scrollytelling] .example-loader .loader-cells i[data-on] { border-color: var(--accent); background: var(--accent); }
+#stage[data-style=scrollytelling] .example-loader .loader-cells i[data-next] { border-color: var(--accent); }
+#stage[data-style=isometric] .example-loader .loader-track { block-size: 1.2rem; margin-block: .6rem; border: 0; border-radius: 0; overflow: visible; background: color-mix(in srgb, var(--fg) 10%, transparent); transform: skewY(-8deg); box-shadow: 6px -6px 0 color-mix(in srgb, var(--fg) 6%, transparent); }
+#stage[data-style=isometric] .example-loader .loader-fill { box-shadow: 6px -6px 0 color-mix(in srgb, var(--accent) 60%, #fff); }
+#stage[data-style=fluid-liquid-morph] .example-loader .loader-track { block-size: 1.4rem; border-radius: 99px; }
+#stage[data-style=fluid-liquid-morph] .example-loader .loader-fill { border-radius: 0 1rem 1rem 0 / 0 50% 50% 0; background: radial-gradient(circle at 100% 50%, color-mix(in srgb, var(--accent) 60%, #fff) 0 30%, transparent 32%) 0 0 / 100% 100%, var(--accent); }
+#stage[data-motion-active=true][data-style=fluid-liquid-morph] .example-loader .loader-fill { animation: loader-liquid 1.6s ease-in-out infinite; }
+@keyframes loader-liquid { 50% { border-radius: 0 .5rem 1.4rem 0 / 0 70% 30% 0; } }
+#stage[data-style=organic-biophilic] .example-loader .loader-track { block-size: 1rem; border: 0; border-radius: 60% 40% 55% 45% / 50%; }
+#stage[data-style=organic-biophilic] .example-loader .loader-fill { border-radius: 40% 60% 45% 55% / 60% 40%; background: linear-gradient(90deg, #6b8f4e, #a3b86c); }
+#stage[data-style=kawaii-pastel-soft] .example-loader .loader-track { padding: 4px; border: 2px dashed color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 99px; background: #fff7fb; }
+#stage[data-style=kawaii-pastel-soft] .example-loader .loader-cells i { min-block-size: 1.3rem; color: color-mix(in srgb, var(--accent) 22%, transparent); font-size: 1.05rem; }
+#stage[data-style=kawaii-pastel-soft] .example-loader .loader-cells i[data-on] { background: none; color: #ff7eb6; }
+#stage[data-motion-active=true][data-style=kawaii-pastel-soft] .example-loader .loader-cells i[data-next] { animation: loader-bob .6s ease-in-out infinite; color: #ff7eb6; }
+
+@media (prefers-reduced-motion: reduce) {
+  #stage .example-loader *, #stage .example-loader *::before, #stage .example-loader *::after { animation: none !important; transition: none !important; }
+}

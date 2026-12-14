@@ -1,3 +1,5 @@
+import { createLoader } from './studio-loader.js?v=studio-loaders';
+
 export const defaultExample = 'dialogos';
 const exampleIds = new Set([defaultExample, 'login', 'documento', 'estados']);
 
@@ -23,6 +25,17 @@ export function createExamples({ panel, template, translate, navigate }) {
   let loginStatus = '';
   let demoState = 'empty';
   let stateTimer;
+  let finishWhenLoaded = false;
+  const loader = createLoader({
+    root: statePanel,
+    label: () => translate('examples.loading'),
+    onComplete: () => {
+      if (!finishWhenLoaded) return;
+      clearTimeout(stateTimer);
+      stateTimer = setTimeout(() => setDemoState('success'), 300);
+    },
+  });
+  find('#example-state-status').after(loader.element);
 
   function updateDialog() {
     const editing = dialogKind === 'edit';
@@ -65,15 +78,22 @@ export function createExamples({ panel, template, translate, navigate }) {
     }
     find('#example-state-status').textContent = translate(`examples.${demoState}Body`);
     find('#example-recover').hidden = demoState !== 'error' && demoState !== 'empty';
+    const showLoader = demoState === 'loading' && example === 'estados' && panel.contains(content);
+    if (showLoader && loader.element.hidden) loader.start();
+    else if (!showLoader) loader.stop();
+    else loader.refresh();
   }
 
   function reloadDemo() {
     setDemoState('loading');
-    stateTimer = setTimeout(() => setDemoState('success'), 650);
+    finishWhenLoaded = true;
+    // Without motion the bar holds still; finish after a short pause instead.
+    stateTimer = setTimeout(() => setDemoState('success'), loader.element.dataset.ticking === 'true' ? 8000 : 650);
   }
 
   function setDemoState(next) {
     clearTimeout(stateTimer);
+    finishWhenLoaded = false;
     demoState = next;
     updateState();
   }
@@ -149,6 +169,7 @@ export function createExamples({ panel, template, translate, navigate }) {
       if (!value) {
         if (dialog.open) dialog.close();
         content.remove();
+        loader.stop();
         return;
       }
       if (example !== value && dialog.open) dialog.close();
@@ -162,6 +183,7 @@ export function createExamples({ panel, template, translate, navigate }) {
       for (const scene of content.querySelectorAll('[data-example]')) {
         scene.hidden = scene.dataset.example !== example;
       }
+      updateState();
     },
     captureReadingPosition(stage) {
       if (!panel.contains(content) || example !== 'documento') return null;

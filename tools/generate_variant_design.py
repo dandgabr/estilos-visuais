@@ -292,6 +292,7 @@ def snapshot_digest(root: Path) -> str:
     paths.extend(sorted((root / "styles").glob("*.css")))
     paths.extend(sorted((root / "styles" / "fx").rglob("*.js")))
     paths.extend(root.glob("studio-*.js"))
+    paths.extend(root.glob("studio-*.css"))
     paths.extend(sorted((root / "vendor").glob("*")))
     paths.extend(sorted((root / "assets").rglob("*")))
     paths.extend(path for path in (root / CATALOG, root / "CNAME") if path.is_file())

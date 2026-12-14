@@ -38,19 +38,28 @@ def example_motion(page, slug):
     stage = page.locator("#stage")
     stage.evaluate("e => e.scrollTop = 0")
     page.wait_for_function("document.querySelector('#stage').dataset.motionActive === 'true'")
-    state = page.locator(".example-state")
-    animation = state.evaluate("e => getComputedStyle(e, '::after').animationName")
-    first = state.evaluate("e => getComputedStyle(e, '::after').backgroundPosition")
+    loader = page.locator(".example-loader")
+    page.wait_for_function("document.querySelector('.example-loader')?.dataset.ticking === 'true'", timeout=3000)
+    animation = loader.get_attribute("data-ticking")
+    first = loader.get_attribute("aria-valuenow")
     page.wait_for_function(
-        "position => getComputedStyle(document.querySelector('.example-state'), '::after').backgroundPosition !== position",
-        arg=first, timeout=2000,
+        "value => document.querySelector('.example-loader').getAttribute('aria-valuenow') !== value",
+        arg=first, timeout=3000,
     )
     page.locator("#effects-toggle").click()
-    paused = state.evaluate("e => getComputedStyle(e, '::after').animationName")
+    page.wait_for_function("document.querySelector('.example-loader').dataset.ticking === 'false'")
+    paused_value = loader.get_attribute("aria-valuenow")
+    page.wait_for_timeout(450)
+    paused = "static" if loader.get_attribute("aria-valuenow") == paused_value else "moving"
     page.locator("#effects-toggle").click()
     page.emulate_media(reduced_motion="reduce")
     page.wait_for_function("document.querySelector('#stage').dataset.motionActive === 'false'")
-    reduced = state.evaluate("e => getComputedStyle(e, '::after').animationName")
+    page.wait_for_function("document.querySelector('.example-loader').dataset.ticking === 'false'")
+    running = loader.evaluate(
+        "e => [e, ...e.querySelectorAll('*')].some((n) => [getComputedStyle(n), getComputedStyle(n, '::before'),"
+        " getComputedStyle(n, '::after')].some((s) => s.animationName !== 'none'))"
+    )
+    reduced = "moving" if running else "static"
     page.evaluate("slug => location.hash = slug", slug)
     page.locator("#view-painel:not([hidden])").wait_for()
     return {"animation": animation, "paused": paused, "reduced": reduced}
@@ -143,7 +152,7 @@ def main():
     failures = sum(
         bool(row["runtimeErrors"] or row["reduced"]["running"] or row["reduced"]["canvases"]
              or row["settledChangePixels"] or not row["reduced"]["heading"]
-             or row["examplesMotion"] != {"animation": "example-progress", "paused": "none", "reduced": "none"})
+             or row["examplesMotion"] != {"animation": "true", "paused": "static", "reduced": "static"})
         for row in rows
     )
     args.report.parent.mkdir(parents=True, exist_ok=True)

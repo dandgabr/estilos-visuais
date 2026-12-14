@@ -495,19 +495,6 @@ body { background: var(--s-bg); color: var(--s-fg); font: 14px/1.4 system-ui, sa
 .example-state[data-state=error] { border-inline-start-color: var(--danger); }
 .example-state[data-state=success] { border-inline-start-color: var(--ok); }
 .example-state[data-state=loading] { border-inline-start-color: var(--accent); }
-.example-state[data-state=loading]::after {
-  content: "";
-  display: block;
-  block-size: .3rem;
-  margin-block-start: 1rem;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(90deg, var(--surface-2) 0 25%, var(--accent) 50%, var(--surface-2) 75% 100%) 50% 0 / 220% 100%;
-}
-#stage[data-motion-active=true] .example-state[data-state=loading]::after { animation: example-progress 1.4s ease-in-out infinite alternate; }
-@keyframes example-progress {
-  from { background-position: 100% 0; }
-  to { background-position: 0 0; }
-}
 #view-exemplos [aria-pressed=true] { outline: 1px solid var(--accent); }
 .example-reader { max-inline-size: 68ch; margin-inline: auto; padding: clamp(.75rem, 3vw, 2.25rem); background: var(--surface); border-block: 1px solid var(--border); }
 .example-reader > * + * { margin-block-start: clamp(1.4rem, 3vw, 2.75rem); }
