@@ -1,0 +1,102 @@
+name: Relato de bug
+description: Relate um erro visual, funcional, de acessibilidade ou nas ferramentas de auditoria.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Pesquise nas issues existentes antes de abrir um novo relato. Não inclua
+        credenciais, tokens ou dados pessoais em logs e capturas. Para falhas de
+        segurança, utilize o canal privado descrito em SECURITY.md.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Resumo do problema
+      description: Descreva o que falhou e qual foi o impacto visual ou funcional.
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: Estilo afetado (slug)
+      description: Informe o slug do tema ou indique se afeta o estúdio como um todo.
+      placeholder: Ex.: nordic, editorial-archive-luxury ou geral / interface do estúdio
+    validations:
+      required: true
+  - type: dropdown
+    id: appearance
+    attributes:
+      label: Aparência
+      options:
+        - default (padrão)
+        - alternate (alternativa)
+        - Ambas
+        - Modo Comparar
+        - Não se aplica
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Aba ou exemplo
+      options:
+        - painel
+        - projetos
+        - equipe
+        - relatorios
+        - exemplos/dialogos
+        - exemplos/login
+        - exemplos/documento
+        - exemplos/estados
+        - Catálogo / Ajuda / Geral
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL ou rota com hash
+      placeholder: Ex.: https://estilos.dan.seg.br/#nordic/projetos
+  - type: input
+    id: environment
+    attributes:
+      label: Ambiente (navegador, SO e viewport)
+      placeholder: Ex.: Chromium 131 · Linux · 375x800
+    validations:
+      required: true
+  - type: dropdown
+    id: motion
+    attributes:
+      label: Preferência de movimento
+      options:
+        - Normal (efeitos ativos)
+        - Pausar efeitos ativado no estúdio
+        - prefers-reduced-motion: reduce no sistema
+    validations:
+      required: true
+  - type: input
+    id: locale
+    attributes:
+      label: Idioma (locale)
+      placeholder: Ex.: pt-BR, en-US, ar-SA
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |-
+        1. Abra a galeria na rota informada.
+        2. Selecione a aparência ou aba.
+        3. Observe o comportamento.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Resultado esperado vs. observado
+      description: Explique o que deveria acontecer e o que aconteceu de fato.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Capturas de tela ou logs do console
+      description: Anexe imagens ou trechos de erro do console, se houver.
