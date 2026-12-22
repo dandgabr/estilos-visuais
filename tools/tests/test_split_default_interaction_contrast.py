@@ -4,6 +4,7 @@ import re
 import unittest
 
 from playwright.sync_api import sync_playwright
+from tools.chromium_runtime import chromium_executable
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -25,7 +26,7 @@ class SplitDefaultInteractionContrastTests(unittest.TestCase):
           <section class="panel"><button class="btn btn-secondary">Open dialog</button></section>
         </main></body></html>"""
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(headless=True, executable_path="/usr/bin/chromium-browser")
+            browser = playwright.chromium.launch(headless=True, executable_path=chromium_executable())
             page = browser.new_page()
             page.set_content(html)
             page.add_style_tag(content=(ROOT / "styles/base.css").read_text(encoding="utf-8"))

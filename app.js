@@ -31,6 +31,7 @@ let filteredStyles = STYLES;
 const groups = [...new Set(STYLES.map(({ group }) => group))];
 const views = ['painel', 'projetos', 'equipe', 'relatorios', 'exemplos'];
 const appVersion = new URL(import.meta.url).search;
+let skillCatalog;
 const mobileCatalog = matchMedia('(max-width: 760px)');
 const catalog = $('#gallery');
 const catalogDialog = $('#catalog-dialog');
@@ -63,15 +64,16 @@ const examples = createExamples({
 });
 
 function skillUrl(slug) {
-  if (!STYLES.some((style) => style.slug === slug)) return '';
-  return `https://github.com/dandgabr/Coacus/blob/28bcb254699db062ae179764bbdc3c772bb682f9/knowledge/skills/domains/design/ui-style-${slug}/SKILL.md`;
+  const path = skillCatalog?.styles[slug]?.path;
+  return path ? `${skillCatalog.repository}/blob/${skillCatalog.revision}/${path}` : '';
 }
 
 function appendSkillAction(description, styleObj) {
-  if (!description || !skillUrl(styleObj.slug)) return;
+  if (!description) return;
   const link = document.createElement('a');
   if (!styleTip.contains(description)) link.id = 'style-skill-tour-link';
-  link.href = skillUrl(styleObj.slug);
+  link.dataset.skillSlug = styleObj.slug;
+  setSkillLink(link, styleObj.slug);
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.className = 'driver-skill-action';
@@ -447,9 +449,9 @@ function revealTab(tab) {
   if (row.scrollWidth <= row.clientWidth) return;
   const tabBox = tab.getBoundingClientRect();
   const rowBox = row.getBoundingClientRect();
-  if (tabBox.left < rowBox.left || tabBox.right > rowBox.right) {
-    row.scrollBy({ left: tabBox.left - rowBox.left - 8, behavior: 'instant' });
-  }
+  const left = tabBox.left - rowBox.left - 4;
+  const right = tabBox.right - rowBox.right + 4;
+  if (left < 0 || right > 0) row.scrollBy({ left: left < 0 ? left : right, behavior: 'instant' });
 }
 
 function commitView(view) {
@@ -473,14 +475,34 @@ function refreshThemeDetails() {
   if (!style) return;
   $('#cur-name').textContent = style.name;
   $('#cur-desc').textContent = localizedStyleDescription(style.slug, style.desc);
+  refreshSkillLinks();
   const skillLink = $('#style-skill-link');
-  skillLink.hidden = false;
-  skillLink.href = skillUrl(style.slug);
-  stage.querySelectorAll('[data-theme-skill]').forEach((link) => { link.href = skillLink.href; });
   skillLink.setAttribute('aria-label', t('skill.open', { name: style.name }));
   skillLink.title = t('skill.title', { name: style.name });
   document.title = `${style.name} · Estilos Coacus`;
 }
+
+function setSkillLink(link, slug) {
+  const href = skillUrl(slug);
+  link.hidden = !href;
+  if (href) link.href = href;
+  else link.removeAttribute('href');
+}
+
+function refreshSkillLinks() {
+  for (const link of $$('#style-skill-link, [data-theme-skill], [data-skill-slug]')) {
+    setSkillLink(link, link.dataset.skillSlug ?? currentStyle);
+  }
+}
+
+void fetch(new URL(`./styles/coacus-catalog.json${appVersion}`, import.meta.url))
+  .then((response) => response.ok ? response.json() : null)
+  .then((catalog) => {
+    if (!catalog?.styles || !catalog.repository || !catalog.revision) return;
+    skillCatalog = catalog;
+    refreshSkillLinks();
+  })
+  .catch(() => { /* The catalog link is optional while the gallery loads. */ });
 
 function setRouteHash(slug, view, historyMode) {
   const hash = escapeHash(slug, view);
@@ -646,7 +668,7 @@ function welcomeTourSteps() {
       popover: {
         title: t('tour.galleryTitle'),
         description: t('tour.galleryDescription'),
-        side: 'right',
+        side: mobileCatalog.matches ? 'bottom' : 'right',
         align: 'start',
       },
     },
@@ -669,7 +691,7 @@ function welcomeTourSteps() {
       },
     },
     {
-      element: '#style-skill-link',
+      element: '#style-skill-link:not([hidden]), .stage-title:has(+ #style-skill-link[hidden])',
       popover: {
         title: t('skill.tourTitle'),
         description: t('skill.tourDescription'),

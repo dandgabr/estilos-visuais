@@ -26,6 +26,7 @@ body { background: var(--s-bg); color: var(--s-fg); font: 14px/1.4 system-ui, sa
 .stage-bar .style-skill-link::after { content: ''; position: absolute; bottom: 3px; width: 12px; height: 2px; border-radius: 2px; background: var(--s-accent); }
 .stage-bar .style-skill-link:hover { border-color: var(--s-accent); }
 .driver-skill-action { display: inline-flex; align-items: center; margin-top: 12px; padding: 8px 12px; border: 1px solid var(--s-line, #d5d9e2); border-radius: 6px; color: var(--s-accent, #3569a8); font-weight: 600; text-decoration: none; }
+.driver-skill-action[hidden] { display: none !important; }
 .driver-skill-action:hover { text-decoration: underline; }
 .driver-skill-action:focus-visible { outline: 3px solid #6b8cff; outline-offset: 3px; }
 .stage-title { flex: 1 1 12rem; min-width: 8rem; display: flex; gap: 10px; align-items: baseline; overflow: hidden; }
@@ -98,6 +99,17 @@ body { background: var(--s-bg); color: var(--s-fg); font: 14px/1.4 system-ui, sa
   box-shadow: 0 8px 24px rgba(0,0,0,0.3) !important;
   font-family: system-ui, sans-serif !important;
   max-width: 360px !important;
+}
+@media (max-width: 760px) {
+  /* Reserve a viewport gutter even when the tour library falls back to a side position. */
+  .driver-popover {
+    inset-inline: 12px !important;
+    width: auto !important;
+    margin-inline: auto !important;
+    max-block-size: calc(100dvh - 24px);
+    overflow: auto;
+  }
+  .driver-popover .driver-popover-arrow { display: none; }
 }
 .driver-popover-title {
   font-size: 15px !important;
@@ -348,6 +360,12 @@ body { background: var(--s-bg); color: var(--s-fg); font: 14px/1.4 system-ui, sa
   background:var(--accent)!important; color:var(--accent-fg)!important;
   -webkit-text-fill-color:var(--accent-fg)!important; border-color:var(--accent)!important;
 }
+/* These controls use opaque dark fills in their default appearance. */
+#stage:is([data-style="arts-and-crafts"], [data-style="synthwave"], [data-style="vaporwave"], [data-style="weirdcore"])[data-variant="alternate"] .topbar .nav-tab[aria-selected="false"] {
+  background: var(--surface-2);
+  color: var(--fg);
+  -webkit-text-fill-color: var(--fg);
+}
 #stage[data-style][data-variant="alternate"] .app .btn-ghost { background:var(--surface-2)!important; }
 
 /* Stateful controls and table rules use the active alternative's palette. */
@@ -439,6 +457,12 @@ body { background: var(--s-bg); color: var(--s-fg); font: 14px/1.4 system-ui, sa
 }
 @media (max-height: 470px) {
   .stage-bar { overflow-y: auto; max-block-size: 40dvh; }
+  .selector-panel {
+    position: fixed;
+    inset-block: auto 12px;
+    inset-inline-start: 12px;
+    max-block-size: min(75dvh, 560px);
+  }
 }
 :where(#catalog-dialog, #compare-dialog, #help-dialog, .stage-bar, #gallery) :focus-visible { outline: 2px solid var(--s-accent); outline-offset: 2px; }
 @media (max-width: 760px) {
@@ -460,6 +484,7 @@ body { background: var(--s-bg); color: var(--s-fg); font: 14px/1.4 system-ui, sa
 #stage[data-preview] .fx-st-dots { display: none; }
 .theme-transition { position: fixed; z-index: 50; pointer-events: none; }
 #stage .nav-tab[hidden], #view-exemplos [hidden] { display: none !important; }
+#stage .app [data-theme-skill][hidden] { display: none !important; }
 #stage .nav .nav-tab[aria-selected="true"] { text-decoration: underline; text-underline-offset: .23em; }
 #view-exemplos { animation: none; padding-block: clamp(.75rem, 2vw, 2rem); }
 #view-exemplos :is(input, select, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

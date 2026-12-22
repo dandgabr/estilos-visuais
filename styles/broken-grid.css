@@ -16,7 +16,7 @@
 #stage[data-style="broken-grid"] .hero{ display:grid; grid-template-columns:repeat(12,1fr); column-gap:16px; padding:48px 0 80px; position:relative; }
 #stage[data-style="broken-grid"] .hero::before{ content:""; grid-column:7 / -1; grid-row:1 / span 4; background:#c93a10; margin:-12px -16px -40px 0; z-index:0; mix-blend-mode:multiply; }
 #stage[data-style="broken-grid"] .eyebrow{ grid-column:1 / span 5; grid-row:1; color:#14120f; font:500 .75rem var(--font-mono); z-index:2; }
-#stage[data-style="broken-grid"] .display{ grid-column:2 / span 9; grid-row:2; font:900 clamp(2.6rem,10vw,7.6rem)/.88 var(--font-display); letter-spacing:-.045em; max-width:none; z-index:2; margin:0; }
+#stage[data-style="broken-grid"] .display{ grid-column:2 / span 9; grid-row:2; font:900 clamp(2.6rem,10vw,7.6rem)/.88 var(--font-display); letter-spacing:-.045em; min-inline-size:0; max-width:none; overflow-wrap:anywhere; z-index:2; margin:0; }
 #stage[data-style="broken-grid"] .lead{ grid-column:1 / span 5; grid-row:3; margin:28px 0 0; padding:14px; background:#fffdf8; border:2px solid #14120f; color:#14120f; font-size:1rem; z-index:3; transform:rotate(-1.5deg); }
 #stage[data-style="broken-grid"] .actions{ grid-column:7 / -1; grid-row:3 / span 2; align-self:end; z-index:2; }
 #stage[data-style="broken-grid"] .btn{ font:500 .9rem var(--font-mono); text-transform:uppercase; border:2px solid #14120f; border-radius:0; background:#fffdf8; color:#14120f; transition:transform .2s ease-out; }

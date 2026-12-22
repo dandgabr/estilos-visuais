@@ -73,6 +73,19 @@ class StudioTests(unittest.TestCase):
         self.assertTrue(self.page.url.endswith("#nordic/equipe"))
         self.assertEqual(self.page.locator(".driver-popover").count(), 0)
 
+    def test_short_desktop_locale_panel_is_operable(self):
+        self.page.set_viewport_size({"width": 1280, "height": 460})
+        self.visit()
+        self.page.locator("#locale-trigger").click()
+        panel = self.page.locator("#locale-panel")
+        self.assertTrue(panel.evaluate("""panel => {
+            const box = panel.getBoundingClientRect();
+            return panel.contains(document.elementFromPoint(box.left + box.width / 2, box.bottom - 10));
+        }"""))
+        self.page.locator('#locale-options [value="ar-SA"]').click(timeout=3000)
+        self.page.wait_for_function("document.documentElement.dir === 'rtl'")
+        self.assertTrue(panel.is_hidden())
+
     def test_failed_theme_retains_committed_css_route_and_preference(self):
         self.visit()
         self.page.route("**/styles/flat-design.css?*", lambda route: route.abort())
@@ -138,6 +151,19 @@ class StudioTests(unittest.TestCase):
         self.page.locator("#next").click(timeout=2000)
         self.page.locator('#stage[data-style="calm-quiet-ui"]').wait_for(timeout=2000)
         self.assertIn("Calm / Quiet UI", self.page.locator("#style-tip-title").text_content())
+
+    def test_style_tip_receives_its_skill_link_when_the_catalog_arrives(self):
+        self.context.add_init_script("localStorage.setItem('coacus-auto-tour', 'true')")
+        pending = []
+        self.page.route("**/styles/coacus-catalog.json?*", lambda route: pending.append(route))
+        self.visit("pixel-art", "painel")
+        tip = self.page.locator("#style-tip")
+        tip.wait_for()
+        skill = tip.locator(".driver-skill-action")
+        self.assertTrue(skill.is_hidden())
+        pending.pop().continue_()
+        skill.wait_for()
+        self.assertTrue(skill.get_attribute("href").endswith("/ui-style-pixel-art/SKILL.md"))
 
     def test_help_tours_fall_back_when_driver_assets_are_blocked(self):
         for extension in ("js", "css"):
@@ -262,6 +288,7 @@ class StudioTests(unittest.TestCase):
         self.page.locator("#view-painel .hero .btn-primary").click()
         self.page.locator(".fx-gen-status").wait_for()
         self.page.emulate_media(reduced_motion="reduce")
+        self.page.locator('#stage[data-motion-active="false"]').wait_for()
         output.wait_for(state="detached")
         self.assertEqual(heading.text_content().strip(), full_title)
         self.assertEqual(self.page.locator(".fx-gen-status").count(), 0)

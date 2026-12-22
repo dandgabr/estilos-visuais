@@ -44,16 +44,22 @@ def catalog_manifest(root: Path = ROOT) -> dict[str, Any] | None:
 
 
 def verify_coacus_checkout(coacus: Path, catalog: dict[str, Any]) -> None:
-    revision = subprocess.check_output(["git", "-C", str(coacus), "rev-parse", "HEAD"], text=True).strip()
-    if revision != catalog["revision"]:
-        raise ValueError(f"Coacus checkout is {revision}, expected {catalog['revision']}")
-    index = (coacus / "catalog/INDEX.md").read_text(encoding="utf-8")
+    revision = catalog["revision"]
+
+    def git(*args: str) -> bytes:
+        result = subprocess.run(["git", "-C", str(coacus), *args], capture_output=True, check=False)
+        if result.returncode:
+            raise ValueError(result.stderr.decode().strip())
+        return result.stdout
+
+    index = git("show", f"{revision}:catalog/INDEX.md").decode()
     indexed = set(re.findall(r"^\| ui-style-([\w-]+) \|", index, re.MULTILINE))
-    sources = {p.parent.name.removeprefix("ui-style-") for p in coacus.glob("knowledge/skills/domains/design/ui-style-*/SKILL.md")}
-    if indexed != catalog["styles"].keys() or sources != indexed:
+    tree = git("ls-tree", "-r", "--name-only", revision, "knowledge/skills/domains/design").decode()
+    paths = dict(re.findall(r"^(knowledge/skills/domains/design/ui-style-([\w-]+)/SKILL\.md)$", tree, re.MULTILINE))
+    if indexed != catalog["styles"].keys() or set(paths.values()) != indexed:
         raise ValueError("Coacus style inventory differs from the pinned catalog")
     for slug, meta in catalog["styles"].items():
-        if hashlib.sha256((coacus / meta["path"]).read_bytes()).hexdigest() != meta["sha256"]:
+        if paths.get(meta["path"]) != slug or hashlib.sha256(git("show", f"{revision}:{meta['path']}")).hexdigest() != meta["sha256"]:
             raise ValueError(f"{slug}: Coacus skill content differs from the pinned catalog")
 
 
@@ -261,6 +267,7 @@ def load_sources(
     *,
     allow_missing: bool = False,
     snapshot_root: Path | None = None,
+    for_review: bool = False,
 ) -> dict[str, dict[str, Any]]:
     """Load and validate authored JSON/CSS pairs; no defaults are fabricated."""
     sources: dict[str, dict[str, Any]] = {}
@@ -275,6 +282,10 @@ def load_sources(
             data = json.loads(json_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as error:
             raise ValueError(f"{slug}: unable to parse source JSON: {error}") from error
+        if for_review and isinstance(data, dict) and data.get("status") == "approved":
+            # The preview is a candidate for the current snapshot. Prior approval
+            # stays in the authored file and never transfers to the review build.
+            data["status"] = "ready_for_review"
         sources[slug] = _validate_source(data, slug, css_path, snapshot_root=snapshot_root)
     return sources
 
@@ -378,6 +389,7 @@ def build_registry(
     if environment not in {"release", "review"}:
         raise ValueError("environment must be release or review")
     result: dict[str, dict[str, Any]] = {}
+    current_snapshot = snapshot_digest(snapshot_root) if snapshot_root is not None else None
     for slug in slugs:
         source = sources.get(slug)
         default_entry: dict[str, Any] = {"id": "default", "status": "canonical"}
@@ -389,8 +401,8 @@ def build_registry(
         if source and (source["status"] == "approved" or environment == "review"):
             css_path = (source_dir / f"{slug}.css") if source_dir else ROOT / "styles/variants/source" / f"{slug}.css"
             css_text = css_path.read_text(encoding="utf-8")
-            current_snapshot = snapshot_digest(snapshot_root) if snapshot_root is not None else source.get("snapshotDigest")
-            current_content = content_digest(source, css_text, snapshot_digest=current_snapshot)
+            source_snapshot = current_snapshot or source.get("snapshotDigest")
+            current_content = content_digest(source, css_text, snapshot_digest=source_snapshot)
             entry: dict[str, Any] = {
                 "id": "alternate",
                 "status": source["status"],
@@ -413,12 +425,12 @@ def build_registry(
                 "motionTarget": source["motion"]["element"]["selector"],
                 "backgroundTarget": source["motion"]["background"]["selector"],
                 "contentDigest": current_content,
-                "generatedDigest": source.get("generatedDigest") or generated_artifact_digest(source, css_text),
+                "generatedDigest": generated_artifact_digest(source, css_text),
             }
             if "studio" in source:
                 entry["studioEffect"] = source["studio"]["effects"]["alternate"]
-            if current_snapshot:
-                entry["snapshotDigest"] = current_snapshot
+            if source_snapshot:
+                entry["snapshotDigest"] = source_snapshot
             entries["alternate"] = entry
         result[slug] = entries
     return result
@@ -596,14 +608,10 @@ def main(argv: list[str] | None = None) -> int:
         selected = list(dict.fromkeys(args.slugs))
         review_root = create_review_root(args.review_root, selected)
         review_source_dir = review_root / "styles" / "variants" / "source"
-        sources = load_sources(review_source_dir, selected, snapshot_root=review_root)
-        registry = build_registry(
-            slugs, sources, environment="review", source_dir=review_source_dir, snapshot_root=review_root
-        )
+        sources = load_sources(review_source_dir, selected, snapshot_root=review_root, for_review=True)
         write_outputs(review_root, slugs, sources, build_kind="review", source_dir=review_source_dir)
         # The registry contains the entire canonical style inventory, but only
         # explicitly selected candidates can be active in the fixture.
-        del registry
         print(f"Review fixture generated: {review_root} ({len(selected)} candidate(s)); BUILD_KIND=review")
         return 0
 
@@ -614,7 +622,7 @@ def main(argv: list[str] | None = None) -> int:
     validate_release(sources, slugs)
     write_outputs(ROOT, slugs, sources, build_kind="release", source_dir=source_dir)
     alternate_count = sum(source["status"] == "approved" for source in sources.values())
-    print(f"Release registry generated: {len(slugs)} canonical styles; {alternate_count}/82 approved alternate(s)")
+    print(f"Release registry generated: {len(slugs)} canonical styles; {alternate_count}/{len(slugs)} approved alternate(s)")
     return 0
 
 

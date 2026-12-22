@@ -20,7 +20,7 @@
 #stage[data-style="split-screen-dualism"] .btn-secondary { background: transparent; color: #ffffff; border: 1px solid #282c37; }
 #stage[data-style="split-screen-dualism"] :is(.panel, .card) .btn-secondary { background: #ffffff; color: #121316; }
 #stage[data-style="split-screen-dualism"] .btn-secondary:hover { background: #282c37; }
-#stage[data-style="split-screen-dualism"] :is(.panel, .card) .btn-secondary:hover { color: #ffffff; }
+#stage[data-style="split-screen-dualism"] :is(.panel, .card) .btn-secondary:hover { background: #282c37; color: #ffffff; }
 #stage[data-style="split-screen-dualism"] :is(.panel, .card) .btn-secondary:focus-visible { outline-color: #121316; }
 #stage[data-style="split-screen-dualism"] .btn-ghost { color: #8c92a4; }
 #stage[data-style="split-screen-dualism"] .card, #stage[data-style="split-screen-dualism"] .panel { background: #ffffff; color: #111111; border: none; border-radius: 8px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); }

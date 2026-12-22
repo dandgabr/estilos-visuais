@@ -1,20 +1,18 @@
 """The style skill action must always follow the currently selected style."""
 
 from pathlib import Path
-import re
+import json
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 from chromium_runtime import chromium_executable
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://github.com/dandgabr/Coacus/blob/28bcb254699db062ae179764bbdc3c772bb682f9/knowledge/skills/domains/design/"
 
 
 def main():
-    registry = (ROOT / "styles/registry.js").read_text()
-    slugs = re.findall(r"\['([^']+)',\s*'[^']+'", registry)
-    assert len(slugs) == 82
+    catalog = json.loads((ROOT / "styles/coacus-catalog.json").read_text())
+    assert catalog["styles"]
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=chromium_executable(), headless=True)
@@ -23,12 +21,11 @@ def main():
         page.add_init_script("localStorage.setItem('coacus-auto-tour','false');localStorage.setItem('coacus-welcome-tour','true')")
         page.goto("http://127.0.0.1:8000/#nordic")
         page.locator('#stage[data-style="nordic"]').wait_for()
-        for slug in slugs:
+        for slug, skill in catalog["styles"].items():
             page.evaluate("slug => { location.hash = '#' + slug; }", slug)
             page.locator(f'#stage[data-style="{slug}"]').wait_for()
-            expected = f"{BASE}ui-style-{slug}/SKILL.md"
-            bar = page.locator("#style-skill-link")
-            assert bar.get_attribute("href") == expected, (slug, bar.get_attribute("href"))
+            expected = f"{catalog['repository']}/blob/{catalog['revision']}/{skill['path']}"
+            expect(page.locator("#style-skill-link")).to_have_attribute("href", expected)
             # Open through the help dialog so the test does not depend on automatic-tour timing.
             page.locator("#tour-btn").click()
             page.locator("#start-style-tour-btn").click()

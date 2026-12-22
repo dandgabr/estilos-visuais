@@ -68,6 +68,7 @@ def example_motion(page, slug):
 def run(browser, base, selected, target):
     context = browser.new_context(locale="pt-BR", viewport={"width": 1280, "height": 900})
     context.route("https://**", lambda route: route.abort())
+    context.add_init_script("localStorage.setItem('coacus-welcome-tour', 'true')")
     page = context.new_page()
     page.set_default_timeout(12000)
     errors = []

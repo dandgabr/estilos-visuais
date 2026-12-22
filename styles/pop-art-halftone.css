@@ -14,8 +14,8 @@
 #stage[data-style="pop-art-halftone"] .brand { font-family: var(--font-display); font-size: 1.8rem; letter-spacing: 0.05em; color: #ec008c; text-shadow: 2px 2px 0 #000; }
 #stage[data-style="pop-art-halftone"] .brand-mark { background: #00aeef; border: 3px solid #000; box-shadow: 2px 2px 0 #000; transform: rotate(-10deg); }
 #stage[data-style="pop-art-halftone"] .nav :is(a, button.nav-tab) { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 0.05em; border: 2px solid transparent; }
-#stage[data-style="pop-art-halftone"] .nav :is(a, button.nav-tab):hover { background: #00aeef; color: #fff; border-color: #000; }
-#stage[data-style="pop-art-halftone"] .nav :is(a, button.nav-tab).is-active { background: #ec008c; color: #fff; border: 3px solid #000; box-shadow: 3px 3px 0 #000; }
+#stage[data-style="pop-art-halftone"] .nav :is(a, button.nav-tab):hover { background: #00aeef; color: #000; border-color: #000; }
+#stage[data-style="pop-art-halftone"] .nav :is(a, button.nav-tab).is-active { background: #ec008c; color: #000; border: 3px solid #000; box-shadow: 3px 3px 0 #000; }
 #stage[data-style="pop-art-halftone"] .display { font-family: var(--font-display); font-size: clamp(3rem, 7vw, 5.2rem); text-transform: uppercase; color: #000; text-shadow: 4px 4px 0 #fff, 7px 7px 0 #ec008c; line-height: 1.08; letter-spacing: 0.04em; }
 #stage[data-style="pop-art-halftone"] .lead { font-size: 1.2rem; font-weight: 600; background: #fff; border: 3px solid #000; border-radius: 12px; padding: 12px 18px; box-shadow: 5px 5px 0 #000; }
 #stage[data-style="pop-art-halftone"] .btn { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 0.06em; border: 3px solid #000; border-radius: 14px; box-shadow: 5px 5px 0 #000; transition: transform 0.1s, box-shadow 0.1s; }
@@ -50,6 +50,12 @@
 #stage[data-style="pop-art-halftone"] :is(.example-window, .example-reader) {
   border: 3px solid var(--border);
   box-shadow: 4px 4px 0 var(--border);
+}
+
+#stage[data-style="pop-art-halftone"][data-variant="alternate"] .hero { container-type: inline-size; }
+#stage[data-style="pop-art-halftone"][data-variant="alternate"] .hero .display {
+  font-size: clamp(1.8rem, 10cqi, 5.2rem);
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 420px) {

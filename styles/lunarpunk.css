@@ -16,6 +16,7 @@
 }
 @media(max-width:640px){#stage[data-style="lunarpunk"]{--lunar-moon-layer:none}}
 #stage[data-style="lunarpunk"] .topbar{border-bottom:1px solid var(--border)}
+#stage[data-style="lunarpunk"]:not([data-variant]) .topbar{background:var(--bg)}
 #stage[data-style="lunarpunk"] .brand{font-family:var(--font-display);font-weight:600;font-size:1.4rem;color:#fff}
 #stage[data-style="lunarpunk"] .brand-mark{border-radius:50%;background:#F2D36B;box-shadow:inset -7px -2px 0 0 #0E1224,0 0 14px rgba(242,211,107,.7);width:1.4em;height:1.4em}
 #stage[data-style="lunarpunk"] .nav :is(a, .nav-tab){border-radius:999px;color:var(--muted)}

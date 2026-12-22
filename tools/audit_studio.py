@@ -12,7 +12,7 @@ from chromium_runtime import chromium_executable
 from test_studio import gallery_server, ROOT
 
 
-VIEWPORTS = ((320, 720), (375, 800), (768, 900), (1280, 900))
+VIEWPORTS = ((320, 720), (375, 800), (768, 900), (1280, 900), (1280, 460))
 VIEWS = ("painel", "projetos", "equipe", "relatorios")
 EXAMPLES = ("dialogos", "login", "documento", "estados")
 SCENES = (*VIEWS, *(f"exemplos/{example}" for example in EXAMPLES))
@@ -46,7 +46,10 @@ PROBE = """() => {
   const clippedHeading = [...text.getClientRects()].some(rect => rect.width > 0
     && (rect.left < extent.left - 2 || rect.right > extent.right + 2
       || rect.left < headingOwner.left - 4 || rect.right > headingOwner.right + 4));
-  const x = Math.max(extent.left, primary.left) + Math.min(extent.right - Math.max(extent.left, primary.left), primary.width) / 2;
+  const tablist = selected.parentElement.getBoundingClientRect();
+  const visibleLeft = Math.max(extent.left, tablist.left, primary.left);
+  const visibleRight = Math.min(extent.right, tablist.right, primary.right);
+  const x = (visibleLeft + visibleRight) / 2;
   const y = (primary.top + primary.bottom) / 2;
   const target = document.elementFromPoint(x, y);
   return {
@@ -58,7 +61,7 @@ PROBE = """() => {
     tabs: tabs.filter(tab => tab.tabIndex === 0).length,
     hidden: [...stage.querySelectorAll('.view-pane[hidden]')].every(pane => getComputedStyle(pane).display === 'none'),
     visibleTab: primary.width > 0 && primary.height > 0,
-    hittableTab: selected.contains(target),
+    hittableTab: visibleRight > visibleLeft && selected.contains(target),
     clippedHeading,
     exampleOverflow: !!example && example.scrollWidth > example.clientWidth + 2,
     pickerVisible: !example || document.querySelector('#example-picker').getBoundingClientRect().height >= 44,
@@ -72,13 +75,21 @@ def matrix(browser, origin, slugs, locale, output):
     for width, height in VIEWPORTS:
         context = browser.new_context(locale=locale, viewport={"width": width, "height": height}, reduced_motion="reduce")
         context.route("https://**", lambda route: route.abort())
-        page = context.new_page()
-        page.set_default_timeout(12000)
+        context.add_init_script("localStorage.setItem('coacus-welcome-tour', 'true')")
         errors = []
-        page.on("pageerror", lambda error: errors.append(str(error)))
-        page.goto(f"{origin}/#{slugs[0]}")
-        for slug in slugs:
-            page.evaluate("slug => { location.hash = slug; }", slug)
+        page = None
+        for index, slug in enumerate(slugs):
+            # Bound synthetic history writes per document. WebKit rate-limits
+            # replaceState when many routes are exercised within a few seconds.
+            if index % 4 == 0:
+                if page is not None:
+                    page.close()
+                page = context.new_page()
+                page.set_default_timeout(12000)
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.goto(f"{origin}/#{slug}")
+            else:
+                page.evaluate("slug => { location.hash = slug; }", slug)
             page.locator(f'#stage[data-style="{slug}"]').wait_for()
             for appearance in APPEARANCES:
                 page.locator(f'#appearance-options [value="{appearance}"]').evaluate("control => control.click()")
@@ -88,7 +99,7 @@ def matrix(browser, origin, slugs, locale, output):
                 if output and width in (320, 1280):
                     page.locator("#tab-painel").evaluate("tab => tab.click()")
                     page.locator("#stage").evaluate("e => e.scrollTo({top:0, left:0, behavior:'instant'})")
-                    shot = output / f"{slug}-{appearance}-{width}.png"
+                    shot = output / f"{slug}-{appearance}-{width}x{height}.png"
                     page.screenshot(path=shot, animations="disabled")
                     screenshot_hash = sha256(shot.read_bytes()).hexdigest()
                 results = page.evaluate("""scenes => scenes.map(scene => {
@@ -131,6 +142,7 @@ def main():
     parser.add_argument("--root", type=Path, default=ROOT, help="product snapshot to serve")
     parser.add_argument("--slugs", nargs="+")
     parser.add_argument("--locale", default="pt-BR")
+    parser.add_argument("--engine", choices=("chromium", "firefox", "webkit"), default="chromium")
     parser.add_argument("--shard", nargs=2, type=int, metavar=("INDEX", "COUNT"), default=(0, 1))
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--screenshots", type=Path)
@@ -145,13 +157,14 @@ def main():
     if not selected:
         parser.error("no styles in shard")
     with gallery_server(args.root) as origin, sync_playwright() as playwright:
-        browser = playwright.chromium.launch(executable_path=chromium_executable())
+        launch = {"executable_path": chromium_executable()} if args.engine == "chromium" else {}
+        browser = getattr(playwright, args.engine).launch(**launch)
         rows = matrix(browser, origin, selected, args.locale, args.screenshots)
         version = browser.version
         browser.close()
     failures = sum(bool(row["problems"]) for row in rows)
     args.report.parent.mkdir(parents=True, exist_ok=True)
-    args.report.write_text(json.dumps({"browser": version, "locale": args.locale, "cases": rows, "failures": failures}, ensure_ascii=False, indent=2) + "\n")
+    args.report.write_text(json.dumps({"engine": args.engine, "browser": version, "locale": args.locale, "cases": rows, "failures": failures}, ensure_ascii=False, indent=2) + "\n")
     print(f"{len(rows)} cases, {failures} failures: {args.report}")
     raise SystemExit(bool(failures))
 

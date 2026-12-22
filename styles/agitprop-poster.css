@@ -125,7 +125,7 @@
 
 @media (max-width: 420px) {
   #stage[data-style="agitprop-poster"]:not([data-variant]) .hero { padding-inline: 16px; }
-  #stage[data-style="agitprop-poster"]:not([data-variant]) .display {
+  #stage[data-style="agitprop-poster"] .hero .display {
     font-size: clamp(2rem, 8vw, 2.8rem);
     overflow-wrap: break-word;
   }
