@@ -17,6 +17,11 @@
 #stage[data-style="expressive-variable-typography"] .eyebrow{ font-weight:600; font-stretch:75%; letter-spacing:.2em; color:#0c0c0c; }
 #stage[data-style="expressive-variable-typography"] .display{ font-size:clamp(2.4rem,8.2vw,7.4rem); line-height:.88; max-width:none; letter-spacing:-.04em; font-weight:1000; font-stretch:140%; text-transform:uppercase; font-variation-settings:"GRAD" 0; transition:font-weight .5s ease-out,font-stretch .5s ease-out,font-variation-settings .5s; margin:.1em 0 .3em; overflow-wrap:break-word; }
 #stage[data-style="expressive-variable-typography"] .display:hover{ font-weight:100; font-stretch:25%; }
+#stage[data-style="expressive-variable-typography"][data-variant="alternate"] .hero { container-type: inline-size; }
+#stage[data-style="expressive-variable-typography"][data-variant="alternate"] .hero .display {
+  font-size: clamp(2rem, 10cqi, 7.4rem);
+  line-height: 1;
+}
 #stage[data-style="expressive-variable-typography"] .lead{ font-size:1.5rem; font-weight:300; font-stretch:80%; color:#0c0c0c; max-width:40ch; line-height:1.25; }
 #stage[data-style="expressive-variable-typography"] .btn{ font-weight:800; font-stretch:115%; text-transform:uppercase; letter-spacing:.02em; border:2px solid #0c0c0c; border-radius:0; transition:font-weight .25s ease-out,font-stretch .25s ease-out,background .25s,color .25s; padding:10px 22px; }
 #stage[data-style="expressive-variable-typography"] .btn:hover{ font-weight:200; font-stretch:150%; }

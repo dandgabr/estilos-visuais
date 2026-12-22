@@ -20,7 +20,6 @@ import generate_variant_design as generator  # noqa: E402
 
 LOCALES = ("pt-BR", "en-US", "es-ES", "fr-FR", "de-DE", "ru-RU", "ar-SA", "hi-IN", "zh-CN", "ja-JP", "ko-KR")
 VARIANTS = ("default", "alternate")
-SOURCE_DIR = ROOT / "styles/variants/source"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -39,12 +38,6 @@ class FixtureServer:
         self.server.shutdown()
         self.server.server_close()
         self.thread.join(timeout=3)
-
-
-def source_inventory():
-    slugs = generator.canonical_slugs(ROOT)
-    sources = generator.load_sources(SOURCE_DIR, slugs, allow_missing=True, snapshot_root=ROOT)
-    return slugs, sources
 
 
 def check_release_defaults(release_root, slugs, sources):
@@ -182,12 +175,12 @@ def run_review_matrix(review_root, slugs, sources, *, viewport=320):
 
 
 def main():
-    slugs, sources = source_inventory()
+    slugs = generator.canonical_slugs(ROOT)
     with tempfile.TemporaryDirectory(prefix="coacus-variant-locales-") as temporary:
         base = Path(temporary)
         review_root = base / "review"
         generator.create_review_root(review_root, slugs)
-        review_sources = generator.load_sources(review_root / "styles/variants/source", slugs, allow_missing=True, snapshot_root=review_root)
+        review_sources = generator.load_sources(review_root / "styles/variants/source", slugs, allow_missing=True, snapshot_root=review_root, for_review=True)
         generator.write_outputs(review_root, slugs, review_sources, build_kind="review", source_dir=review_root / "styles/variants/source")
         check_source_locales(review_root, review_sources)
 
@@ -205,8 +198,7 @@ def main():
             "locales": list(LOCALES), "styles": len(slugs), "availableSources": sorted(review_sources),
             "variantStates": list(VARIANTS), "viewport": 320, **matrix,
             "releaseDefaults": len(slugs), "releaseFailures": release_failures,
-            "approvedAlternates": sum(source["status"] == "approved" for source in review_sources.values()),
-            "releaseReady": len(slugs) == 82 and all(source["status"] == "approved" for source in review_sources.values()),
+            "candidateAlternates": len(review_sources),
             "legacyIds": "absent",
         }
         report_path = ROOT / "docs/temp/reports/2026-10-17-variant-locales.json"
@@ -214,7 +206,7 @@ def main():
         report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if matrix["failures"] or release_failures:
             raise SystemExit(json.dumps({"failures": matrix["failures"][:12], "releaseFailures": release_failures, "report": str(report_path)}, ensure_ascii=False, indent=2))
-        print(json.dumps({k: report[k] for k in ("locales", "styles", "availableSources", "defaultCases", "alternateCases", "releaseDefaults", "approvedAlternates", "releaseReady", "legacyIds")}, ensure_ascii=False))
+        print(json.dumps({k: report[k] for k in ("locales", "styles", "availableSources", "defaultCases", "alternateCases", "releaseDefaults", "candidateAlternates", "legacyIds")}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

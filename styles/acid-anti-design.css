@@ -85,3 +85,12 @@
 @media (min-width:641px) and (max-width:899px){ #stage[data-style="acid-anti-design"] .display{ transform:none!important; animation:none!important; } }
 /* The tilted active tab needs room so it stays inside the top bar on narrow screens. */
 #stage[data-style="acid-anti-design"] .topbar .nav{ padding:4px; }
+
+/* Keep the Arabic title inside the poster even with wide fallback glyphs. */
+html[dir="rtl"] #stage[data-style="acid-anti-design"] .hero .display {
+  max-inline-size: 100%;
+  padding-inline: 0 14px;
+  overflow-wrap: anywhere;
+  transform: none;
+  animation: none;
+}

@@ -67,9 +67,6 @@ class VariantFixtureRuntimeTests(unittest.TestCase):
 
         registry_path = cls.review_root / "styles/variants/registry.js"
         registry_text = registry_path.read_text(encoding="utf-8")
-        # Exercise candidate gating even after the actual product is approved.
-        registry_text = registry_text.replace('"status": "approved"', '"status": "ready_for_review"')
-        registry_path.write_text(registry_text, encoding="utf-8")
         for slug in PSEUDO_TARGET_SLUGS:
             cls.assert_ready_candidate_in_registry(registry_text, slug)
             source = json.loads(

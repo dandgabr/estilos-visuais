@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/dandgabr/Coacus",
-  "revision": "28bcb254699db062ae179764bbdc3c772bb682f9",
+  "revision": "e3f69e095904e2f0a73bf0de04e09068522607ca",
   "styles": {
     "3d-immersive-webgl": {
       "path": "knowledge/skills/domains/design/ui-style-3d-immersive-webgl/SKILL.md",
@@ -52,7 +52,7 @@
     },
     "biopunk": {
       "path": "knowledge/skills/domains/design/ui-style-biopunk/SKILL.md",
-      "sha256": "a68c95884a15c85c9638638267a2c736005706f0dff39e0604656ffedcb2d451"
+      "sha256": "2734ebb0f8b72bd34b3ed50daf6c5437e6ed761ef7ebcdd566348c999276e481"
     },
     "blueprint-cad-schematic": {
       "path": "knowledge/skills/domains/design/ui-style-blueprint-cad-schematic/SKILL.md",
@@ -76,7 +76,7 @@
     },
     "cassette-futurism": {
       "path": "knowledge/skills/domains/design/ui-style-cassette-futurism/SKILL.md",
-      "sha256": "bf289758f4384314301c362eb36d5c72887fff4659634ff58065e01d6dcd6796"
+      "sha256": "6b165f5f4379f35bd0f19366426229fc9a3154a86d18793f8214754ab8242ca6"
     },
     "claymorphism": {
       "path": "knowledge/skills/domains/design/ui-style-claymorphism/SKILL.md",
@@ -84,7 +84,7 @@
     },
     "clockpunk": {
       "path": "knowledge/skills/domains/design/ui-style-clockpunk/SKILL.md",
-      "sha256": "1f9f5c3e5a2e6b500eb3466670d7f21e1f9948ef775892d7bb218b184b8929b5"
+      "sha256": "cb02ccce8442719d3064a2a76e12b0326ed87205b7dea469a6b286c1d5047113"
     },
     "collage-scrapbook": {
       "path": "knowledge/skills/domains/design/ui-style-collage-scrapbook/SKILL.md",
@@ -112,11 +112,11 @@
     },
     "dieselpunk": {
       "path": "knowledge/skills/domains/design/ui-style-dieselpunk/SKILL.md",
-      "sha256": "0fcbf90d32c6632a2dcc8bb26a77b2255d37c69386a27242f4614672784ddc87"
+      "sha256": "54323d7d09a1ca608c13108cb7231b9dc690010a111f8c881a50546c7be7fc5e"
     },
     "dracula": {
       "path": "knowledge/skills/domains/design/ui-style-dracula/SKILL.md",
-      "sha256": "4cc02204c7a79a945f13e665cc0d9a3606add8da235222db50b6cd8dc6059863"
+      "sha256": "9034c790dca378a0d36e5d85817148776e77d4399e9974796257cef25617d8b6"
     },
     "dreamcore": {
       "path": "knowledge/skills/domains/design/ui-style-dreamcore/SKILL.md",
@@ -124,7 +124,7 @@
     },
     "dungeon-synth": {
       "path": "knowledge/skills/domains/design/ui-style-dungeon-synth/SKILL.md",
-      "sha256": "a228085eaf4f562d5e9db80039490e37989132be08189ae6c342e69ace5c25e3"
+      "sha256": "491bf51affb11a0a14b069b8f6b8b6506b7422bd12adf3c10cc7c59b1f714bba"
     },
     "editorial-archive-luxury": {
       "path": "knowledge/skills/domains/design/ui-style-editorial-archive-luxury/SKILL.md",
@@ -144,7 +144,7 @@
     },
     "frutiger-aero": {
       "path": "knowledge/skills/domains/design/ui-style-frutiger-aero/SKILL.md",
-      "sha256": "1314b2334f5155686b7da5cd6843c8be99931bf4e665e4e9408725dd3509527e"
+      "sha256": "332d5ac00f7ff0df47f0cccca850cdd21a52c5bf4b5879a38aeb0afa0bbbef63"
     },
     "glassmorphism": {
       "path": "knowledge/skills/domains/design/ui-style-glassmorphism/SKILL.md",
@@ -196,11 +196,11 @@
     },
     "lunarpunk": {
       "path": "knowledge/skills/domains/design/ui-style-lunarpunk/SKILL.md",
-      "sha256": "e50f1dfb5a602f56f508cd7b0ef8acd6c5758d0a322c6649d5cdebe7fc184bfd"
+      "sha256": "c7c587e15ffe45bdfe58f45bcd6ce8b7c43e1ad3fa763da5766325e11271b4e1"
     },
     "material-you": {
       "path": "knowledge/skills/domains/design/ui-style-material-you/SKILL.md",
-      "sha256": "de7a82e88a642db104fb55dab99e31dd0f3f18b1ee2baa092cde2fefcf4249fe"
+      "sha256": "311c4fc15be38c8f2dbcaa2223b2308f4f5ef903c00896134dc81d6ced6ecf3f"
     },
     "maximalism": {
       "path": "knowledge/skills/domains/design/ui-style-maximalism/SKILL.md",
@@ -212,7 +212,7 @@
     },
     "metro-modern-ui": {
       "path": "knowledge/skills/domains/design/ui-style-metro-modern-ui/SKILL.md",
-      "sha256": "0388f5cc8d3b333607b110c408841b983cc8edce1aaba9e4c91c4725fc16ed32"
+      "sha256": "c3191130cf4e60fb9287bb34a07b1b6cb767757d6aa608302c06498e6ba191c4"
     },
     "micro-interactions": {
       "path": "knowledge/skills/domains/design/ui-style-micro-interactions/SKILL.md",
@@ -248,7 +248,7 @@
     },
     "pixel-art": {
       "path": "knowledge/skills/domains/design/ui-style-pixel-art/SKILL.md",
-      "sha256": "5cc91e813c62c4eacc8e8d764d9a51f370a470512b8e199196199e8bffa60e08"
+      "sha256": "cd3e3f49f416e24f5afc6e0abffa003a1f5eea9bc0b16048600892b9077a8ee8"
     },
     "pop-art-halftone": {
       "path": "knowledge/skills/domains/design/ui-style-pop-art-halftone/SKILL.md",
@@ -260,7 +260,7 @@
     },
     "retro-computing": {
       "path": "knowledge/skills/domains/design/ui-style-retro-computing/SKILL.md",
-      "sha256": "5cf0ab50f54bc6255e8309e3f8657aee20a30b6abfe7ec005d65e93826e002b2"
+      "sha256": "d510d9e161f587d92e37b53c8f91aad1e9ac5814318bdcc88135b6d2854c505c"
     },
     "risograph": {
       "path": "knowledge/skills/domains/design/ui-style-risograph/SKILL.md",
@@ -280,7 +280,7 @@
     },
     "skeuomorphism": {
       "path": "knowledge/skills/domains/design/ui-style-skeuomorphism/SKILL.md",
-      "sha256": "d7525999648bacf6108aae28277bd465d85ad5199a85e0c65c826e35ad6b5589"
+      "sha256": "ebfe352d4271aaf6e8eed50c17e456a2008e699f96379bbd902c68a19a247582"
     },
     "solarpunk": {
       "path": "knowledge/skills/domains/design/ui-style-solarpunk/SKILL.md",
@@ -292,7 +292,7 @@
     },
     "steampunk": {
       "path": "knowledge/skills/domains/design/ui-style-steampunk/SKILL.md",
-      "sha256": "5ef5e13700164ebb8daf7a40cb038ac7b0fcc42b50cbca15b1e88ead17600673"
+      "sha256": "f65ed7299076575ffbce76694df687e87213a4bccaac94d15702d2d9ef90f731"
     },
     "swiss-web-minimalism": {
       "path": "knowledge/skills/domains/design/ui-style-swiss-web-minimalism/SKILL.md",
@@ -304,15 +304,15 @@
     },
     "terminal-tui": {
       "path": "knowledge/skills/domains/design/ui-style-terminal-tui/SKILL.md",
-      "sha256": "5d9e7a3811a06727d17dd5b539b40f42497f5281932bb3dbe79dec7974aed70c"
+      "sha256": "642eb093af80f8aaf1ad85599e45283e602b89988dc2453e1f883c5bb37e2a58"
     },
     "vaporwave": {
       "path": "knowledge/skills/domains/design/ui-style-vaporwave/SKILL.md",
-      "sha256": "f3405644d45902bae7dd25e2f2f90758263ca4a8486c8dc54d168cfc19b877b4"
+      "sha256": "45a9709350b41441ed30af8d05508622d7108fc11814bbf16e5836d219800955"
     },
     "web-brutalism": {
       "path": "knowledge/skills/domains/design/ui-style-web-brutalism/SKILL.md",
-      "sha256": "32013b0adfe0f1f9426d37199c6408267c09945cfeeab5a6f2939d7501aad20e"
+      "sha256": "0df53e5f7cc120ffbb00db5921428df5c2b3222fdcd7bdb699224b396856025c"
     },
     "weirdcore": {
       "path": "knowledge/skills/domains/design/ui-style-weirdcore/SKILL.md",
@@ -320,7 +320,7 @@
     },
     "windows-xp": {
       "path": "knowledge/skills/domains/design/ui-style-windows-xp/SKILL.md",
-      "sha256": "1925b4739e5fe16654c48f3e4d1334944a6a23c6458e0443aab419bee714132e"
+      "sha256": "1ebbfd389003c8a8a6f465c6df364aea64a606e7afabeef3b6d60baddb37d784"
     },
     "y2k-revival": {
       "path": "knowledge/skills/domains/design/ui-style-y2k-revival/SKILL.md",

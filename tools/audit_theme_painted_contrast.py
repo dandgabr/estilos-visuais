@@ -27,7 +27,7 @@ TEXT_JS="""app=>{
  const a=app.getBoundingClientRect(),w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT),out=[];
  while(w.nextNode()) {
   const n=w.currentNode,e=n.parentElement,s=getComputedStyle(e),t=n.textContent.trim();
-  if(!t||e.closest('[hidden],script,style')||s.visibility==='hidden')continue;
+  if(!t||e.closest('[hidden],:disabled,[aria-disabled="true"],[inert],script,style')||s.visibility==='hidden')continue;
   const range=document.createRange();range.selectNodeContents(n);
   let opacity=1;for(let p=e;p&&p!==app.parentElement;p=p.parentElement)opacity*=Number(getComputedStyle(p).opacity);
   const rects=Array.from(range.getClientRects()).map(r=>{
@@ -55,11 +55,15 @@ def run(slugs,output,width=1280):
             with sync_playwright() as p:
                 browser=p.chromium.launch(executable_path=matrix.chromium_executable(),headless=True)
                 page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+                # Keep text metrics fixed between the probe and the image, even
+                # when the application is still loading an optional font sheet.
+                page.route('https://**',lambda route:route.abort())
                 page.add_init_script("localStorage.setItem('coacus-auto-tour','false');localStorage.setItem('coacus-welcome-tour','true');")
                 for slug in slugs:
                     for variant in matrix.STATES:
-                        page.goto(f'{server.base_url}/#{slug}')
+                        page.goto(f'{server.base_url}/?contrast={slug}-{variant}#{slug}')
                         page.wait_for_function('s=>document.querySelector("#stage")?.dataset.style===s',arg=slug)
+                        page.locator('#style-skill-link[href]').wait_for()
                         page.locator(f'#appearance-options input[value="{variant}"]').click()
                         page.wait_for_function('v=>(document.querySelector("#stage")?.dataset.variant==="alternate")===v',arg=variant=='alternate')
                         page.evaluate('document.fonts.ready')
@@ -68,9 +72,12 @@ def run(slugs,output,width=1280):
                         height=page.locator('#stage').evaluate('e=>e.clientHeight')
                         backdrop=page.locator('#stage').evaluate('e=>getComputedStyle(e).background')
                         expand=page.add_style_tag(content=f'body{{background:{backdrop}!important}} html,body{{height:auto!important;overflow:visible!important;scrollbar-width:none!important}} .shell{{height:auto!important;align-items:start!important}} #gallery{{height:100vh!important}} #stage{{flex:none!important;height:{height}px!important;overflow:visible!important;scroll-snap-type:none!important}}')
+                        page.evaluate('window.scrollTo(0, 0); document.querySelector("#stage").scrollTop = 0')
+                        page.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
                         app=page.locator('#stage .app');texts=app.evaluate(TEXT_JS)
+                        origin=app.bounding_box()
                         hide=page.add_style_tag(content='#stage#stage#stage .app * { -webkit-text-fill-color:transparent!important;text-shadow:none!important; }')
-                        shot=Image.open(io.BytesIO(app.screenshot(timeout=20000))).convert('RGB')
+                        shot=Image.open(io.BytesIO(page.screenshot(full_page=True,scale='css',timeout=20000))).convert('RGB')
                         hide.evaluate('e=>e.remove()');expand.evaluate('e=>e.remove()')
                         issues=[]
                         for t in texts:
@@ -83,7 +90,8 @@ def run(slugs,output,width=1280):
                                 samples=[]
                                 for dx in (.2,.5,.8):
                                     for dy in (.2,.5,.8):
-                                        x,y=round(r['x']+r['w']*dx),round(r['y']+r['h']*dy)
+                                        x=round(origin['x']+r['x']+r['w']*dx)
+                                        y=round(origin['y']+r['y']+r['h']*dy)
                                         if 0<=x<shot.width and 0<=y<shot.height:
                                             bg=shot.getpixel((x,y));paint=[fg[i]*alpha+bg[i]*(1-alpha) for i in range(3)]
                                             a,b=luminance(paint),luminance(bg);samples.append((max(a,b)+.05)/(min(a,b)+.05))
@@ -93,7 +101,7 @@ def run(slugs,output,width=1280):
                     print(slug,flush=True)
                 browser.close()
         finally:server.close()
-    report={'checked':len(cases),'width':width,'method':'median of nine painted background samples per visible text line','cases':cases}
+    report={'checked':len(cases),'width':width,'method':'median of nine painted background samples per visible text line with fallback fonts','cases':cases}
     output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'checked':len(cases),'issues':sum(len(c['issues']) for c in cases),'report':str(output)}))
 

@@ -60,7 +60,7 @@
 #stage[data-style="pixel-art"] .nav-tab {
   font-family: var(--font-body);
   font-size: 0.65rem;
-  color: var(--px-silver);
+  color: var(--fg);
   border: 2px solid #000;
   background: var(--px-gray);
   padding: 6px 10px;

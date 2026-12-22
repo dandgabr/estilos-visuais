@@ -33,7 +33,11 @@
     linear-gradient(180deg, #FFB7B2 0%, #D8B4F8 30%, #7CE8F4 70%, #22143B 100%);
   background-attachment: fixed;
 }
-#stage[data-style="vaporwave"] .section-title { color: #3f1768; }
+#stage[data-style="vaporwave"]:not([data-variant]) .section-title {
+  background: var(--surface);
+  color: var(--vapor-cyan);
+  padding: .3em .5em;
+}
 #stage[data-style="vaporwave"] .footer { color: #1a0d2e; }
 #stage[data-style="vaporwave"] .footer { background:#22143b;color:#ffffff;padding:12px; }
 
@@ -157,7 +161,7 @@
 
 @media (max-width: 420px) {
   #stage[data-style="vaporwave"]:not([data-variant]) .hero { padding-inline: 14px; }
-  #stage[data-style="vaporwave"]:not([data-variant]) .display {
+  #stage[data-style="vaporwave"] .hero .display {
     font-size: clamp(2rem, 8vw, 2.5rem);
     letter-spacing: .1em;
     overflow-wrap: anywhere;

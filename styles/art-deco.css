@@ -27,7 +27,7 @@
 @keyframes deco-fan { from { opacity:0; transform:translateX(-50%) scale(.6); } to { opacity:1; transform:translateX(-50%) scale(1); } }
 #stage[data-style="art-deco"] .eyebrow { color:var(--accent); letter-spacing:.34em; }
 #stage[data-style="art-deco"] .eyebrow::before, #stage[data-style="art-deco"] .eyebrow::after { content:"◆"; margin:0 .8em; font-size:.6em; vertical-align:middle; }
-#stage[data-style="art-deco"] .display { margin-inline:auto; max-width:14ch; font-size:clamp(2.2rem,6.5vw,4.6rem); background:var(--gold-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+#stage[data-style="art-deco"] .display { margin-inline:auto; max-inline-size:min(17ch,100%); font-size:clamp(2.2rem,6.5vw,4.6rem); color:var(--accent); overflow-wrap:anywhere; }
 #stage[data-style="art-deco"] .lead { margin-inline:auto; color:var(--fg); font-weight:300; }
 #stage[data-style="art-deco"] .actions { justify-content:center; }
 #stage[data-style="art-deco"] .btn { text-transform:uppercase; letter-spacing:.16em; font-size:.85rem; border-radius:0; border:1px solid var(--accent); color:var(--accent); background:var(--bg); outline:1px solid transparent; outline-offset:3px; transition:background .35s ease-out,color .35s ease-out,outline-color .35s ease-out; }

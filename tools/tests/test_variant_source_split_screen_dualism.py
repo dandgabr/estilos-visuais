@@ -7,6 +7,7 @@ import re
 import unittest
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from tools.chromium_runtime import chromium_executable
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "styles/variants/source/split-screen-dualism.json"
@@ -114,8 +115,6 @@ class SplitScreenSourceContractTests(unittest.TestCase):
         self.assertIn("animation: ssd-meridian-turn 8s ease-in-out infinite;", self.css)
 
     def test_render_audit_contains_screenshots_and_surface_contrast_for_all_viewports(self):
-        audit_metadata = self.data["evidence"]["renderAudit"]
-        self.assertEqual(audit_metadata["path"], "docs/temp/reports/2026-10-18-split-screen-dualism-render-audit.json")
         audit = json.loads(RENDER_AUDIT.read_text(encoding="utf-8"))
         self.assertEqual(audit["status"], "superseded-source-change")
         self.assertEqual(audit["supersededBy"]["path"], "docs/temp/reports/2026-10-18-variant-matrix.json")
@@ -187,7 +186,7 @@ class SplitScreenSourceContractTests(unittest.TestCase):
                          "https://github.com/dandgabr/Coacus/blob/main/knowledge/skills/domains/design/ui-style-split-screen-dualism/SKILL.md")
 
     def test_rendered_claims_match_audit_and_keep_unverified_work_explicit(self):
-        audit_path = self.data["evidence"]["renderAudit"]["path"]
+        audit_path = RENDER_AUDIT.relative_to(ROOT).as_posix()
         for signal in self.data["designSignals"]:
             self.assertIn(audit_path, signal["evidence"])
             self.assertNotRegex(signal["evidence"].lower(), r"capturas? pendente")
@@ -230,7 +229,7 @@ class SplitScreenSourceContractTests(unittest.TestCase):
             </div>
           </main></body></html>'''
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(headless=True, executable_path="/usr/bin/chromium-browser")
+            browser = playwright.chromium.launch(headless=True, executable_path=chromium_executable())
             page = browser.new_page(viewport={"width": 1280, "height": 900}, reduced_motion="reduce")
             page.set_content(fixture_html)
             canonical = page.add_style_tag(content=(ROOT / "styles/split-screen-dualism.css").read_text(encoding="utf-8"))

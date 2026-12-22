@@ -195,7 +195,7 @@ class FixtureServer:
 
 def inventory():
     slugs = generator.canonical_slugs(ROOT)
-    sources = generator.load_sources(ROOT / "styles/variants/source", slugs, allow_missing=True, snapshot_root=ROOT)
+    sources = generator.load_sources(ROOT / "styles/variants/source", slugs, allow_missing=True, snapshot_root=ROOT, for_review=True)
     return slugs, sources
 
 
@@ -214,7 +214,7 @@ def generate_review_fixture(root, slugs):
     result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, check=False)
     if result.returncode:
         raise AssertionError(f"review fixture generation failed: {result.stderr}")
-    fixture_sources = generator.load_sources(root / "styles/variants/source", slugs, snapshot_root=root)
+    fixture_sources = generator.load_sources(root / "styles/variants/source", slugs, snapshot_root=root, for_review=True)
     registry_script = "import {VARIANTS,BUILD_KIND} from './styles/variants/registry.js'; console.log(JSON.stringify({variants:VARIANTS,build:BUILD_KIND}));"
     registry_result = subprocess.run(
         ["node", "--input-type=module", "-e", registry_script],
@@ -231,7 +231,7 @@ def generate_review_fixture(root, slugs):
         if set(entries) != set(STATES):
             raise AssertionError(f"{slug}: fixture must expose exactly default and alternate")
         if entries["alternate"]["status"] != fixture_sources[slug]["status"]:
-            raise AssertionError(f"{slug}: fixture altered the authored review status")
+            raise AssertionError(f"{slug}: fixture did not register the current candidate")
     return fixture_sources, artifact["variants"]
 
 
